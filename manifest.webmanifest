@@ -1,0 +1,19 @@
+{
+  "name": "Sani — Creative Developer",
+  "short_name": "Sani",
+  "description": "Portfolio of Sani — creative developer and UI/UX designer. দ্রুত, সুন্দর আর ইন্টারঅ্যাক্টিভ ওয়েব অভিজ্ঞতা।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06060b",
+  "theme_color": "#06060b",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": ["portfolio", "developer", "design"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
