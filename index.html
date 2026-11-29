@@ -747,9 +747,9 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
     <div class="p-group">
       <h4>🤖 AI Assistant</h4>
       <div class="toggle" id="tgAi" style="margin-bottom:13px">AI Chat on/off <span class="sw"></span></div>
-      <div class="p-field"><label>AI API Endpoint (OpenAI-compatible)</label><input type="url" id="inAiEndpoint" placeholder="Gemini preset already set ✅"></div>
-      <div class="p-field"><label>AI API Key</label><input type="password" id="inAiKey" placeholder="sk-..."></div>
-      <div class="p-field"><label>Model Name</label><input type="text" id="inAiModel" placeholder="gemini-2.5-flash"></div>
+      <div class="p-field"><label>AI API Endpoint (OpenAI-compatible)</label><input type="url" id="inAiEndpoint" placeholder="default: free keyless endpoint ✅"></div>
+      <div class="p-field"><label>AI API Key <span style="opacity:.6">(free endpoint e lage na)</span></label><input type="password" id="inAiKey" placeholder="khali rakhle free AI cholbe"></div>
+      <div class="p-field"><label>Model Name</label><input type="text" id="inAiModel" placeholder="openai-fast"></div>
       <div class="p-field"><label>AI Reply Language</label>
         <select id="selAiLang">
           <option value="auto">🌍 Auto — যেই ভাষায় প্রশ্ন, সেই ভাষায় উত্তর</option>
@@ -760,11 +760,12 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
       <p class="panel-note" style="margin-bottom:10px">🎓 AI এখন <b>সব বিষয়ের শিক্ষক</b> — যেকোনো প্রশ্ন করো, যেকোনো ভাষায়!</p>
       <div style="display:flex;gap:8px;margin-bottom:10px">
         <button class="mini-btn" id="btnTestAi" style="flex:1">🔌 Test</button>
-        <button class="mini-btn" id="btnGeminiPreset" style="flex:1">⚡ Gemini Preset</button>
+        <button class="mini-btn" id="btnGeminiPreset" style="flex:1">⚡ Free Preset</button>
       </div>
+      <button class="mini-btn" id="btnGeminiKey" style="width:100%;margin-bottom:10px">🔷 Nijer Gemini Key use koro</button>
       <div class="toggle" id="tgAiVoice" style="margin-bottom:10px">🔊 AI voice reply (TTS) <span class="sw"></span></div>
       <p class="panel-note" id="aiTestOut" style="margin-bottom:10px"></p>
-      <p class="panel-note">Key dile real AI cholbe 🤖 — na dile built-in smart reply cholbe. ⚠️ Download korle key ta file-e thakbe, tai public site-e key use korle sabdhan!</p>
+      <p class="panel-note">Default e <b>free keyless AI</b> cholbe — kono key lagbe na 🤖. Nijer key dile setao use hobe. ⚠️ Key file-e bake hoye jay, tai public site-e nijer key dewar age bhabo.</p>
     </div>
 
     <div class="p-group">
@@ -961,8 +962,14 @@ const DEFAULT_STATE = {
     {q:"How long does a project take?", a:"It depends on the scope — a simple website can be done in a few days, bigger projects take longer. Let's discuss!"},
     {q:"Is this website free to use?", a:"Yes! This website was built with free tools and can be published on GitHub Pages for free."}
   ],
-  ai: { enabled:true, endpoint:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", apiKey:"AIzaSyDUD-3d_27bdZXF_XgauvmP6CY8q2-rf-A", model:"gemini-2.5-flash", voice:false, lang:"auto" }
+  ai: { enabled:true, endpoint:"https://text.pollinations.ai/openai", apiKey:"", model:"openai-fast", voice:false, lang:"auto" }
 };
+/* key-less free text endpoint (Pollinations) — no API key needed */
+const FREE_AI = { endpoint:"https://text.pollinations.ai/openai", model:"openai-fast" };
+/* old builds baked in a Google key that Google has since blocked as leaked — never reuse it */
+const isDeadKey = k => /^AIzaSyDUD-3d/.test(String(k || ""));
+const isKeylessEp = ep => /text\.pollinations\.ai/i.test(String(ep || ""));
+const aiReady = c => !!(c && c.enabled !== false && c.endpoint && (c.apiKey || isKeylessEp(c.endpoint)));
 const LS_KEY = "sani_site_state_v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -973,12 +980,26 @@ function deepMerge(base, over){
   if(over && typeof over === "object") for(const k in over) out[k] = deepMerge(base[k], over[k]);
   return out;
 }
+/* old builds stored a leaked Google key / a key-less Google endpoint — clean it up */
+function sanitizeState(st){
+  if(!st || !st.ai) return st;
+  if(isDeadKey(st.ai.apiKey)) st.ai.apiKey = "";
+  if(/generativelanguage\.googleapis\.com/i.test(st.ai.endpoint || "") && !st.ai.apiKey){
+    st.ai.endpoint = FREE_AI.endpoint;
+    st.ai.model = FREE_AI.model;
+  }
+  return st;
+}
 function loadState(){
-  if(window.__BAKED_STATE__) return deepMerge(DEFAULT_STATE, window.__BAKED_STATE__);
-  const h = location.hash.slice(1);
-  if(h){ try{ return deepMerge(DEFAULT_STATE, JSON.parse(decodeURIComponent(escape(atob(h))))); }catch(e){} }
-  try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); if(s) return deepMerge(DEFAULT_STATE, s); }catch(e){}
-  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  let st = null;
+  if(window.__BAKED_STATE__) st = deepMerge(DEFAULT_STATE, window.__BAKED_STATE__);
+  else {
+    const h = location.hash.slice(1);
+    if(h){ try{ st = deepMerge(DEFAULT_STATE, JSON.parse(decodeURIComponent(escape(atob(h))))); }catch(e){} }
+    if(!st){ try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); if(s) st = deepMerge(DEFAULT_STATE, s); }catch(e){} }
+    if(!st) st = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+  return sanitizeState(st);
 }
 let state = loadState();
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
@@ -1458,17 +1479,21 @@ function aiBrain(q){
 }
 function aiHeaders(cfg){
   const h = { "Content-Type":"application/json" };
-  h["Authorization"] = "Bearer " + cfg.apiKey;
-  if(cfg.endpoint && cfg.endpoint.indexOf("generativelanguage.googleapis.com") > -1) h["x-goog-api-key"] = cfg.apiKey;
+  if(cfg.apiKey){
+    h["Authorization"] = "Bearer " + cfg.apiKey;
+    if(cfg.endpoint && cfg.endpoint.indexOf("generativelanguage.googleapis.com") > -1) h["x-goog-api-key"] = cfg.apiKey;
+  }
   return h;
 }
 function prettyErr(m){ return String(m).replace(/AIza[A-Za-z0-9_\-]+/g, "AIza•••"); }
 async function aiCallApi(q, cfg, sysPrompt){
+  if(!cfg || !cfg.endpoint) throw new Error("No AI endpoint set");
+  if(!cfg.apiKey && !isKeylessEp(cfg.endpoint)) throw new Error("API key nei — Customize → AI Assistant e key dao");
   const res = await fetch(cfg.endpoint, {
     method:"POST",
     headers: aiHeaders(cfg),
     body: JSON.stringify({
-      model: cfg.model || "gpt-4o-mini",
+      model: cfg.model || "openai-fast",
       messages:[{role:"system", content: sysPrompt || aiSystemPrompt()}, ...aiHistory.slice(-10), {role:"user", content:q}],
       temperature:0.75, max_tokens:700
     })
@@ -1479,25 +1504,40 @@ async function aiCallApi(q, cfg, sysPrompt){
     let d = (data && data.error && (data.error.message || data.error)) || raw.slice(0,200);
     throw new Error("HTTP " + res.status + " — " + prettyErr(d));
   }
-  const txt = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  let txt = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  if(!txt && typeof raw === "string" && raw.trim() && raw.trim()[0] !== "{") txt = raw;
   if(!txt) throw new Error("Empty reply from API");
-  return txt.trim();
+  return String(txt).trim();
 }
 function setAiStatus(mode, detail){
   const p = $("aiStatus"); if(!p) return;
-  const live = state.ai && state.ai.enabled && state.ai.endpoint && state.ai.apiKey;
-  if(mode === "live"){ p.textContent = "🟢 Live AI"; p.className = "ai-status live"; p.title = "Model: " + (state.ai.model||""); }
+  const live = aiReady(state.ai);
+  if(mode === "live"){ p.textContent = live ? "🟢 Live AI" : "🔵 Built-in AI"; p.className = live ? "ai-status live" : "ai-status"; p.title = "Model: " + (state.ai.model||""); }
   else if(mode === "fallback"){ p.textContent = "🟠 Built-in (API error)"; p.className = "ai-status error"; p.title = detail || ""; }
-  else { p.textContent = live ? "🟢 Live AI ready" : "🔵 Built-in AI"; p.className = "ai-status"; p.title = live ? ("Model: " + (state.ai.model||"")) : "Customize → AI Assistant e endpoint + key dile real AI cholbe"; }
+  else { p.textContent = live ? "🟢 Live AI ready" : "🔵 Built-in AI"; p.className = "ai-status"; p.title = live ? ("Model: " + (state.ai.model||"")) : "Customize → AI Assistant e key dile real AI cholbe"; }
+}
+/* free keyless endpoint is the default, so try it first; fall back to the user's key if it fails */
+function aiEndpoints(cfg){
+  const list = [];
+  if(isKeylessEp(cfg.endpoint)) list.push(cfg);
+  else {
+    list.push({ endpoint: FREE_AI.endpoint, apiKey:"", model: FREE_AI.model });
+    list.push(cfg);
+  }
+  return list;
 }
 async function aiGetReply(q){
   const cfg = state.ai || {};
-  if(cfg.enabled !== false && cfg.endpoint && cfg.apiKey){
-    try{ const r = await aiCallApi(q, cfg); setAiStatus("live"); return r; }
-    catch(e){ setAiStatus("fallback", e.message); return aiBrain(q) + "\n\n_(⚠️ Live AI error: " + prettyErr(e.message) + " — built-in reply)_"; }
+  if(cfg.enabled !== false && cfg.endpoint){
+    let lastErr = null;
+    for(const c of aiEndpoints(cfg)){
+      try{ const r = await aiCallApi(q, c); setAiStatus("live"); return r; }
+      catch(e){ lastErr = e; }
+    }
+    if(lastErr) setAiStatus("fallback", lastErr.message);
   }
-  setAiStatus("builtin");
-  await new Promise(r => setTimeout(r, 500 + Math.random()*500));
+  setAiStatus(aiReady(cfg) ? "builtin" : "builtin");
+  await new Promise(r => setTimeout(r, 400 + Math.random()*400));
   return aiBrain(q);
 }
 /* --- markdown-ish renderer --- */
@@ -1608,26 +1648,37 @@ $("tgAiVoice").onclick = () => {
   if(state.ai.voice) speak("Voice enabled. I will speak my replies now.");
 };
 $("btnGeminiPreset").onclick = () => {
+  state.ai.endpoint = FREE_AI.endpoint;
+  state.ai.model = FREE_AI.model;
+  state.ai.apiKey = "";
+  $("inAiEndpoint").value = state.ai.endpoint;
+  $("inAiKey").value = "";
+  $("inAiModel").value = state.ai.model;
+  saveState();
+  toast("⚡ Free AI preset done — API key lagbe na, ekhoni cholbe ✅");
+};
+$("btnGeminiKey").onclick = () => {
   state.ai.endpoint = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
   state.ai.model = "gemini-2.5-flash";
   $("inAiEndpoint").value = state.ai.endpoint;
   $("inAiModel").value = state.ai.model;
   saveState();
-  toast("⚡ Gemini preset done — ekhon API key paste koro 🔑");
+  toast("🔷 Gemini preset — ekhon nijer API key paste koro 🔑");
 };
 $("btnTestAi").onclick = async () => {
   const out = $("aiTestOut");
   const cfg = {
-    endpoint: $("inAiEndpoint").value.trim() || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    endpoint: $("inAiEndpoint").value.trim() || FREE_AI.endpoint,
     apiKey: $("inAiKey").value.trim(),
-    model: $("inAiModel").value.trim() || "gemini-2.5-flash"
+    model: $("inAiModel").value.trim() || FREE_AI.model
   };
-  if(!cfg.apiKey){ out.textContent = "⚠️ API key dao age."; return; }
+  if(!cfg.apiKey && !isKeylessEp(cfg.endpoint)){ out.textContent = "⚠️ Ei endpoint e API key lagbe."; return; }
   out.textContent = "⏳ Testing connection...";
   state.ai.endpoint = cfg.endpoint; state.ai.apiKey = cfg.apiKey; state.ai.model = cfg.model; saveState();
+  setAiStatus("builtin");
   try{
     const r = await aiCallApi("Reply with exactly: TEST OK", cfg, "You are a test bot. Reply with exactly: TEST OK");
-    out.innerHTML = "✅ <b>Working!</b> Model: " + esc(r.slice(0,60));
+    out.innerHTML = "✅ <b>Working!</b> " + esc(r.slice(0,60));
     setAiStatus("live");
   }catch(e){
     out.textContent = "❌ " + prettyErr(e.message);
@@ -1912,7 +1963,7 @@ $("vidGo").onclick = async () => {
   try{
     const sys = "You write image-generation prompts for video scenes. Output ONLY a JSON array of strings, nothing else.";
     const ask = `Create ${scenes} cinematic image prompts for a video about: "${base}". Each prompt must describe one continuous shot, be vivid and in English, and flow together like a story. Output only a JSON array of ${scenes} strings.`;
-    const raw = await aiCallApi(ask, state.ai, sys);
+    const raw = await aiCallApi(ask, aiEndpoints(state.ai)[0], sys);
     const m = raw.match(/\[[\s\S]*\]/);
     if(m) scenePrompts = JSON.parse(m[0]);
   }catch(e){}
