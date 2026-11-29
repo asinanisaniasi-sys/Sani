@@ -52,6 +52,7 @@ Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / th
 ## Tests
 
 ```bash
+node tests/lang-check.mjs   # no Bangla left in English mode and vice-versa
 npm i --no-save jsdom
 node tests/syntax.mjs        # every inline + external script parses
 node tests/files.mjs         # required files, manifest icons, local refs, no leaked keys
