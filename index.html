@@ -481,7 +481,7 @@
 
     <div class="p-group">
       <h4>🔒 Owner Mode</h4>
-      <p class="panel-note" style="margin-bottom:9px">এই panel শুধু তুমি দেখতে পাচ্ছো। Visitors-রা দেখবে না।<br><br><b>লুকাতে:</b> Ctrl+Shift+L চাপো<br><b>আবার খুলতে:</b> Ctrl+Shift+C অথবা corner-এর 🎯 তে ৩ বার tap</p>
+      <p class="panel-note" style="margin-bottom:9px">এই panel শুধু তুমি দেখতে পাচ্ছো। Visitors-রা দেখবে না।<br><br><b>🤖 সহজে খুলতে:</b> Sani AI বক্সে <b>@saniboss</b> লিখে পাঠাও<br><b>লুকাতে:</b> <b>@lock</b> লিখো বা Ctrl+Shift+L চাপো<br><b>অন্য উপায়:</b> Ctrl+Shift+C অথবা corner-এর 🎯 তে ৩ বার tap</p>
       <div class="p-field"><label>Owner PIN (panel lock)</label><input type="password" id="inOwnerPin" placeholder="4+ digit — khali rakhle PIN off" autocomplete="new-password"></div>
       <button class="mini-btn" id="btnSetPin" style="width:100%;margin-bottom:9px">🔐 PIN set koro</button>
       <button class="btn btn-ghost" id="btnLockOwner" style="width:100%">🔒 Lock (Customize লুকাও)</button>
@@ -1498,10 +1498,10 @@ const openPanel = () => {
 
 /* ---------- OWNER MODE (hidden customize) ----------
    Unlock ways:
-   1) Tap bottom-right corner dot 3 times
-   2) Press keys:  Ctrl + Shift + C   (Mac: ⌘ + Shift + C)
-   3) URL:  .../index.html#owner
-   Unlock persists in localStorage. Lock again: Ctrl+Shift+L
+   1) Type  @saniboss  in the Sani AI box  (recommended)
+   2) Tap bottom-right corner dot 3 times
+   3) Press keys:  Ctrl + Shift + C   (Mac: ⌘ + Shift + C)
+   Lock again: type @lock in the AI box, or Ctrl+Shift+L.
 ----------------------------------------------------------- */
 /* Owner mode is bound to THIS device + a PIN, so a visitor typing #owner
    (or editing localStorage by hand) can no longer open the Customize panel. */
@@ -2142,10 +2142,43 @@ function loadChat(){
 }
 function clearChatStore(){ try{ localStorage.removeItem(CHAT_STORE); }catch(e){} }
 
+/* ---------- SECRET AI COMMAND ----------
+   Type "@saniboss" (or "@sani") in the Sani AI box -> the Customize panel opens.
+   If an owner PIN is set the PIN gate still runs, so visitors can't use it. */
+const SECRET_ALIASES = ["saniboss", "sani boss", "sani", "sani-boss", "boss"];
+function isSecretCmd(txt){
+  const m = /^@\s*([a-z][a-z\- ]{1,18})$/i.exec(txt.trim());
+  return !!m && SECRET_ALIASES.indexOf(m[1].trim().toLowerCase()) > -1;
+}
+function isLockCmd(txt){
+  return /^@\s*(lock|band)\b/i.test(txt.trim());
+}
+async function secretCommand(text){
+  if(isSecretCmd(text)){
+    addMsg(text, "user");
+    const ok = document.body.classList.contains("owner") ? true : await unlockOwner(false);
+    if(!ok){
+      addMsg("🔐 PIN ভুল হয়েছে। আবার **@saniboss** লিখে চেষ্টা করো।", "ai");
+      return true;
+    }
+    openPanel();
+    addMsg("🔓 **Owner panel khola holo!** Customize sidebar e sob kichu ache — নাম, bio, services, FAQ, blog, theme, AI key, publish.\n\nলুকাতে: **Ctrl+Shift+L** অথবা panel-এর 🔒 Lock বাটন।", "ai");
+    if(state.ai && state.ai.voice) speak("Owner panel khola holo");
+    return true;
+  }
+  if(isLockCmd(text)){
+    addMsg(text, "user");
+    lockOwner();
+    addMsg("🔒 Owner mode বন্ধ — panel লুকানো হলো।", "ai");
+    return true;
+  }
+  return false;
+}
 async function aiSendMsg(text){
   text = (text !== undefined ? text : $("aiText").value).trim();
   if(!text || aiBusy) return;
   $("aiText").value = "";
+  if(await secretCommand(text)) return;
   addMsg(text, "user");
   aiHistory.push({role:"user", content:text});
   aiBusy = true;
