@@ -1,10 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sani — Portfolio</title>
-<meta name="description" content="Personal website of Sani">
+<meta name="description" content="সানি — ক্রিয়েটিভ ডেভেলপার ও UI/UX ডিজাইনার। দ্রুত, সুন্দর আর ইন্টারঅ্যাক্টিভ ওয়েবসাইট, পোর্টফোলিও ও অ্যাপ্লিকেশন। | Sani — creative developer and UI/UX designer building fast, beautiful web experiences.">
+<meta name="theme-color" content="#06060b">
+<meta name="author" content="Sani">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sani">
+<meta property="og:title" content="Sani — Creative Developer & UI/UX Designer">
+<meta property="og:description" content="দ্রুত, সুন্দর আর ইন্টারঅ্যাক্টিভ ওয়েব অভিজ্ঞতা। Portfolio, projects & services of Sani.">
+<meta property="og:image" content="https://asinanisaniasi-sys.github.io/Sani/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://asinanisaniasi-sys.github.io/Sani/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sani — Creative Developer & UI/UX Designer">
+<meta name="twitter:description" content="দ্রুত, সুন্দর আর ইন্টারঅ্যাক্টিভ ওয়েব অভিজ্ঞতা। Portfolio of Sani.">
+<meta name="twitter:image" content="https://asinanisaniasi-sys.github.io/Sani/assets/og-image.jpg">
+<link rel="canonical" href="https://asinanisaniasi-sys.github.io/Sani/">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="assets/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sani",
+  "url": "https://asinanisaniasi-sys.github.io/Sani/",
+  "image": "https://asinanisaniasi-sys.github.io/Sani/assets/logo.png",
+  "jobTitle": "Creative Developer & UI/UX Designer",
+  "knowsLanguage": ["bn", "en"],
+  "sameAs": ["https://github.com/asinanisaniasi-sys"]
+}
+</script>
 <!--BAKED_STATE-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,6 +292,14 @@ footer .heart{color:#f43f5e}
 #useMyKeyBar span{flex:1;min-width:0}
 #useMyKeyBtn{flex:none;padding:6px 10px;border-radius:9px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:600;white-space:nowrap}
 #useMyKeyBtn:hover{filter:brightness(1.1)}
+.pl-logo{width:118px;height:118px;object-fit:contain;border-radius:26px;margin-bottom:18px;filter:drop-shadow(0 12px 40px rgba(139,92,246,.45));animation:plLogo 2.2s ease-in-out infinite alternate}
+@keyframes plLogo{from{transform:translateY(0) scale(1)}to{transform:translateY(-8px) scale(1.04)}}
+.lg-img{width:34px;height:34px;border-radius:10px;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(139,92,246,.4))}
+#langBtn{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .pl-logo{animation:none}
+}
 #keyLockBar{display:none;padding:8px 12px;background:rgba(6,182,212,.10);border-bottom:1px solid var(--border);font-size:10.5px;color:var(--muted)}
 #keyLockBar.show{display:block}
 #keyLockBar .kl-row{display:flex;align-items:center;gap:8px}
@@ -475,6 +516,7 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
 
 <!-- PRELOADER -->
 <div id="preloader">
+  <img class="pl-logo" src="assets/logo.png" alt="Sani logo" width="118" height="118" fetchpriority="high">
   <div class="pl-name grad-text" id="plName">Sani</div>
   <div class="pl-bar"><i></i></div>
 </div>
@@ -495,20 +537,21 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
 <!-- NAV -->
 <header id="header">
   <nav class="nav">
-    <a class="logo" href="#home"><span class="lg-badge" id="logoBadge">S</span><span id="logoName">Sani</span></a>
+    <a class="logo" href="#home"><img class="lg-img" src="assets/logo.png" alt="Sani logo" width="34" height="34"><span id="logoName">Sani</span></a>
     <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about" data-sec="about">About</a>
-      <a href="#skills" data-sec="skills">Skills</a>
-      <a href="#projects" data-sec="projects">Projects</a>
-      <a href="#services" data-sec="services">Services</a>
-      <a href="#funzone" data-sec="funzone">Fun Zone</a>
-      <a href="#faq" data-sec="faq">FAQ</a>
-      <a href="#contact" data-sec="contact">Contact</a>
+      <a href="#home" data-i18n="navHome">হোম</a>
+      <a href="#about" data-sec="about" data-i18n="navAbout">পরিচিতি</a>
+      <a href="#skills" data-sec="skills" data-i18n="navSkills">দক্ষতা</a>
+      <a href="#projects" data-sec="projects" data-i18n="navProjects">প্রজেক্ট</a>
+      <a href="#services" data-sec="services" data-i18n="navServices">সেবা</a>
+      <a href="#funzone" data-sec="funzone" data-i18n="navFun">মজার জোন</a>
+      <a href="#faq" data-sec="faq" data-i18n="navFaq">প্রশ্নোত্তর</a>
+      <a href="#contact" data-sec="contact" data-i18n="navContact">যোগাযোগ</a>
     </div>
     <div class="nav-actions">
       <span id="clock">00:00:00</span>
-      <button class="nav-ic" id="themeBtn" title="Dark/Light mode">🌙</button>
+      <button class="nav-ic" id="langBtn" title="বাংলা / English" aria-label="Language switch" data-i18n-title="langTitle">🌐</button>
+      <button class="nav-ic" id="themeBtn" title="Dark/Light mode" aria-label="Theme toggle" data-i18n-title="themeTitle">🌙</button>
       <button class="nav-ic" id="musicBtn" title="Music on/off">🎵</button>
       <button class="btn btn-primary btn-sm" id="navCustomize">⚙ Customize</button>
       <button id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -523,16 +566,16 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
       <div class="avatar-ring"></div>
       <div class="avatar" id="avatar">✨</div>
     </div>
-    <div class="hero-badge reveal visible"><span class="dot"></span> Available for work</div>
-    <h1 class="reveal visible">Hi, I'm <span class="grad-text" id="heroName">Sani</span></h1>
+    <div class="hero-badge reveal visible"><span class="dot"></span> <span data-i18n="heroBadge">কাজের জন্য উপলব্ধ</span></div>
+    <h1 class="reveal visible"><span data-i18n="heroHi">হ্যালো, আমি</span> <span class="grad-text" id="heroName">Sani</span></h1>
     <div class="typed-line"><span id="typedText"></span><span class="caret"></span></div>
     <p class="hero-bio reveal visible" id="heroBio"></p>
     <div class="hero-ctas reveal visible">
-      <a class="btn btn-primary" href="#projects">View My Work →</a>
-      <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+      <a class="btn btn-primary" href="#projects"><span data-i18n="heroCta1">আমার কাজ দেখুন</span> →</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="heroCta2">যোগাযোগ করুন</a>
     </div>
     <div class="hero-socials reveal visible" id="heroSocials"></div>
-    <div class="scroll-hint"><div class="mouse"></div>Scroll</div>
+    <div class="scroll-hint"><div class="mouse"></div><span data-i18n="scroll">স্ক্রল</span></div>
   </section>
 
   <!-- MARQUEE -->
@@ -542,12 +585,12 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="about">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">About Me</span>
-        <h2>A Little <span class="grad-text">About</span> Me</h2>
+        <span class="sec-tag" data-i18n="aboutTag">পরিচিতি</span>
+        <h2><span data-i18n="aboutH1">আমার</span> <span class="grad-text" data-i18n="aboutH2">সম্পর্কে</span> <span data-i18n="aboutH3">কিছু কথা</span></h2>
       </div>
       <div class="about-grid">
         <div class="glass reveal">
-          <h3>👋 Hello there!</h3>
+          <h3>👋 <span data-i18n="aboutHello">হ্যালো!</span></h3>
           <p id="aboutText"></p>
         </div>
         <div class="stats reveal" id="statsRow"></div>
@@ -559,9 +602,9 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="skills">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">My Skills</span>
-        <h2>What I <span class="grad-text">Do Best</span></h2>
-        <p>Tools and technologies I work with every day.</p>
+        <span class="sec-tag" data-i18n="skillsTag">আমার দক্ষতা</span>
+        <h2><span data-i18n="skillsH1">আমি যা</span> <span class="grad-text" data-i18n="skillsH2">সবচেয়ে ভালো</span> <span data-i18n="skillsH3">পারি</span></h2>
+        <p data-i18n="skillsSub">প্রতিদিন যে টুল আর প্রযুক্তি নিয়ে কাজ করি।</p>
       </div>
       <div class="skills-grid" id="skillsGrid"></div>
     </div>
@@ -571,9 +614,9 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="services">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">Services</span>
-        <h2>What I <span class="grad-text">Offer</span></h2>
-        <p>Professional services tailored to your needs.</p>
+        <span class="sec-tag" data-i18n="servicesTag">সেবা</span>
+        <h2><span data-i18n="servicesH1">আমি যা</span> <span class="grad-text" data-i18n="servicesH2">প্রদান করি</span></h2>
+        <p data-i18n="servicesSub">আপনার প্রয়োজন অনুযায়ী পেশাদার সেবা।</p>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
     </div>
@@ -583,9 +626,9 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">Portfolio</span>
-        <h2>Featured <span class="grad-text">Projects</span></h2>
-        <p>Some of the things I've built recently.</p>
+        <span class="sec-tag" data-i18n="projectsTag">পোর্টফোলিও</span>
+        <h2><span data-i18n="projectsH1">নির্বাচিত</span> <span class="grad-text" data-i18n="projectsH2">প্রজেক্ট</span></h2>
+        <p data-i18n="projectsSub">সম্প্রতি আমি যা যা বানিয়েছি।</p>
       </div>
       <div class="projects-grid" id="projectsGrid"></div>
     </div>
@@ -595,9 +638,9 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="funzone">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">Fun Zone</span>
-        <h2>Live <span class="grad-text">Fun</span> Zone</h2>
-        <p>Real-time data from FreeAPI — click a tab and enjoy! 🎲</p>
+        <span class="sec-tag" data-i18n="funTag">মজার জোন</span>
+        <h2><span data-i18n="funH1">লাইভ</span> <span class="grad-text" data-i18n="funH2">মজার</span> <span data-i18n="funH3">জোন</span></h2>
+        <p data-i18n="funSub">FreeAPI থেকে রিয়েল-টাইম ডেটা — ট্যাব চেপে উপভোগ করুন! 🎲</p>
       </div>
       <div class="fun-tabs reveal">
         <button class="fun-tab active" data-fun="joke">😂 Joke</button>
@@ -608,7 +651,7 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
       </div>
       <div class="glass fun-box reveal" id="funResult"></div>
       <div style="text-align:center;margin-top:22px">
-        <button class="btn btn-ghost btn-sm" id="funRefresh">🔄 Another One!</button>
+        <button class="btn btn-ghost btn-sm" id="funRefresh">🔄 <span data-i18n="funAnother">আরেকটা!</span></button>
       </div>
     </div>
   </section>
@@ -617,8 +660,8 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">FAQ</span>
-        <h2>Frequently Asked <span class="grad-text">Questions</span></h2>
+        <span class="sec-tag" data-i18n="faqTag">প্রশ্নোত্তর</span>
+        <h2><span data-i18n="faqH1">সচরাচর</span> <span class="grad-text" data-i18n="faqH2">জিজ্ঞাসা</span></h2>
       </div>
       <div class="faq-list" id="faqList"></div>
     </div>
@@ -628,24 +671,24 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <section id="contact">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">Contact</span>
-        <h2>Let's Work <span class="grad-text">Together</span></h2>
-        <p>Have a project in mind? Send me a message — I usually reply within 24 hours.</p>
+        <span class="sec-tag" data-i18n="contactTag">যোগাযোগ</span>
+        <h2><span data-i18n="contactH1">চলুন একসাথে</span> <span class="grad-text" data-i18n="contactH2">কাজ করি</span></h2>
+        <p data-i18n="contactSub">মনে কোনো প্রজেক্ট আছে? মেসেজ দিন — সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দিই।</p>
       </div>
       <div class="contact-grid">
         <div class="glass reveal">
-          <h3>📬 Send a Message</h3>
+          <h3>📬 <span data-i18n="formTitle">মেসেজ পাঠান</span></h3>
           <form id="contactForm">
-            <div class="field"><label>Your Name</label><input type="text" id="cfName" required placeholder="John Doe"></div>
-            <div class="field"><label>Your Email</label><input type="email" id="cfEmail" required placeholder="john@example.com"></div>
-            <div class="field"><label>Message</label><textarea id="cfMsg" required placeholder="Hi Sani, I have a project for you..."></textarea></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send Message 🚀</button>
+            <div class="field"><label for="cfName" data-i18n="formName">আপনার নাম</label><input type="text" id="cfName" required placeholder="আপনার নাম" data-i18n-ph="formNamePh"></div>
+            <div class="field"><label for="cfEmail" data-i18n="formEmail">আপনার ইমেইল</label><input type="email" id="cfEmail" required placeholder="you@example.com"></div>
+            <div class="field"><label for="cfMsg" data-i18n="formMsg">মেসেজ</label><textarea id="cfMsg" required placeholder="হ্যালো সানি, আমার একটা প্রজেক্ট আছে..." data-i18n-ph="formMsgPh"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><span data-i18n="formSend">মেসেজ পাঠান</span> 🚀</button>
           </form>
         </div>
         <div class="glass reveal">
-          <h3>🔗 Get In Touch</h3>
+          <h3>🔗 <span data-i18n="touchTitle">যোগাযোগের মাধ্যম</span></h3>
           <div id="contactInfo"></div>
-          <button class="btn btn-ghost btn-sm" id="copyEmail" style="margin-top:16px">📧 Copy Email</button>
+          <button class="btn btn-ghost btn-sm" id="copyEmail" style="margin-top:16px">📧 <span data-i18n="copyEmail">ইমেইল কপি</span></button>
         </div>
       </div>
     </div>
@@ -653,8 +696,8 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
 </main>
 
 <footer>
-  <p>© <span id="year"></span> <span id="footerName">Sani</span> — Crafted with <span class="heart">♥</span> & lots of coffee ☕</p>
-  <p style="margin-top:6px;font-size:.82rem">👁️ <span id="visitCount">1</span> visits</p>
+  <p>© <span id="year"></span> <span id="footerName">Sani</span> — <span data-i18n="footerMade">ভালোবাসা</span> <span class="heart">♥</span> <span data-i18n="footerAnd">আর অনেক কফি</span> ☕ <span data-i18n="footerWith">দিয়ে বানানো</span></p>
+  <p style="margin-top:6px;font-size:.82rem">👁️ <span id="visitCount">1</span> <span data-i18n="visits">জন ভিজিট</span></p>
 </footer>
 
 <!-- CUSTOMIZE PANEL -->
@@ -672,6 +715,7 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
       <div class="p-field"><label>Roles (comma separated)</label><input type="text" id="inRoles" placeholder="Developer, Designer"></div>
       <div class="p-field"><label>Short Bio (hero)</label><textarea id="inBio"></textarea></div>
       <div class="p-field"><label>About Text</label><textarea id="inAbout"></textarea></div>
+      <div class="p-field"><label>Contact Form Key (Web3Forms / Formspree — optional)</label><input type="text" id="inFormKey" placeholder="https://formspree.io/f/xxxx othoba web3forms key"></div>
       <div class="p-field"><label>Avatar Emoji</label><input type="text" id="inAvatar" placeholder="✨"></div>
     </div>
 
@@ -797,6 +841,8 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
     <div class="p-group">
       <h4>🔒 Owner Mode</h4>
       <p class="panel-note" style="margin-bottom:9px">এই panel শুধু তুমি দেখতে পাচ্ছো। Visitors-রা দেখবে না।<br><br><b>লুকাতে:</b> Ctrl+Shift+L চাপো<br><b>আবার খুলতে:</b> Ctrl+Shift+C অথবা corner-এর 🎯 তে ৩ বার tap</p>
+      <div class="p-field"><label>Owner PIN (panel lock)</label><input type="password" id="inOwnerPin" placeholder="4+ digit — khali rakhle PIN off" autocomplete="new-password"></div>
+      <button class="mini-btn" id="btnSetPin" style="width:100%;margin-bottom:9px">🔐 PIN set koro</button>
       <button class="btn btn-ghost" id="btnLockOwner" style="width:100%">🔒 Lock (Customize লুকাও)</button>
     </div>
 
@@ -924,7 +970,7 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <div class="ai-head">
     <div class="ai-ava">🤖</div>
     <div style="min-width:0"><h4 id="aiTitle">Sani AI</h4><small><i></i> <span id="aiStatus" class="ai-status">🔵 Built-in AI</span></small></div>
-    <button class="ai-clear" id="aiClear" title="Clear chat">🗑️</button>
+    <button class="ai-clear" id="aiClear" title="Chat muchun" data-i18n-title="aiClearTitle">🗑️</button>
     <button class="ai-x" id="aiClose"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="useMyKeyBar">
@@ -945,14 +991,14 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
   <div id="aiMsgs"></div>
   <div class="ai-chips" id="aiChips"></div>
   <div class="ai-genbar">
-    <button class="gen-btn" id="genImgBtn">🖼️ Image</button>
-    <button class="gen-btn" id="genVidBtn">🎬 Video</button>
-    <button class="gen-btn" id="genMusBtn">🎵 Music</button>
-    <button class="gen-btn" id="genToggle" title="Show/hide quick buttons">✨ Suggestions</button>
+    <button class="gen-btn" id="genImgBtn">🖼️ <span data-i18n="aiImage">ছবি</span></button>
+    <button class="gen-btn" id="genVidBtn">🎬 <span data-i18n="aiVideo">ভিডিও</span></button>
+    <button class="gen-btn" id="genMusBtn">🎵 <span data-i18n="aiMusic">গান</span></button>
+    <button class="gen-btn" id="genToggle" title="Show/hide quick buttons">✨ <span data-i18n="aiSuggest">সাজেশন</span></button>
     <button class="gen-btn" id="genClearBtn" title="Clear chat">🗑️</button>
   </div>
   <div class="ai-input">
-    <input type="text" id="aiText" placeholder="Ask me anything...">
+    <input type="text" id="aiText" placeholder="যেকোনো কিছু জিজ্ঞেস করুন..." data-i18n-ph="aiPlaceholder">
     <button class="ai-mic" id="aiMic" title="Voice input">🎙️</button>
     <button class="ai-send" id="aiSend"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
   </div>
@@ -965,11 +1011,17 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
 <script>
 /* ================= STATE ================= */
 const DEFAULT_STATE = {
+  lang: "bn",
+  ownerPin: "",
   name: "Sani",
-  roles: ["Creative Developer","UI/UX Designer","Tech Enthusiast","Problem Solver"],
-  bio: "I craft beautiful, fast and interactive digital experiences. Passionate about clean code, stunning design and turning ideas into reality.",
-  about: "I'm Sani — a passionate developer who loves building things for the web. From sleek portfolios to full-blown applications, I focus on creating experiences that are not only functional but also beautiful and memorable. When I'm not coding, I'm exploring new technologies and pushing my creativity further.",
+  roles: ["ক্রিয়েটিভ ডেভেলপার","UI/UX ডিজাইনার","টেক এনথুজিয়াস্ট","প্রবলেম সলভার"],
+  rolesEn: ["Creative Developer","UI/UX Designer","Tech Enthusiast","Problem Solver"],
+  bio: "আমি সুন্দর, দ্রুত আর ইন্টারঅ্যাক্টিভ ডিজিটাল অভিজ্ঞতা বানাই। পরিষ্কার কোড, চমৎকার ডিজাইন আর নতুন আইডিয়াকে বাস্তবে রূপ দিতে ভালোবাসি।",
+  bioEn: "I craft beautiful, fast and interactive digital experiences. Passionate about clean code, stunning design and turning ideas into reality.",
+  about: "আমি সানি — ওয়েবের জন্য জিনিস বানাতে ভালোবাসি এমন একজন ডেভেলপার। ছিমছাম পোর্টফোলিও থেকে শুরু করে পুরো অ্যাপ্লিকেশন — শুধু কাজ করে এমন নয়, সুন্দর আর মনে রাখার মতো অভিজ্ঞতা বানাতেই আমার আগ্রহ। কোড না লেখার সময় নতুন প্রযুক্তি ঘেঁটে বেড়াই আর নিজের ক্রিয়েটিভিটিকে আরও এগিয়ে নিই।",
+  aboutEn: "I'm Sani — a passionate developer who loves building things for the web. From sleek portfolios to full-blown applications, I focus on creating experiences that are not only functional but also beautiful and memorable. When I'm not coding, I'm exploring new technologies and pushing my creativity further.",
   avatarEmoji: "✨",
+  formKey: "",
   accent: "#8b5cf6", accent2: "#06b6d4",
   bgMode: "aurora",
   socials: { github:"https://github.com/", facebook:"", instagram:"", youtube:"", linkedin:"", whatsapp:"+8801935758993", email:"hello@example.com" },
@@ -1148,6 +1200,99 @@ function loadState(){
 let state = loadState();
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 
+/* ================= i18n (Bangla / English) ================= */
+const I18N = {
+  bn: {
+    navHome:"হোম", navAbout:"পরিচিতি", navSkills:"দক্ষতা", navProjects:"প্রজেক্ট",
+    navServices:"সেবা", navFun:"মজার জোন", navFaq:"প্রশ্নোত্তর", navContact:"যোগাযোগ",
+    langTitle:"বাংলা / English", themeTitle:"ডার্ক / লাইট মোড",
+    heroBadge:"কাজের জন্য উপলব্ধ", heroHi:"হ্যালো, আমি",
+    heroCta1:"আমার কাজ দেখুন", heroCta2:"যোগাযোগ করুন", scroll:"স্ক্রল",
+    aboutTag:"পরিচিতি", aboutH1:"আমার", aboutH2:"সম্পর্কে", aboutH3:"কিছু কথা", aboutHello:"হ্যালো!",
+    skillsTag:"আমার দক্ষতা", skillsH1:"আমি যা", skillsH2:"সবচেয়ে ভালো", skillsH3:"পারি",
+    skillsSub:"প্রতিদিন যে টুল আর প্রযুক্তি নিয়ে কাজ করি।",
+    servicesTag:"সেবা", servicesH1:"আমি যা", servicesH2:"প্রদান করি",
+    servicesSub:"আপনার প্রয়োজন অনুযায়ী পেশাদার সেবা।",
+    projectsTag:"পোর্টফোলিও", projectsH1:"নির্বাচিত", projectsH2:"প্রজেক্ট",
+    projectsSub:"সম্প্রতি আমি যা যা বানিয়েছি।", viewProject:"প্রজেক্ট দেখুন",
+    funTag:"মজার জোন", funH1:"লাইভ", funH2:"মজার", funH3:"জোন",
+    funSub:"FreeAPI থেকে রিয়েল-টাইম ডেটা — ট্যাব চেপে উপভোগ করুন! 🎲",
+    funAnother:"আরেকটা!",
+    faqTag:"প্রশ্নোত্তর", faqH1:"সচরাচর", faqH2:"জিজ্ঞাসা",
+    contactTag:"যোগাযোগ", contactH1:"চলুন একসাথে", contactH2:"কাজ করি",
+    contactSub:"মনে কোনো প্রজেক্ট আছে? মেসেজ দিন — সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দিই।",
+    formTitle:"মেসেজ পাঠান", touchTitle:"যোগাযোগের মাধ্যম", formName:"আপনার নাম",
+    formEmail:"আপনার ইমেইল", formMsg:"মেসেজ", formNamePh:"আপনার নাম",
+    formMsgPh:"হ্যালো সানি, আমার একটা প্রজেক্ট আছে...", formSend:"মেসেজ পাঠান", copyEmail:"ইমেইল কপি",
+    footerMade:"ভালোবাসা", footerAnd:"আর অনেক কফি", footerWith:"দিয়ে বানানো", visits:"জন ভিজিট",
+    aiPlaceholder:"যেকোনো কিছু জিজ্ঞেস করুন...", aiClearTitle:"চ্যাট মুছুন",
+    aiSuggest:"সাজেশন", aiImage:"ছবি", aiVideo:"ভিডিও", aiMusic:"গান",
+    stat1:"প্রজেক্ট সম্পন্ন", stat2:"বছরের অভিজ্ঞতা", stat3:"সন্তুষ্ট ক্লায়েন্ট", stat4:"সাফল্যের হার"
+  },
+  en: {
+    navHome:"Home", navAbout:"About", navSkills:"Skills", navProjects:"Projects",
+    navServices:"Services", navFun:"Fun Zone", navFaq:"FAQ", navContact:"Contact",
+    langTitle:"Bangla / English", themeTitle:"Dark / Light mode",
+    heroBadge:"Available for work", heroHi:"Hi, I'm",
+    heroCta1:"View My Work", heroCta2:"Get In Touch", scroll:"Scroll",
+    aboutTag:"About Me", aboutH1:"A Little", aboutH2:"About", aboutH3:"Me", aboutHello:"Hello there!",
+    skillsTag:"My Skills", skillsH1:"What I", skillsH2:"Do Best", skillsH3:"",
+    skillsSub:"Tools and technologies I work with every day.",
+    servicesTag:"Services", servicesH1:"What I", servicesH2:"Offer",
+    servicesSub:"Professional services tailored to your needs.",
+    projectsTag:"Portfolio", projectsH1:"Featured", projectsH2:"Projects",
+    projectsSub:"Some of the things I've built recently.", viewProject:"View Project",
+    funTag:"Fun Zone", funH1:"Live", funH2:"Fun", funH3:"Zone",
+    funSub:"Real-time data from FreeAPI — click a tab and enjoy! 🎲",
+    funAnother:"Another One!",
+    faqTag:"FAQ", faqH1:"Frequently Asked", faqH2:"Questions",
+    contactTag:"Contact", contactH1:"Let's Work", contactH2:"Together",
+    contactSub:"Have a project in mind? Send me a message — I usually reply within 24 hours.",
+    formTitle:"Send a Message", touchTitle:"Get In Touch", formName:"Your Name",
+    formEmail:"Your Email", formMsg:"Message", formNamePh:"John Doe",
+    formMsgPh:"Hi Sani, I have a project for you...", formSend:"Send Message", copyEmail:"Copy Email",
+    footerMade:"made with", footerAnd:"love & lots of coffee", footerWith:"", visits:"visits",
+    aiPlaceholder:"Ask me anything...", aiClearTitle:"Clear chat",
+    aiSuggest:"Suggestions", aiImage:"Image", aiVideo:"Video", aiMusic:"Music",
+    stat1:"Projects Done", stat2:"Years Experience", stat3:"Happy Clients", stat4:"Success Rate"
+  }
+};
+const LANG_KEY = "sani_lang";
+function lang(){ 
+  let l = "";
+  try{ l = localStorage.getItem(LANG_KEY) || ""; }catch(e){}
+  if(l === "bn" || l === "en") return l;
+  return (state && state.lang === "en") ? "en" : "bn";
+}
+function t(key){ const d = I18N[lang()] || I18N.bn; return d[key] !== undefined ? d[key] : (I18N.bn[key] || key); }
+function applyLang(){
+  const L = lang();
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = t(el.dataset.i18n);
+    if(v !== undefined && v !== "") el.textContent = v;
+    else if(L === "en") el.textContent = "";
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  /* dynamic content follows the language too */
+  if(typeof renderIdentity === "function") renderIdentity();
+  if(typeof renderStats === "function") renderStats();
+  if(typeof renderServices === "function") renderServices();
+  if(typeof renderFaqs === "function") renderFaqs();
+  if(typeof renderProjects === "function") renderProjects();
+  if(typeof renderChips === "function") renderChips();
+  if(typeof startTyping === "function") startTyping();
+  document.title = (state.name || "Sani") + (L === "bn" ? " — পোর্টফোলিও" : " — Portfolio");
+  const lb = $("langBtn"); if(lb) lb.textContent = L === "bn" ? "বাং" : "EN";
+}
+function setLang(l){
+  try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+  state.lang = l;
+  applyLang();
+  toast(l === "bn" ? "🇧🇩 ভাষা: বাংলা" : "🇬🇧 Language: English");
+}
+
 /* ================= ICONS ================= */
 const ICONS = {
   github:'<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
@@ -1169,11 +1314,13 @@ function renderIdentity(){
   $("footerName").textContent = name;
   $("plName").textContent = name;
   $("aiTitle").textContent = name + " AI";
-  $("logoBadge").textContent = (name.trim()[0] || "S").toUpperCase();
   $("avatar").textContent = state.avatarEmoji || (name.trim()[0] || "✨");
-  $("heroBio").textContent = state.bio;
-  $("aboutText").textContent = state.about;
-  const words = (state.roles && state.roles.length ? state.roles : ["Creative Developer"]);
+  const EN = (typeof lang === "function" && lang() === "en");
+  $("heroBio").textContent = EN ? (state.bioEn || state.bio) : (state.bio || state.bioEn);
+  $("aboutText").textContent = EN ? (state.aboutEn || state.about) : (state.about || state.aboutEn);
+  const words = EN
+    ? ((state.rolesEn && state.rolesEn.length) ? state.rolesEn : ["Creative Developer"])
+    : ((state.roles && state.roles.length) ? state.roles : ["ক্রিয়েটিভ ডেভেলপার"]);
   $("marqueeTrack").innerHTML = "<span>" + words.map(w => esc(w.toUpperCase()) + " <b>✦</b>").join(" ") + "</span><span>" + words.map(w => esc(w.toUpperCase()) + " <b>✦</b>").join(" ") + "</span>";
 }
 function renderSocials(){
@@ -1210,18 +1357,19 @@ function renderSkills(){
   initTilt();
 }
 function renderProjects(){
-  $("projectsGrid").innerHTML = state.projects.map(p => `
+  $("projectsGrid").innerHTML = state.projects.map((p,pi) => `
     <div class="proj tilt reveal visible">
       <span class="tag">${esc(p.tag || "Project")}</span>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
-      <a class="go" href="${esc(p.link || "#")}" target="_blank" rel="noopener">View Project <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+      <a class="go" href="${esc(p.link || "#")}" target="_blank" rel="noopener">${esc(t("viewProject"))} <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
     </div>`).join("") || '<p style="color:var(--muted)">No projects yet — add some from the Customize panel ⚙️</p>';
   initTilt();
 }
 function renderStats(){
-  $("statsRow").innerHTML = state.stats.map(s => `
-    <div class="stat"><div class="num grad-text"><span class="count" data-v="${esc(s.value)}">0</span></div><div class="lbl">${esc(s.label)}</div></div>`).join("");
+  const statNames = ["stat1","stat2","stat3","stat4"];
+  $("statsRow").innerHTML = state.stats.map((s,i) => `
+    <div class="stat"><div class="num grad-text"><span class="count" data-v="${esc(s.value)}">0</span></div><div class="lbl">${esc(t(statNames[i]) || s.label)}</div></div>`).join("");
   initCounters();
 }
 function renderSections(){
@@ -1248,7 +1396,10 @@ let typeTimer = null;
 function startTyping(){
   clearTimeout(typeTimer);
   const el = $("typedText");
-  const words = (state.roles && state.roles.length ? state.roles : ["Creative Developer"]);
+  const EN = (typeof lang === "function" && lang() === "en");
+  const words = EN
+    ? ((state.rolesEn && state.rolesEn.length) ? state.rolesEn : ["Creative Developer"])
+    : ((state.roles && state.roles.length) ? state.roles : ["ক্রিয়েটিভ ডেভেলপার"]);
   let wi = 0, ci = 0, del = false;
   (function tick(){
     const w = words[wi % words.length];
@@ -1360,10 +1511,32 @@ const openPanel = () => {
    3) URL:  .../index.html#owner
    Unlock persists in localStorage. Lock again: Ctrl+Shift+L
 ----------------------------------------------------------- */
-function unlockOwner(showToast){
+/* Owner mode is bound to THIS device + a PIN, so a visitor typing #owner
+   (or editing localStorage by hand) can no longer open the Customize panel. */
+const OWNER_PIN_HASH = "owner";   /* replaced with a SHA-256 hash when a PIN is set */
+async function sha256(str){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+function ownerGateOn(){ return !!state.ownerPin; }
+async function unlockOwner(showToast){
+  if(ownerGateOn()){
+    let deviceOk = false;
+    try{ deviceOk = localStorage.getItem("sani_owner_device") === "1"; }catch(e){}
+    if(!deviceOk){
+      const pin = prompt("🔐 Owner PIN dao");
+      if(pin === null) return false;
+      const h = await sha256("sani:" + pin.trim());
+      if(h !== state.ownerPin){
+        toast("❌ PIN bhul");
+        return false;
+      }
+      try{ localStorage.setItem("sani_owner_device","1"); }catch(e){}
+    }
+  }
   document.body.classList.add("owner");
-  try{ localStorage.setItem("sani_owner","1"); }catch(e){}
   if(showToast) toast("🔓 Owner mode ON — Customize panel চালু হয়েছে");
+  return true;
 }
 function lockOwner(){
   document.body.classList.remove("owner");
@@ -1374,7 +1547,8 @@ function lockOwner(){
 (function initOwner(){
   let saved = false;
   try{ saved = localStorage.getItem("sani_owner") === "1"; }catch(e){}
-  if(saved || /owner/i.test(location.hash)){ document.body.classList.add("owner"); }
+  /* only this device can be remembered; the old "#owner" shortcut is gone */
+  if(saved && !ownerGateOn()){ document.body.classList.add("owner"); }
   const dot = $("ownerDot");
   if(!dot) return;
   let taps = 0, timer = null;
@@ -1389,7 +1563,10 @@ function lockOwner(){
   };
   dot.addEventListener("click", onTap);
   dot.addEventListener("touchstart", e => { e.preventDefault(); onTap(); }, {passive:false});
-  if(location.hash === "#owner"){ history.replaceState(null, "", location.pathname); setTimeout(()=>unlockOwner(true), 900); }
+  if(/^#owner$/i.test(location.hash)){
+    history.replaceState(null, "", location.pathname);
+    if(ownerGateOn()) setTimeout(()=>unlockOwner(true), 600);
+  }
 })();
 addEventListener("keydown", e => {
   const mod = e.ctrlKey || e.metaKey;
@@ -1398,7 +1575,7 @@ addEventListener("keydown", e => {
 });
 const closePanel = () => panel.classList.remove("open");
 $("panelToggle").onclick = openPanel;
-$("navCustomize").onclick = openPanel;
+$("navCustomize").onclick = () => { if(document.body.classList.contains("owner")) openPanel(); else unlockOwner(true).then(ok => { if(ok) openPanel(); }); };
 $("panelClose").onclick = closePanel;
 addEventListener("keydown", e => { if(e.key === "Escape"){ closePanel(); $("publishModal").classList.remove("open"); } });
 
@@ -1422,6 +1599,7 @@ function syncPanel(){
   $("inRoles").value = (state.roles||[]).join(", ");
   $("inBio").value = state.bio;
   $("inAbout").value = state.about;
+  if($("inFormKey")) $("inFormKey").value = state.formKey || "";
   $("inAvatar").value = state.avatarEmoji;
   $("inGithub").value = state.socials.github || "";
   $("inFacebook").value = state.socials.facebook || "";
@@ -1447,6 +1625,7 @@ bindText("inName", null, v => { state.name = v; renderIdentity(); });
 bindText("inRoles", null, v => { state.roles = v.split(",").map(s=>s.trim()).filter(Boolean); renderIdentity(); startTyping(); });
 bindText("inBio", null, v => { state.bio = v; renderIdentity(); });
 bindText("inAbout", null, v => { state.about = v; renderIdentity(); });
+bindText("inFormKey", null, v => { state.formKey = v.trim(); });
 bindText("inAvatar", null, v => { state.avatarEmoji = v; renderIdentity(); });
 ["github","facebook","instagram","youtube","linkedin","whatsapp","email"].forEach(k => {
   const id = "in" + k[0].toUpperCase() + k.slice(1);
@@ -1535,17 +1714,52 @@ $("btnReset").onclick = () => {
   renderAll(); syncPanel(); startTyping(); saveState();
   toast("↺ Reset done!");
 };
-$("btnLockOwner").onclick = () => lockOwner();
+$("btnLockOwner").onclick = () => {
+  try{ localStorage.removeItem("sani_owner_device"); }catch(e){}
+  lockOwner();
+};
+$("btnSetPin").onclick = async () => {
+  const v = $("inOwnerPin").value.trim();
+  if(!v){ state.ownerPin = ""; saveState(); toast("🔓 PIN off — panel khali #owner e khulbe"); return; }
+  if(v.length < 4) return toast("⚠️ PIN kom se kom 4 character");
+  state.ownerPin = await sha256("sani:" + v);
+  $("inOwnerPin").value = "";
+  try{ localStorage.setItem("sani_owner_device","1"); }catch(e){}
+  saveState();
+  toast("🔐 PIN set — ei device e chalu, onno device e PIN lagbe");
+};
 $("btnPublish").onclick = () => $("publishModal").classList.add("open");
 $("modalClose").onclick = () => $("publishModal").classList.remove("open");
 $("publishModal").addEventListener("click", e => { if(e.target.id === "publishModal") $("publishModal").classList.remove("open"); });
 
 /* contact form */
-$("contactForm").onsubmit = e => {
+$("contactForm").onsubmit = async e => {
   e.preventDefault();
-  const n = $("cfName").value, em = $("cfEmail").value, m = $("cfMsg").value;
+  const n = $("cfName").value.trim(), em = $("cfEmail").value.trim(), m = $("cfMsg").value.trim();
+  const btn = e.target.querySelector('button[type="submit"]');
   const text = encodeURIComponent(`Hi ${state.name}! I'm ${n} (${em}).\n\n${m}`);
   const wa = (state.socials.whatsapp || "").replace(/\D/g,"");
+  const hero = $("heroName") ? state.name : "Sani";
+
+  /* 1) real email delivery if the owner configured a form endpoint
+        (Web3Forms or Formspree access key) — free, no server needed */
+  if(state.formKey){
+    btn && (btn.disabled = true);
+    try{
+      const isFormspree = /^https?:\/\//i.test(state.formKey);
+      const url = isFormspree ? state.formKey : "https://api.web3forms.com/submit";
+      const payload = isFormspree
+        ? { name:n, email:em, message:m, _subject:`New message from ${n} — ${hero}` }
+        : { access_key: state.formKey, name:n, email:em, message:m, subject:`New message from ${n} — ${hero}` };
+      const res = await fetch(url, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(payload) });
+      const ok = res.ok;
+      toast(ok ? "✅ Message pathano hoyeche — dhonyobad!" : "⚠️ Pathate parlam na, WhatsApp try koro");
+      if(ok){ e.target.reset(); btn && (btn.disabled = false); return; }
+    }catch(err){ /* fall through to WhatsApp */ }
+    btn && (btn.disabled = false);
+  }
+
+  /* 2) fallback: WhatsApp / mailto — always works without any setup */
   if(wa) window.open(`https://wa.me/${wa}?text=${text}`, "_blank");
   else if(state.socials.email) location.href = `mailto:${state.socials.email}?subject=${encodeURIComponent("New message from " + n)}&body=${text}`;
   else toast("⚠️ Age Customize panel e WhatsApp/Email add koro!");
@@ -2187,6 +2401,7 @@ $("funRefresh").onclick = loadFun;
 function tickClock(){
   $("clock").textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
 }
+$("langBtn").onclick = () => setLang(lang() === "bn" ? "en" : "bn");
 $("themeBtn").onclick = () => {
   document.body.classList.toggle("light");
   const light = document.body.classList.contains("light");
@@ -2565,7 +2780,11 @@ $("genToggle").onclick = () => {
 
 /* ================= INIT ================= */
 $("year").textContent = new Date().getFullYear();
-renderAll(); syncPanel(); startTyping(); initReveal();
+renderAll(); applyLang(); syncPanel(); startTyping(); initReveal();
+/* PWA: installable + offline */
+if("serviceWorker" in navigator && location.protocol === "https:"){
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
 tickClock(); setInterval(tickClock, 1000);
 loadFun();
 setTimeout(() => burstConfetti(90), 1400);
