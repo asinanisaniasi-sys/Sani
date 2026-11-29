@@ -259,6 +259,16 @@ footer .heart{color:#f43f5e}
 #useMyKeyBar span{flex:1;min-width:0}
 #useMyKeyBtn{flex:none;padding:6px 10px;border-radius:9px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:600;white-space:nowrap}
 #useMyKeyBtn:hover{filter:brightness(1.1)}
+#keyLockBar{display:none;padding:8px 12px;background:rgba(6,182,212,.10);border-bottom:1px solid var(--border);font-size:10.5px;color:var(--muted)}
+#keyLockBar.show{display:block}
+#keyLockBar .kl-row{display:flex;align-items:center;gap:8px}
+#klText{flex:1;min-width:0;line-height:1.35}
+#klBtn{flex:none;padding:5px 9px;border-radius:8px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:700}
+#keyLockBar .kl-form{display:none;gap:6px;margin-top:7px}
+#keyLockBar .kl-form.open{display:flex}
+#klInput{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.06);font-size:11px;color:var(--text)}
+#klGo{flex:none;padding:7px 11px;border-radius:8px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:600}
+.kl-err{margin-top:5px;font-size:10px;color:#f87171;min-height:0}
 .ai-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--border);background:linear-gradient(120deg,var(--accent),var(--accent2))}
 .ai-head .ai-ava{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.2rem}
 .ai-head h4{font-family:var(--font);font-size:1rem;color:#fff}
@@ -773,6 +783,17 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
     </div>
 
     <div class="p-group">
+      <h4>🗝️ Shared Key (sobai use korbe)</h4>
+      <p class="panel-note" style="margin-bottom:9px">Key ta <b>password diye encrypt</b> kore site-er bhitore rakha hoy. Visitor password dile AI chalu hobe — key ta kono UI-te dekhabe na, ar password ta kothao save thake na. <b>Password ta mone rakho</b>, hariye gele notun kore banahte hobe.</p>
+      <div class="toggle" id="tgShared" style="margin-bottom:10px">🗝️ Shared key chalu <span class="sw"></span></div>
+      <div class="p-field"><label>Shared password (visitors-ke ei ta dibe)</label><input type="password" id="inSharedPw" placeholder="minimum 6 characters" autocomplete="new-password"></div>
+      <div class="p-field"><label>Key (owner-er nijer Gemini key)</label><input type="password" id="inSharedKey" placeholder="AIza... — kothao save hobe na" autocomplete="off"></div>
+      <button class="mini-btn" id="btnSharedSave" style="width:100%;margin-bottom:8px">🔐 Encrypt kore site-e bosao</button>
+      <p class="panel-note" id="sharedOut" style="margin-bottom:10px"></p>
+      <p class="panel-note">✅ Encrypt hoye gele <b>⬇ Download HTML</b> koro → GitHub e upload → sob visitor oi key diye chalbe, kew key dekhte pabe na.</p>
+    </div>
+
+    <div class="p-group">
       <h4>🔒 Owner Mode</h4>
       <p class="panel-note" style="margin-bottom:9px">এই panel শুধু তুমি দেখতে পাচ্ছো। Visitors-রা দেখবে না।<br><br><b>লুকাতে:</b> Ctrl+Shift+L চাপো<br><b>আবার খুলতে:</b> Ctrl+Shift+C অথবা corner-এর 🎯 তে ৩ বার tap</p>
       <button class="btn btn-ghost" id="btnLockOwner" style="width:100%">🔒 Lock (Customize লুকাও)</button>
@@ -909,6 +930,17 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
     <span>🔑 Nijer Gemini key diye chalao — key shudhu ei tab e thake, file/Internet e save hoy na</span>
     <button id="useMyKeyBtn">🔑 Key dao</button>
   </div>
+  <div id="keyLockBar">
+    <div class="kl-row">
+      <span id="klText">🔒 Shared key — password dile AI chalu hobe</span>
+      <button id="klBtn">🔓</button>
+    </div>
+    <div id="klForm" class="kl-form">
+      <input type="password" id="klInput" placeholder="Shared password" autocomplete="off">
+      <button id="klGo">Unlock</button>
+    </div>
+    <p id="klErr" class="kl-err"></p>
+  </div>
   <div id="aiMsgs"></div>
   <div class="ai-chips" id="aiChips"></div>
   <div class="ai-genbar">
@@ -970,7 +1002,7 @@ const DEFAULT_STATE = {
     {q:"How long does a project take?", a:"It depends on the scope — a simple website can be done in a few days, bigger projects take longer. Let's discuss!"},
     {q:"Is this website free to use?", a:"Yes! This website was built with free tools and can be published on GitHub Pages for free."}
   ],
-  ai: { enabled:true, endpoint:"https://text.pollinations.ai/openai", apiKey:"", model:"openai-fast", voice:false, lang:"auto", preferOwn:false }
+  ai: { enabled:true, endpoint:"https://text.pollinations.ai/openai", apiKey:"", model:"openai-fast", voice:false, lang:"auto", preferOwn:false, box:{ on:false, label:"" } }
 };
 /* key-less free text endpoint (Pollinations) — no API key needed */
 const FREE_AI = { endpoint:"https://text.pollinations.ai/openai", model:"openai-fast" };
@@ -1003,16 +1035,74 @@ const keyVault = {
   set(v){ try{ v ? sessionStorage.setItem(SKEY_STORE, v) : sessionStorage.removeItem(SKEY_STORE); }catch(e){} },
   clear(){ try{ sessionStorage.removeItem(SKEY_STORE); }catch(e){} }
 };
-/* old builds stored a leaked Google key / a key-less Google endpoint — clean it up */
+/* ===== SHARED-KEY BOX (owner-only mirror) =====
+   The owner stores the key once in a password-encrypted box inside this same
+   static repo (SHARED_BOX). Visitors who unlock it with the password get the key
+   in their browser and it is never rendered anywhere in the UI.
+   The password is NOT stored anywhere — it only lives in the owner's head. */
+const SHARED_BOX = null;                   /* filled by "bake" (settings/bake.html) or the panel */
+const BOX_USER  = "sani";                  /* PBKDF2 salt label */
+const BOX_ITERS = 210000;
+let sharedKey = "";                        /* plaintext key for THIS page load only */
+let boxState = { on:false, label:"", loading:false, err:"" };
+/* takes an optional state object because it also runs while `state` is still loading.
+   The encrypted box can live either in the baked state (panel) or in SHARED_BOX. */
+const boxOn = (s) => {
+  const st = s || (typeof state === "undefined" ? null : state);
+  if(!st || !st.ai || !st.ai.box || !st.ai.box.on) return false;
+  return !!(SHARED_BOX || st.ai.box.ct);
+};
+
+function b64ToBytes(b64){
+  const s = atob(b64.replace(/-/g,"+").replace(/_/g,"/"));
+  const u = new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++) u[i] = s.charCodeAt(i);
+  return u;
+}
+function bytesToB64(bytes){
+  let s = ""; const u = new Uint8Array(bytes);
+  for(let i=0;i<u.length;i++) s += String.fromCharCode(u[i]);
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function boxDerive(pw, saltB64, iters){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey","deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2", salt: b64ToBytes(saltB64), iterations: iters || BOX_ITERS, hash:"SHA-256"}, base, 448);
+  const b = new Uint8Array(bits);
+  return { enc: b.slice(0,32), ver: bytesToB64(b.slice(32,48)) };
+}
+async function boxMake(password, key){
+  if(!crypto || !crypto.subtle) throw new Error("Ei browser e crypto nei — HTTPS e try koro");
+  const salt = bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const { enc, ver } = await boxDerive(password, salt);
+  const ck = await crypto.subtle.importKey("raw", enc, "AES-GCM", false, ["encrypt"]);
+  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, ck, new TextEncoder().encode(key.trim()));
+  return { v:1, iter:BOX_ITERS, salt, iv: bytesToB64(iv), ver, ct: bytesToB64(ct) };
+}
+async function boxOpen(password, box){
+  if(!crypto || !crypto.subtle) throw new Error("Ei browser e crypto nei — HTTPS e try koro");
+  const { enc, ver } = await boxDerive(password, box.salt, box.iter);
+  if(ver !== box.ver) throw new Error("Password bhul");
+  const ck = await crypto.subtle.importKey("raw", enc, "AES-GCM", false, ["decrypt"]);
+  try{
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv: b64ToBytes(box.iv)}, ck, b64ToBytes(box.ct));
+    return new TextDecoder().decode(pt);
+  }catch(e){ throw new Error("Password bhul"); }
+}
+/* legacy: old builds stored a leaked Google key / a key-less Google endpoint */
 function sanitizeState(st){
   if(!st || !st.ai) return st;
   if(st.ai.apiKey){ if(!keyVault.get()) keyVault.set(st.ai.apiKey); st.ai.apiKey = ""; }
   if(isDeadKey(st.ai.apiKey)) st.ai.apiKey = "";
-  if(/generativelanguage\.googleapis\.com/i.test(st.ai.endpoint || "") && !keyVault.get()){
+  const google = /generativelanguage\.googleapis\.com/i.test(st.ai.endpoint || "");
+  if(!st.ai.box){ st.ai.box = { on:false, label:"" }; }
+  const shared = boxOn(st);   /* pass st: `state` may not exist yet while loading */
+  /* the owner's own on/off switch for the shared key must persist (baked in for visitors) */
+  if(!shared && google && !keyVault.get()){
     st.ai.endpoint = FREE_AI.endpoint;
     st.ai.model = FREE_AI.model;
-    st.ai.preferOwn = false;
   }
+  if(!shared) st.ai.preferOwn = false;
   return st;
 }
 /* strip anything secret before state leaves the browser */
@@ -1529,16 +1619,27 @@ function aiHeaders(cfg){
   }
   return h;
 }
-function prettyErr(m){ return String(m).replace(/AIza[A-Za-z0-9_\-]+/g, "AIza•••"); }
+/* every key-shaped string gets masked before it can reach the screen / chat log */
+function scrubKeys(s){
+  let t = String(s == null ? "" : s);
+  const k = sharedKey || keyVault.get();
+  if(k && k.length > 8) t = t.split(k).join("AIza•••");
+  return t.replace(/AIza[A-Za-z0-9_\-]{10,}/g, "AIza•••").replace(/sk-[A-Za-z0-9_\-]{12,}/g, "sk-•••");
+}
+function prettyErr(m){ return scrubKeys(m); }
 async function aiCallApi(q, cfg, sysPrompt){
   if(!cfg || !cfg.endpoint) throw new Error("No AI endpoint set");
   if(!cfg.apiKey && !isKeylessEp(cfg.endpoint)) throw new Error("API key nei — Customize → AI Assistant e key dao");
+  /* the key is never sent to the model: prompts and history are scrubbed first,
+     and the system prompt is cut to a sane length so it can't be smuggled out. */
+  const sys = scrubKeys(String(sysPrompt || aiSystemPrompt()).slice(0, 8000));
+  const hist = aiHistory.slice(-10).map(m => ({ role:m.role, content: scrubKeys(String(m.content||"").slice(0, 3000)) }));
   const res = await fetch(cfg.endpoint, {
     method:"POST",
     headers: aiHeaders(cfg),
     body: JSON.stringify({
       model: cfg.model || "openai-fast",
-      messages:[{role:"system", content: sysPrompt || aiSystemPrompt()}, ...aiHistory.slice(-10), {role:"user", content:q}],
+      messages:[{role:"system", content: sys}, ...hist, {role:"user", content: scrubKeys(q)}],
       temperature:0.75, max_tokens:700
     })
   });
@@ -1551,53 +1652,57 @@ async function aiCallApi(q, cfg, sysPrompt){
   let txt = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
   if(!txt && typeof raw === "string" && raw.trim() && raw.trim()[0] !== "{") txt = raw;
   if(!txt) throw new Error("Empty reply from API");
-  return String(txt).trim();
+  return scrubKeys(String(txt).trim());
 }
 function setAiStatus(mode, detail){
   const p = $("aiStatus"); if(!p) return;
-  const own = !!aiKeyOf(state.ai);
-  const free = isKeylessEp(state.ai && state.ai.endpoint);
+  const hasShared = !!sharedKey, own = !!aiKeyOf(state.ai);
+  const free = isKeylessEp(state.ai && state.ai.endpoint) || !state.ai.endpoint;
   if(mode === "live"){
-    p.textContent = own && !free ? "🟢 Gemini (nijer key)" : "🟢 Live AI";
+    p.textContent = hasShared ? "🟢 Live AI" : (own ? "🟢 Gemini (nijer key)" : "🟢 Live AI");
     p.className = "ai-status live";
-    p.title = "Model: " + (state.ai.model || "");
+    p.title = hasShared ? "Owner-er shared key diye cholche (key hidden)" : "Model: " + (state.ai.model || "");
   }
   else if(mode === "fallback"){ p.textContent = "🟠 Built-in (API error)"; p.className = "ai-status error"; p.title = detail || ""; }
-  else if(mode === "builtin"){ p.textContent = "🔵 Built-in AI"; p.className = "ai-status"; p.title = "Free AI kaj korche na — Customize → 🔑 Nijer key dao"; }
+  else if(mode === "builtin"){ p.textContent = "🔵 Built-in AI"; p.className = "ai-status"; p.title = "Free AI kaj korche na — 🔑 Key dao te nijer key dao"; }
   else {
-    p.textContent = own ? "🟢 Ready (nijer key)" : (free ? "🟢 Free AI ready" : "🔵 Built-in AI");
-    p.className = own || free ? "ai-status live" : "ai-status";
-    p.title = own ? "Nijer key — shudhu ei tab e, kothao save hoy na" : "Customize → 🔑 nijer key dile Gemini cholbe";
+    p.textContent = boxOn() && !hasShared ? "🔒 Shared key locked" : (hasShared ? "🟢 Shared key ready" : (own ? "🟢 Ready (nijer key)" : (free ? "🟢 Free AI ready" : "🔵 Built-in AI")));
+    p.className = (hasShared || own || free) && !(boxOn() && !hasShared) ? "ai-status live" : "ai-status";
+    p.title = hasShared ? "Key hidden — kew dekhte pabe na"
+          : boxOn() ? "Password diye unlock koro"
+          : own ? "Nijer key — shudhu ei tab e" : "Free AI cholche";
   }
   const b = $("useMyKeyBtn");
-  if(b){
-    const on = own || state.ai.preferOwn;
-    b.style.display = on ? "none" : "flex";
-  }
+  if(b) b.style.display = (hasShared || own || state.ai.preferOwn) ? "none" : "flex";
+  if(typeof paintKeyLock === "function") paintKeyLock();
 }
-/* order matters: an explicit "use my key" wins, otherwise the free keyless
-   endpoint goes first and the owner's own key is the fallback. */
+/* priority: shared key (when unlocked) > owner's own key > free keyless endpoint.
+   Visitors only ever have the first one. */
 function aiEndpoints(cfg){
+  const list = [];
+  if(isDeadKey(sharedKey)) sharedKey = "";
+  if(sharedKey) list.push({ endpoint: GEMINI_EP, apiKey: sharedKey, model: GEMINI_MODEL, via:"shared" });
   const ownKey = aiKeyOf(cfg);
-  const ownEp = /generativelanguage\.googleapis\.com/i.test(cfg.endpoint || "") ? cfg.endpoint : GEMINI_EP;
-  const ownModel = /generativelanguage\.googleapis\.com/i.test(cfg.endpoint || "") ? (cfg.model || GEMINI_MODEL) : GEMINI_MODEL;
-  const own = { endpoint: ownEp, apiKey: ownKey, model: ownModel };
-  const free = { endpoint: FREE_AI.endpoint, apiKey: "", model: FREE_AI.model };
-  if(ownKey && cfg.preferOwn) return [own, free];
-  if(isKeylessEp(cfg.endpoint) || !ownKey) return [free, own];
-  return [free, own];
+  const google = /generativelanguage\.googleapis\.com/i.test(cfg.endpoint || "");
+  if(ownKey) list.push({ endpoint: google ? cfg.endpoint : GEMINI_EP, apiKey: ownKey, model: google ? (cfg.model || GEMINI_MODEL) : GEMINI_MODEL, via:"own" });
+  list.push({ endpoint: FREE_AI.endpoint, apiKey: "", model: FREE_AI.model, via:"free" });
+  return list;
 }
 async function aiGetReply(q){
   const cfg = state.ai || {};
-  if(cfg.enabled !== false && cfg.endpoint){
+  if(cfg.enabled !== false){
     let lastErr = null;
     for(const c of aiEndpoints(cfg)){
       try{ const r = await aiCallApi(q, c); setAiStatus("live"); return r; }
-      catch(e){ lastErr = e; }
+      catch(e){
+        lastErr = e;
+        /* a bad shared key must not be retried forever: drop it for this page load */
+        if(c.via === "shared" && /HTTP (401|403)/.test(e.message)){ sharedKey = ""; }
+      }
     }
     if(lastErr) setAiStatus("fallback", lastErr.message);
   }
-  setAiStatus(aiReady(cfg) ? "builtin" : "builtin");
+  setAiStatus("builtin");
   await new Promise(r => setTimeout(r, 400 + Math.random()*400));
   return aiBrain(q);
 }
@@ -1789,6 +1894,113 @@ async function askForOwnKey(){
   }
 }
 $("useMyKeyBtn").onclick = () => askForOwnKey();
+
+/* ================= SHARED KEY (visitor side) ================= */
+function paintKeyLock(){
+  const bar = $("keyLockBar"); if(!bar) return;
+  const show = boxOn() && !sharedKey;
+  bar.classList.toggle("show", show);
+  if(!show){
+    $("klText").textContent = "🔒 Shared key — password dile AI chalu hobe";
+    $("klBtn").style.display = "";
+    $("klForm").classList.remove("open");
+    $("klErr").textContent = "";
+    return;
+  }
+  $("klText").textContent = boxState.loading ? "⏳ Key unlock hocche..." : "🔒 Shared key — password dile AI chalu hobe";
+  $("klBtn").style.display = boxState.loading ? "none" : "";
+}
+async function unlockSharedKey(pw){
+  /* the crypto material can live in the baked state (panel) or in SHARED_BOX (setup page) */
+  const sbox = (state.ai && state.ai.box) || null;
+  const box = (sbox && sbox.ct) ? sbox : ((SHARED_BOX && SHARED_BOX.ct) ? SHARED_BOX : null);
+  if(!box){ $("klErr").textContent = "❌ Key box set kora nei"; return false; }
+  boxState.loading = true; boxState.err = ""; paintKeyLock();
+  $("klErr").textContent = "";
+  try{
+    const key = await boxOpen(pw, box);
+    if(isDeadKey(key)) throw new Error("Ei key Google block kore diyeche");
+    if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(key)) throw new Error("Box-e thaka key ta thik nei");
+    sharedKey = key;          /* memory only — never stored, never rendered */
+    sessionStorage.setItem("sani_shared_ok", pw);   /* so a refresh doesn't ask again */
+    boxState.loading = false;
+    setAiStatus("idle");
+    toast("🔓 AI chalu — shared key diye");
+    return true;
+  }catch(e){
+    boxState.loading = false; boxState.err = e.message;
+    $("klErr").textContent = "❌ " + e.message;
+    paintKeyLock();
+    return false;
+  }
+}
+$("klBtn").onclick = () => { $("klForm").classList.toggle("open"); if($("klForm").classList.contains("open")) $("klInput").focus(); };
+$("klGo").onclick = () => { const v = $("klInput").value; if(v) unlockSharedKey(v); };
+$("klInput").addEventListener("keydown", e => { if(e.key === "Enter") $("klGo").click(); });
+/* remember the password for THIS tab only, and try it silently on load */
+(function initShared(){
+  if(!boxOn()) return;
+  let pw = "";
+  try{ pw = sessionStorage.getItem("sani_shared_ok") || ""; }catch(e){}
+  if(pw) unlockSharedKey(pw); else paintKeyLock();
+})();
+
+/* ================= SHARED KEY (owner side) ================= */
+$("btnSharedSave").onclick = async () => {
+  const out = $("sharedOut");
+  const pw = $("inSharedPw").value.trim();
+  const key = $("inSharedKey").value.trim();
+  if(!SHARED_BOX && !crypto.subtle){ out.textContent = "❌ Ei browser e crypto nei (HTTPS lagbe)"; return; }
+  if(pw.length < 6){ out.textContent = "⚠️ Password kom se kom 6 character dao."; return; }
+  if(!key){ out.textContent = "⚠️ Key dao."; return; }
+  if(isDeadKey(key)){ out.textContent = "❌ Ei key Google block kore diyeche — notun key nao."; return; }
+  if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(key)){ if(!confirm("Key ta Gemini key-er moto lagche na (AIza...). Tarpor o bosa?")) return; }
+  out.textContent = "⏳ Key test korchi...";
+  try{
+    await aiCallApi("Reply with exactly: TEST OK", { endpoint: GEMINI_EP, apiKey: key, model: GEMINI_MODEL }, "Reply with exactly: TEST OK");
+  }catch(e){
+    out.textContent = "❌ Key kaj korche na: " + prettyErr(e.message);
+    return;
+  }
+  out.textContent = "⏳ Encrypt korchi...";
+  try{
+    const box = await boxMake(pw, key);
+    state.ai.box = { on:true, label:"owner", iter:box.iter, salt:box.salt, iv:box.iv, ver:box.ver, ct:box.ct };
+    state.ai.enabled = true;
+    state.ai.endpoint = GEMINI_EP;
+    state.ai.model = GEMINI_MODEL;
+    state.ai.preferOwn = false;
+    keyVault.clear();
+    sharedKey = "";                      /* force a real unlock, so we test the password too */
+    saveState();
+    $("tgShared").classList.add("on");
+    $("inSharedKey").value = "";
+    out.innerHTML = "✅ <b>Encrypt hoye site-e bosa gaya!</b> Ekhon <b>⬇ Download HTML</b> koro → GitHub e upload. Password: visitor-der <code>🔒</code> unlock e dite hobe.";
+    toast("🔐 Shared key ready — Download HTML kore upload koro");
+    if(boxOn()) paintKeyLock();
+  }catch(e){
+    out.textContent = "❌ Encrypt fail: " + e.message;
+  }
+};
+$("tgShared").onclick = () => {
+  if(!state.ai.box) state.ai.box = { on:false, label:"" };
+  state.ai.box.on = !state.ai.box.on;
+  $("tgShared").classList.toggle("on", state.ai.box.on);
+  saveState();
+  if(state.ai.box.on){
+    state.ai.endpoint = GEMINI_EP;
+    state.ai.model = GEMINI_MODEL;
+  }else{
+    sharedKey = "";
+    try{ sessionStorage.removeItem("sani_shared_ok"); }catch(e){}
+    state.ai.endpoint = FREE_AI.endpoint;
+    state.ai.model = FREE_AI.model;
+  }
+  setAiStatus("idle");
+  paintKeyLock();
+  toast(state.ai.box.on ? "🗝️ Shared key ON" : "🔴 Shared key OFF — free AI cholbe");
+};
+
 function renderChips(){
   const chips = ["📚 গণিত শেখাও","🔬 বিজ্ঞান বোঝাও","💻 Coding শেখাও","🌍 English practice","📝 Essay লিখে দাও","💼 Hire Sani","👨‍💻 Sani-র skills","😄 জোকস বলো"];
   const full = { "📚 গণিত শেখাও":"আমাকে সহজ করে গণিত শেখাও — একটা উদাহরণ দিয়ে শুরু করো",

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sani — Shared Key Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--accent:#8b5cf6;--accent2:#06b6d4;--bg:#06060b;--text:#f5f5f7;--muted:#9ca3af;--border:rgba(255,255,255,.09);--card:rgba(255,255,255,.04)}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;min-height:100vh;padding:28px 16px 60px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,5vw,30px);letter-spacing:-.02em;margin-bottom:6px}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+input{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:14px;margin-bottom:14px}
+input:focus{outline:none;border-color:var(--accent)}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:progress}
+button.ghost{background:transparent;border:1px solid var(--border);color:var(--text);font-weight:600;margin-top:10px}
+.out{font-size:13px;margin-top:12px;white-space:pre-wrap;word-break:break-word}
+.ok{color:#34d399}.err{color:#f87171}.warn{color:#fbbf24}
+pre{background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:11px;padding:12px;font-size:11px;overflow:auto;max-height:260px;margin-top:10px}
+.steps{font-size:12.5px;color:var(--muted);padding-left:18px}
+.steps li{margin-bottom:6px}
+.steps b{color:var(--text)}
+.warnbox{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07);font-size:12.5px;color:#fde68a}
+a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔐 Shared Key <span class="grad">Setup</span></h1>
+  <p class="lead">Ei page ta <b>shudhu tumi</b> chala (nijer computer-e file ta kholo, ba GitHub Pages e ei page ta delete kore deo upload er age). Key ta password diye encrypt hoy — password chhara keu key ber korte parbe na.</p>
+
+  <div class="card">
+    <label>Shared password (visitors-ke ei ta dibe)</label>
+    <input type="password" id="pw" placeholder="minimum 8 characters — mone rakho!" autocomplete="new-password">
+    <label>Gemini API key</label>
+    <input type="password" id="key" placeholder="AIza..." autocomplete="off">
+    <label>Confirm password</label>
+    <input type="password" id="pw2" placeholder="abar likho" autocomplete="new-password">
+    <button id="go">🔐 Encrypt &amp; Generate box</button>
+    <div class="out" id="out"></div>
+  </div>
+
+  <div class="card warnbox">
+    ⚠️ <b>Sotti kotha:</b> password ta jekono visitor jante parbe (tumi debe), tai se nijer browser-er code/network tab dekhe key ber korte <i>parbe</i> — encryption shudhu key ta plain text-e site-er bhitore na rakhar jonno. Tai: free tier key use koro, billing add koro na, ar AI Studio theke "Restrict to Gemini API only" dao. Beshi safety dorkar hole ekta chhoto proxy server lagbe — seta static GitHub Pages e hoy na.
+  </div>
+
+  <div class="card">
+    <label>Ei box ta <code>index.html</code>-er <code>const SHARED_BOX = ...</code> line e bosao</label>
+    <button class="ghost" id="copy">📋 Copy box</button>
+    <button class="ghost" id="dl">⬇ index.html update kore download koro</button>
+    <pre id="boxout">—</pre>
+    <ol class="steps">
+      <li><b>⬇ Download</b> e click koro → notun <code>index.html</code> paabe (box bosa no hoye)</li>
+      <li>GitHub repo → <b>index.html</b> → Edit → sob delete kore notun file-er lekha paste koro → Commit</li>
+      <li>1-2 minute por site live. Visitor <b>🔒</b> button e password dile AI chalu hobe</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const OUT = $("out"), BOXOUT = $("boxout");
+let builtBox = null;
+
+const b64ToBytes = b64 => {
+  const s = atob(b64.replace(/-/g,"+").replace(/_/g,"/"));
+  const u = new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++) u[i] = s.charCodeAt(i);
+  return u;
+};
+const bytesToB64 = bytes => {
+  let s = ""; const u = new Uint8Array(bytes);
+  for(let i=0;i<u.length;i++) s += String.fromCharCode(u[i]);
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+};
+async function derive(pw, salt, iters){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2", salt: b64ToBytes(salt), iterations: iters, hash:"SHA-256"}, base, 448);
+  const b = new Uint8Array(bits);
+  return { enc: b.slice(0,32), ver: bytesToB64(b.slice(32,48)) };
+}
+async function makeBox(pw, key){
+  const iters = 210000;
+  const salt = bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const { enc, ver } = await derive(pw, salt, iters);
+  const ck = await crypto.subtle.importKey("raw", enc, "AES-GCM", false, ["encrypt"]);
+  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, ck, new TextEncoder().encode(key.trim()));
+  return { v:1, iter:iters, salt, iv:bytesToB64(iv), ver, ct:bytesToB64(ct) };
+}
+/* quick Gemini check so you don't publish a dead key */
+async function testKey(key){
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+key },
+    body: JSON.stringify({ model:"gemini-2.5-flash", messages:[{role:"user",content:"Reply with exactly: TEST OK"}], max_tokens:20 })
+  });
+  const raw = await res.text();
+  if(!res.ok){
+    let d = raw.slice(0,200);
+    try{ const j = JSON.parse(raw); d = (j.error && (j.error.message || j.error)) || d; }catch(_){}
+    throw new Error("HTTP " + res.status + " — " + String(d).replace(/AIza[0-9A-Za-z_\-]+/g,"AIza•••"));
+  }
+  return true;
+}
+
+$("go").onclick = async () => {
+  OUT.className = "out";
+  const pw = $("pw").value.trim(), pw2 = $("pw2").value.trim(), key = $("key").value.trim();
+  if(pw.length < 8) return OUT.innerHTML = '<span class="warn">⚠️ Password kom se kom 8 character dao.</span>';
+  if(pw !== pw2) return OUT.innerHTML = '<span class="warn">⚠️ Dui bar password milche na.</span>';
+  if(!key) return OUT.innerHTML = '<span class="warn">⚠️ Key dao.</span>';
+  if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(key)) return OUT.innerHTML = '<span class="warn">⚠️ Key ta Gemini key-er moto lagche na (AIza... diye shuru hoy).</span>';
+  const btn = $("go"); btn.disabled = true;
+  try{
+    OUT.innerHTML = "⏳ Key test korchi...";
+    await testKey(key);
+    OUT.innerHTML = "⏳ Encrypt korchi...";
+    builtBox = await makeBox(pw, key);
+    const json = JSON.stringify(builtBox);
+    BOXOUT.textContent = json;
+    OUT.innerHTML = '<span class="ok">✅ Key kaj korche + encrypt hoye geche!</span> Ekhon nicher button diye index.html notun kore download koro, othoba box copy kore nijer file e bosao.';
+    $("key").value = "";
+  }catch(e){
+    OUT.innerHTML = '<span class="err">❌ ' + e.message + '</span>';
+  }finally{ btn.disabled = false; }
+};
+
+$("copy").onclick = async () => {
+  if(!builtBox) return OUT.innerHTML = '<span class="warn">⚠️ Age encrypt koro.</span>';
+  const txt = "const SHARED_BOX = " + JSON.stringify(builtBox) + ";";
+  try{ await navigator.clipboard.writeText(txt); OUT.innerHTML = '<span class="ok">📋 Copied — index.html e <code>const SHARED_BOX = null;</code> line ta replace koro.</span>'; }
+  catch(e){ prompt("Copy:", txt); }
+};
+
+$("dl").onclick = async () => {
+  if(!builtBox) return OUT.innerHTML = '<span class="warn">⚠️ Age encrypt koro.</span>';
+  const btn = $("dl"); btn.disabled = true;
+  try{
+    OUT.innerHTML = "⏳ index.html Anchi...";
+    const res = await fetch("../index.html", { cache:"no-store" });
+    if(!res.ok) throw new Error("index.html pawa jayni (HTTP " + res.status + ")");
+    let html = await res.text();
+    const json = JSON.stringify(builtBox);
+    if(/const SHARED_BOX\s*=\s*[^;]+;/.test(html)) html = html.replace(/const SHARED_BOX\s*=\s*[^;]+;/, "const SHARED_BOX = " + json + ";");
+    else throw new Error("index.html e SHARED_BOX line pawa jayni");
+    /* make sure it ships switched on, with the Gemini endpoint selected */
+    html = html.replace(/box\s*:\s*\{[^}]*\}/, 'box: { on:true, label:"owner" }');
+    const blob = new Blob([html], {type:"text/html"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "index.html"; a.click();
+    URL.revokeObjectURL(a.href);
+    OUT.innerHTML = '<span class="ok">✅ Notun index.html download hoye geche — GitHub e upload koro.</span>';
+  }catch(e){
+    OUT.innerHTML = '<span class="err">❌ ' + e.message + '</span><span class="warn"> GitHub Pages e ei page ta thakle fetch korte parbe na — file ta nijer computer-e kholo (index.html-er pashe rakho), othoba box copy kore nijer hate bosao.</span>';
+  }finally{ btn.disabled = false; }
+};
+</script>
+</body>
+</html>
