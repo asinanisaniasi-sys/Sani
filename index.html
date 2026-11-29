@@ -1528,8 +1528,15 @@ const openPanel = () => {
 /* Owner mode is bound to THIS device + a PIN, so a visitor typing #owner
    (or editing localStorage by hand) can no longer open the Customize panel. */
 const OWNER_PIN_HASH = "owner";   /* replaced with a SHA-256 hash when a PIN is set */
+/* TextEncoder is missing in a few older/embedded browsers — fall back to a small UTF-8 encoder */
+function utf8Bytes(str){
+  if(typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+  const out = [];
+  for(const ch of unescape(encodeURIComponent(str))) out.push(ch.charCodeAt(0) & 255);
+  return new Uint8Array(out);
+}
 async function sha256(str){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  const buf = await crypto.subtle.digest("SHA-256", utf8Bytes(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
 }
 function ownerGateOn(){ return !!state.ownerPin; }
