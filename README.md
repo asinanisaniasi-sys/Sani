@@ -43,7 +43,11 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 
 ## Owner mode
 
-Tap the bottom-right corner 3× (or press `Ctrl+Shift+C`). Set an **owner PIN** in the panel — after that the panel only opens on your own device, and `#owner` in the URL no longer unlocks it.
+**Easiest way:** open the Sani AI chat and type `@saniboss` (or just `@sani`) and send it — the Customize panel opens. Type `@lock` to hide it again.
+
+Other ways: tap the bottom-right corner dot 3× or press `Ctrl+Shift+C`.
+
+Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / the corner dot ask for the PIN on any other device, and `#owner` in the URL no longer unlocks anything. The PIN is stored as a SHA-256 hash, only the hash saves with the page.
 
 ## Tests
 
