@@ -255,6 +255,10 @@ footer .heart{color:#f43f5e}
 #aiBtn .ai-badge{position:absolute;top:-3px;right:-3px;background:#34d399;color:#052e16;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:99px;border:2px solid var(--bg)}
 #aiChat{position:fixed;left:22px;bottom:96px;z-index:1003;box-sizing:border-box;max-width:100vw;width:min(370px,calc(100vw - 44px));height:min(540px,calc(100dvh - 130px));background:rgba(10,10,18,.94);backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px) scale(.96);opacity:0;visibility:hidden;transition:.35s cubic-bezier(.22,1,.36,1);box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
 #aiChat.open{transform:none;opacity:1;visibility:visible}
+#useMyKeyBar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(139,92,246,.12);border-bottom:1px solid var(--border);font-size:10.5px;color:var(--muted);line-height:1.35}
+#useMyKeyBar span{flex:1;min-width:0}
+#useMyKeyBtn{flex:none;padding:6px 10px;border-radius:9px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:600;white-space:nowrap}
+#useMyKeyBtn:hover{filter:brightness(1.1)}
 .ai-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--border);background:linear-gradient(120deg,var(--accent),var(--accent2))}
 .ai-head .ai-ava{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.2rem}
 .ai-head h4{font-family:var(--font);font-size:1rem;color:#fff}
@@ -765,7 +769,7 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
       <button class="mini-btn" id="btnGeminiKey" style="width:100%;margin-bottom:10px">🔷 Nijer Gemini Key use koro</button>
       <div class="toggle" id="tgAiVoice" style="margin-bottom:10px">🔊 AI voice reply (TTS) <span class="sw"></span></div>
       <p class="panel-note" id="aiTestOut" style="margin-bottom:10px"></p>
-      <p class="panel-note">Default e <b>free keyless AI</b> cholbe — kono key lagbe na 🤖. Nijer key dile setao use hobe. ⚠️ Key file-e bake hoye jay, tai public site-e nijer key dewar age bhabo.</p>
+      <p class="panel-note">Default e <b>free keyless AI</b> cholbe — kono key lagbe na 🤖. Nijer key dile setao use hobe — 🔒 key ta <b>shudhu ei tab</b> e thake (sessionStorage), Download HTML / GitHub / share link e kothao jay na.</p>
     </div>
 
     <div class="p-group">
@@ -901,6 +905,10 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
     <button class="ai-clear" id="aiClear" title="Clear chat">🗑️</button>
     <button class="ai-x" id="aiClose"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <div id="useMyKeyBar">
+    <span>🔑 Nijer Gemini key diye chalao — key shudhu ei tab e thake, file/Internet e save hoy na</span>
+    <button id="useMyKeyBtn">🔑 Key dao</button>
+  </div>
   <div id="aiMsgs"></div>
   <div class="ai-chips" id="aiChips"></div>
   <div class="ai-genbar">
@@ -962,15 +970,18 @@ const DEFAULT_STATE = {
     {q:"How long does a project take?", a:"It depends on the scope — a simple website can be done in a few days, bigger projects take longer. Let's discuss!"},
     {q:"Is this website free to use?", a:"Yes! This website was built with free tools and can be published on GitHub Pages for free."}
   ],
-  ai: { enabled:true, endpoint:"https://text.pollinations.ai/openai", apiKey:"", model:"openai-fast", voice:false, lang:"auto" }
+  ai: { enabled:true, endpoint:"https://text.pollinations.ai/openai", apiKey:"", model:"openai-fast", voice:false, lang:"auto", preferOwn:false }
 };
 /* key-less free text endpoint (Pollinations) — no API key needed */
 const FREE_AI = { endpoint:"https://text.pollinations.ai/openai", model:"openai-fast" };
+const GEMINI_EP = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+const GEMINI_MODEL = "gemini-2.5-flash";
 /* old builds baked in a Google key that Google has since blocked as leaked — never reuse it */
 const DEAD_KEY_B64 = "QUl6YVN5RFVELTNkXzI3YmRaWEZfWGdhdXZtUDZDWThxMi1yZi1B";
 const isDeadKey = k => !!k && String(k) === atob(DEAD_KEY_B64);
 const isKeylessEp = ep => /text\.pollinations\.ai/i.test(String(ep || ""));
-const aiReady = c => !!(c && c.enabled !== false && c.endpoint && (c.apiKey || isKeylessEp(c.endpoint)));
+const aiKeyOf = c => (keyVault.get() || (c && c.apiKey) || "");
+const aiReady = c => !!(c && c.enabled !== false && c.endpoint && (aiKeyOf(c) || isKeylessEp(c.endpoint)));
 const LS_KEY = "sani_site_state_v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -981,15 +992,34 @@ function deepMerge(base, over){
   if(over && typeof over === "object") for(const k in over) out[k] = deepMerge(base[k], over[k]);
   return out;
 }
+/* ===== SESSION KEY VAULT =====
+   A key typed by the owner lives ONLY in sessionStorage for the current tab:
+   it is never baked into state, never written to localStorage, never saved
+   into a downloaded index.html, and never put into a #share link.
+   -> the site cannot get flagged as "publicly exposed API key" again. */
+const SKEY_STORE = "sani_session_key";
+const keyVault = {
+  get(){ try{ return sessionStorage.getItem(SKEY_STORE) || ""; }catch(e){ return ""; } },
+  set(v){ try{ v ? sessionStorage.setItem(SKEY_STORE, v) : sessionStorage.removeItem(SKEY_STORE); }catch(e){} },
+  clear(){ try{ sessionStorage.removeItem(SKEY_STORE); }catch(e){} }
+};
 /* old builds stored a leaked Google key / a key-less Google endpoint — clean it up */
 function sanitizeState(st){
   if(!st || !st.ai) return st;
+  if(st.ai.apiKey){ if(!keyVault.get()) keyVault.set(st.ai.apiKey); st.ai.apiKey = ""; }
   if(isDeadKey(st.ai.apiKey)) st.ai.apiKey = "";
-  if(/generativelanguage\.googleapis\.com/i.test(st.ai.endpoint || "") && !st.ai.apiKey){
+  if(/generativelanguage\.googleapis\.com/i.test(st.ai.endpoint || "") && !keyVault.get()){
     st.ai.endpoint = FREE_AI.endpoint;
     st.ai.model = FREE_AI.model;
+    st.ai.preferOwn = false;
   }
   return st;
+}
+/* strip anything secret before state leaves the browser */
+function publicState(){
+  const c = JSON.parse(JSON.stringify(state));
+  if(c.ai){ c.ai.apiKey = ""; c.ai.preferOwn = false; }
+  return c;
 }
 function loadState(){
   let st = null;
@@ -1290,11 +1320,12 @@ function syncPanel(){
   document.querySelectorAll(".toggle[data-tog]").forEach(t => t.classList.toggle("on", state.show[t.dataset.tog] !== false));
   $("tgAi").classList.toggle("on", state.ai.enabled !== false);
   $("inAiEndpoint").value = state.ai.endpoint || "";
-  $("inAiKey").value = state.ai.apiKey || "";
+  $("inAiKey").value = "";
+  $("inAiKey").placeholder = keyVault.get() ? "🔑 nijer key chalu (ei tab e)" : "khali rakhle free AI cholbe";
   $("inAiModel").value = state.ai.model || "";
   $("selAiLang").value = state.ai.lang || "auto";
   $("tgAiVoice").classList.toggle("on", !!state.ai.voice);
-  setAiStatus("builtin");
+  setAiStatus("idle");
   renderSkillEditor(); renderProjectEditor(); renderServiceEditor(); renderFaqEditor();
 }
 bindText("inName", null, v => { state.name = v; renderIdentity(); });
@@ -1306,9 +1337,16 @@ bindText("inAvatar", null, v => { state.avatarEmoji = v; renderIdentity(); });
   const id = "in" + k[0].toUpperCase() + k.slice(1);
   bindText(id, null, v => { state.socials[k] = v; renderSocials(); });
 });
-bindText("inAiEndpoint", null, v => { state.ai.endpoint = v; });
-bindText("inAiKey", null, v => { state.ai.apiKey = v; });
-bindText("inAiModel", null, v => { state.ai.model = v; });
+bindText("inAiEndpoint", null, v => { state.ai.endpoint = v; setAiStatus("idle"); });
+bindText("inAiModel", null, v => { state.ai.model = v; setAiStatus("idle"); });
+/* the key field goes straight into the session vault — deliberately NOT into state */
+$("inAiKey").addEventListener("input", e => {
+  const v = e.target.value.trim();
+  if(v) keyVault.set(v); else keyVault.clear();
+  state.ai.apiKey = "";
+  saveState();
+  setAiStatus("idle");
+});
 $("selAiLang").onchange = () => { state.ai.lang = $("selAiLang").value; saveState(); toast("🌍 AI language: " + $("selAiLang").selectedOptions[0].text); };
 $("tgAi").onclick = () => { state.ai.enabled = !state.ai.enabled; $("tgAi").classList.toggle("on", state.ai.enabled); applyAiVisibility(); saveState(); toast(state.ai.enabled ? "🤖 AI Chat ON" : "AI Chat OFF"); };
 
@@ -1356,17 +1394,22 @@ function toast(msg){
   clearTimeout(toastT); toastT = setTimeout(()=> t.classList.remove("show"), 2600);
 }
 $("btnDownload").onclick = () => {
-  const baked = "<script>window.__BAKED_STATE__=" + JSON.stringify(state) + ";<\/script>";
+  /* publicState() keeps the session key out of the file — a downloaded/published
+     HTML must never contain a credential, or Google flags it as leaked again. */
+  const baked = "<script>window.__BAKED_STATE__=" + JSON.stringify(publicState()) + ";<\/script>";
   let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
   html = html.replace("<!--BAKED_STATE-->", baked);
+  /* also blank the live key field if it happens to be filled right now */
+  html = html.replace(/(<input[^>]*id="inAiKey"[^>]*value=")[^"]*(")/g, "$1$2");
+  if(keyVault.get()) toast("⬇ Downloaded — tomari key file-e rakha hoyni (nirাপদ) 🔒");
+  else toast("⬇ index.html downloaded! GitHub e upload koro 🚀");
   const blob = new Blob([html], {type:"text/html"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "index.html"; a.click();
   URL.revokeObjectURL(a.href);
-  toast("⬇ index.html downloaded! GitHub e upload koro 🚀");
 };
 $("btnShare").onclick = async () => {
-  const url = location.origin + location.pathname + "#" + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  const url = location.origin + location.pathname + "#" + btoa(unescape(encodeURIComponent(JSON.stringify(publicState()))));
   try{ await navigator.clipboard.writeText(url); toast("🔗 Share link copied!"); }
   catch(e){ prompt("Copy this link:", url); }
 };
@@ -1512,20 +1555,37 @@ async function aiCallApi(q, cfg, sysPrompt){
 }
 function setAiStatus(mode, detail){
   const p = $("aiStatus"); if(!p) return;
-  const live = aiReady(state.ai);
-  if(mode === "live"){ p.textContent = live ? "🟢 Live AI" : "🔵 Built-in AI"; p.className = live ? "ai-status live" : "ai-status"; p.title = "Model: " + (state.ai.model||""); }
-  else if(mode === "fallback"){ p.textContent = "🟠 Built-in (API error)"; p.className = "ai-status error"; p.title = detail || ""; }
-  else { p.textContent = live ? "🟢 Live AI ready" : "🔵 Built-in AI"; p.className = "ai-status"; p.title = live ? ("Model: " + (state.ai.model||"")) : "Customize → AI Assistant e key dile real AI cholbe"; }
-}
-/* free keyless endpoint is the default, so try it first; fall back to the user's key if it fails */
-function aiEndpoints(cfg){
-  const list = [];
-  if(isKeylessEp(cfg.endpoint)) list.push(cfg);
-  else {
-    list.push({ endpoint: FREE_AI.endpoint, apiKey:"", model: FREE_AI.model });
-    list.push(cfg);
+  const own = !!aiKeyOf(state.ai);
+  const free = isKeylessEp(state.ai && state.ai.endpoint);
+  if(mode === "live"){
+    p.textContent = own && !free ? "🟢 Gemini (nijer key)" : "🟢 Live AI";
+    p.className = "ai-status live";
+    p.title = "Model: " + (state.ai.model || "");
   }
-  return list;
+  else if(mode === "fallback"){ p.textContent = "🟠 Built-in (API error)"; p.className = "ai-status error"; p.title = detail || ""; }
+  else if(mode === "builtin"){ p.textContent = "🔵 Built-in AI"; p.className = "ai-status"; p.title = "Free AI kaj korche na — Customize → 🔑 Nijer key dao"; }
+  else {
+    p.textContent = own ? "🟢 Ready (nijer key)" : (free ? "🟢 Free AI ready" : "🔵 Built-in AI");
+    p.className = own || free ? "ai-status live" : "ai-status";
+    p.title = own ? "Nijer key — shudhu ei tab e, kothao save hoy na" : "Customize → 🔑 nijer key dile Gemini cholbe";
+  }
+  const b = $("useMyKeyBtn");
+  if(b){
+    const on = own || state.ai.preferOwn;
+    b.style.display = on ? "none" : "flex";
+  }
+}
+/* order matters: an explicit "use my key" wins, otherwise the free keyless
+   endpoint goes first and the owner's own key is the fallback. */
+function aiEndpoints(cfg){
+  const ownKey = aiKeyOf(cfg);
+  const ownEp = /generativelanguage\.googleapis\.com/i.test(cfg.endpoint || "") ? cfg.endpoint : GEMINI_EP;
+  const ownModel = /generativelanguage\.googleapis\.com/i.test(cfg.endpoint || "") ? (cfg.model || GEMINI_MODEL) : GEMINI_MODEL;
+  const own = { endpoint: ownEp, apiKey: ownKey, model: ownModel };
+  const free = { endpoint: FREE_AI.endpoint, apiKey: "", model: FREE_AI.model };
+  if(ownKey && cfg.preferOwn) return [own, free];
+  if(isKeylessEp(cfg.endpoint) || !ownKey) return [free, own];
+  return [free, own];
 }
 async function aiGetReply(q){
   const cfg = state.ai || {};
@@ -1652,31 +1712,32 @@ $("btnGeminiPreset").onclick = () => {
   state.ai.endpoint = FREE_AI.endpoint;
   state.ai.model = FREE_AI.model;
   state.ai.apiKey = "";
+  state.ai.preferOwn = false;
+  keyVault.clear();
   $("inAiEndpoint").value = state.ai.endpoint;
   $("inAiKey").value = "";
   $("inAiModel").value = state.ai.model;
   saveState();
+  setAiStatus("idle");
   toast("⚡ Free AI preset done — API key lagbe na, ekhoni cholbe ✅");
 };
-$("btnGeminiKey").onclick = () => {
-  state.ai.endpoint = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-  state.ai.model = "gemini-2.5-flash";
-  $("inAiEndpoint").value = state.ai.endpoint;
-  $("inAiModel").value = state.ai.model;
-  saveState();
-  toast("🔷 Gemini preset — ekhon nijer API key paste koro 🔑");
-};
+$("btnGeminiKey").onclick = () => askForOwnKey();
 $("btnTestAi").onclick = async () => {
   const out = $("aiTestOut");
+  const typed = $("inAiKey").value.trim();
+  if(typed && isDeadKey(typed)){
+    out.innerHTML = "❌ Ei key ta Google block kore diyeche (\"reported as leaked\") — notun key nao.";
+    return;
+  }
+  if(typed){ keyVault.set(typed); state.ai.apiKey = ""; }
   const cfg = {
     endpoint: $("inAiEndpoint").value.trim() || FREE_AI.endpoint,
-    apiKey: $("inAiKey").value.trim(),
+    apiKey: typed || keyVault.get(),
     model: $("inAiModel").value.trim() || FREE_AI.model
   };
   if(!cfg.apiKey && !isKeylessEp(cfg.endpoint)){ out.textContent = "⚠️ Ei endpoint e API key lagbe."; return; }
   out.textContent = "⏳ Testing connection...";
-  state.ai.endpoint = cfg.endpoint; state.ai.apiKey = cfg.apiKey; state.ai.model = cfg.model; saveState();
-  setAiStatus("builtin");
+  state.ai.endpoint = cfg.endpoint; state.ai.model = cfg.model; saveState();
   try{
     const r = await aiCallApi("Reply with exactly: TEST OK", cfg, "You are a test bot. Reply with exactly: TEST OK");
     out.innerHTML = "✅ <b>Working!</b> " + esc(r.slice(0,60));
@@ -1686,6 +1747,48 @@ $("btnTestAi").onclick = async () => {
     setAiStatus("fallback", e.message);
   }
 };
+
+/* ---- one-tap "use my own Gemini key" (session-only) ---- */
+async function askForOwnKey(){
+  const k = prompt("🔑 Nijer Gemini API key paste koro\n\n(Google AI Studio → Create API key)\n\n⚠️ Key ta shudhu ei tab-er sessionStorage e thakbe — HTML file, localStorage ba share link e kothao save hobe na. Tab bondho korle chole jabe.");
+  if(k === null) return false;
+  const key = k.trim();
+  if(!key) return false;
+  if(isDeadKey(key)){
+    toast("❌ Ei key Google block kore diyeche — notun key nao");
+    alert("Ei key ta Google \"reported as leaked\" bole block kore diyeche. AI Studio theke ekta notun key banao, tarpor dao.");
+    return false;
+  }
+  if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(key)){
+    if(!confirm("Key ta Gemini key-er moto lagche na (AIza... diye shuru hoy). Tarpor o dose?")) return false;
+  }
+  keyVault.set(key);
+  state.ai.apiKey = "";            /* never baked / stored */
+  state.ai.preferOwn = true;
+  state.ai.enabled = true;
+  state.ai.endpoint = GEMINI_EP;
+  state.ai.model = GEMINI_MODEL;
+  saveState();
+  if($("inAiEndpoint")) $("inAiEndpoint").value = state.ai.endpoint;
+  if($("inAiKey")) $("inAiKey").value = "";
+  if($("inAiModel")) $("inAiModel").value = state.ai.model;
+  if($("aiTestOut")) $("aiTestOut").textContent = "⏳ Nijer key diye test korchi...";
+  setAiStatus("idle");
+  try{
+    await aiCallApi("Reply with exactly: TEST OK", { endpoint: GEMINI_EP, apiKey: key, model: GEMINI_MODEL }, "You are a test bot. Reply with exactly: TEST OK");
+    setAiStatus("live");
+    if($("aiTestOut")) $("aiTestOut").innerHTML = "✅ <b>Nijer key kaj korche!</b> AI ekhon Gemini diye uttor dibe.";
+    toast("✅ Nijer Gemini key chalu — shudhu ei tab e 🎉");
+    return true;
+  }catch(e){
+    if(/leaked|permission_denied|403/i.test(e.message)) keyVault.clear();
+    setAiStatus("fallback", e.message);
+    if($("aiTestOut")) $("aiTestOut").textContent = "❌ " + prettyErr(e.message);
+    toast("❌ Key kaj korlo na — free AI chalu ache");
+    return false;
+  }
+}
+$("useMyKeyBtn").onclick = () => askForOwnKey();
 function renderChips(){
   const chips = ["📚 গণিত শেখাও","🔬 বিজ্ঞান বোঝাও","💻 Coding শেখাও","🌍 English practice","📝 Essay লিখে দাও","💼 Hire Sani","👨‍💻 Sani-র skills","😄 জোকস বলো"];
   const full = { "📚 গণিত শেখাও":"আমাকে সহজ করে গণিত শেখাও — একটা উদাহরণ দিয়ে শুরু করো",
