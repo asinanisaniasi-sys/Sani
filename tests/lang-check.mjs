@@ -5,7 +5,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const inline = [...html.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim() && !/^\s*\{/.test(s));
 const BN = /[\u0980-\u09FF]/;
 /* words that are legitimately the same in both languages */
-const OK_SAME = /^(Sani|AI|Studio|Customize|GitHub.*|WhatsApp|Email|Model.*|SYNC_TOKEN|openai-fast|you@example\.com|https?:\/\/.*|8801XXXXXXXXX|.*@.*|API.*|Gemini.*|TTS.*|RSS.*|@saniboss|@lock|New repository|Upload files|Settings → Pages|Deploy from a branch|main \/ \(root\)|index\.html|HTML & CSS|JavaScript|React|UI \/ UX Design|Net|Grid|Midnight|Ocean|Sunset|Test|Web Audio.*|Ken Burns.*|English|Bangla|EN|BN|\{name\}|\d+%?|Github|github\.com\/|.*Midnight|.*Ocean|.*Sunset|Sani AI|.*English practice|.*Hire Sani|Repo →|→ Source:|→ Branch:|→ Save\.|Sync worker URL|AIza.*|Answer|Project link \(https:\/\/.*\)|.*Sani's skills|.*Teach Math)$/;
+const OK_SAME = /^(Sani|AI|Studio|Customize|GitHub.*|WhatsApp|Email|Model.*|SYNC_TOKEN|openai-fast|you@example\.com|https?:\/\/.*|8801XXXXXXXXX|.*@.*|API.*|Gemini.*|TTS.*|RSS.*|@saniboss|@lock|New repository|Upload files|Settings → Pages|Deploy from a branch|main \/ \(root\)|index\.html|HTML & CSS|JavaScript|React|UI \/ UX Design|Net|Grid|Midnight|Ocean|Sunset|Test|Web Audio.*|Ken Burns.*|English|Bangla|EN|BN|\{name\}|\d+%?|Github|github\.com\/|.*Midnight|.*Ocean|.*Sunset|Sani AI|.*English practice|.*Hire Sani|Repo →|→ Source:|→ Branch:|→ Save\.|Sync worker URL|AIza.*|Answer|Project link \(https:\/\/.*\)|.*Sani's skills|.*Teach Math|mile|in|ft|gaz|cm|mm|kg|ton|oz|man|MB|KB|GB|TB|Mbit|m|km)$/;
 function boot(l) {
   const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://x.test/", pretendToBeVisual: true });
   const w = dom.window;
@@ -40,7 +40,8 @@ const txt = w => {
   return out;
 };
 const enPage = bnW, bnPage = enW;              /* bnW was switched to EN, enW to BN */
-const bnLeaks = txt(enPage).filter(s => BN.test(s));
+const NEUTRAL = /[৳]/g;
+const bnLeaks = txt(enPage).filter(s => BN.test(s.replace(NEUTRAL, "")));
 const enLeaks = txt(bnPage).filter(s => !BN.test(s) && /[A-Za-z]{4,}/.test(s) && !OK_SAME.test(s));
 const fmt = a => a.map(s => "  " + JSON.stringify(s.slice(0, 80))).join("\n");
 console.log("=== Bangla left on the ENGLISH page (" + bnLeaks.length + ") ===\n" + fmt(bnLeaks));

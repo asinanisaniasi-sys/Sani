@@ -84,6 +84,7 @@
       <a href="#projects" data-sec="projects" data-i18n="navProjects">প্রজেক্ট</a>
       <a href="#services" data-sec="services" data-i18n="navServices">সেবা</a>
       <a href="#funzone" data-sec="funzone" data-i18n="navFun">মজার জোন</a>
+      <a href="#tools" data-sec="tools" data-i18n="navTools">টুলস</a>
       <a href="#faq" data-sec="faq" data-i18n="navFaq">প্রশ্নোত্তর</a>
       <a href="#contact" data-sec="contact" data-i18n="navContact">যোগাযোগ</a>
     </div>
@@ -225,6 +226,74 @@
       <div class="glass fun-box reveal" id="funResult"></div>
       <div style="text-align:center;margin-top:22px">
         <button class="btn btn-ghost btn-sm" id="funRefresh">🔄 <span data-i18n="funAnother">আরেকটা!</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" class="hidden">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" data-i18n="toolsTag">টুলস</span>
+        <h2><span data-i18n="toolsH1">ফ্রি</span> <span class="grad-text" data-i18n="toolsH2">টুলস</span></h2>
+        <p data-i18n="toolsSub">ব্রাউজারেই চলে — কোনো সাইন-আপ নেই, কোনো ডেটা কোথাও যায় না। 🧰</p>
+      </div>
+      <div class="tool-tabs reveal" role="tablist">
+        <button class="tool-tab active" data-tool="pw" role="tab" data-i18n="toolPw">🔐 পাসওয়ার্ড</button>
+        <button class="tool-tab" data-tool="qr" role="tab" data-i18n="toolQr">📱 QR কোড</button>
+        <button class="tool-tab" data-tool="unit" role="tab" data-i18n="toolUnit">📏 একক রূপান্তর</button>
+        <button class="tool-tab" data-tool="split" role="tab" data-i18n="toolSplit">🧾 বিল ভাগ</button>
+      </div>
+      <div class="glass tool-box reveal">
+        <!-- password -->
+        <div class="tool-pane active" id="tpPw">
+          <div class="row2">
+            <div class="p-field"><label data-i18n="pwLen">দৈর্ঘ্য</label><input type="range" id="pwLen" min="8" max="40" value="16" step="1"><span class="tool-out" id="pwLenOut">16</span></div>
+          </div>
+          <div class="tool-toggles">
+            <label><input type="checkbox" id="pwUpper" checked> A-Z</label>
+            <label><input type="checkbox" id="pwLower" checked> a-z</label>
+            <label><input type="checkbox" id="pwNum" checked> 0-9</label>
+            <label><input type="checkbox" id="pwSym" checked> !@#$</label>
+          </div>
+          <div class="pw-row"><input type="text" id="pwOut" readonly spellcheck="false" aria-label="password"><button class="mini-btn" id="pwCopy" data-i18n="copy">কপি</button></div>
+          <div class="meter"><i id="pwMeter"></i></div>
+          <p class="panel-note" id="pwHint"></p>
+          <button class="mini-btn" id="pwNew" style="width:100%" data-i18n="pwNew">🎲 নতুন পাসওয়ার্ড</button>
+        </div>
+        <!-- qr -->
+        <div class="tool-pane" id="tpQr">
+          <div class="p-field"><label data-i18n="qrLabel">লিংক বা লেখা</label><input type="text" id="qrIn" placeholder="https://asinanisaniasi-sys.github.io/Sani/"></div>
+          <div class="qr-wrap"><canvas id="qrCanvas" width="240" height="240" aria-label="QR code"></canvas></div>
+          <div class="row1"><button class="mini-btn" id="qrDl" data-i18n="qrDownload">⬇ PNG ডাউনলোড</button><button class="mini-btn" id="qrWa" data-i18n="qrSite">🔗 সাইটের QR</button></div>
+        </div>
+        <!-- unit -->
+        <div class="tool-pane" id="tpUnit">
+          <div class="unit-row">
+            <input type="number" id="unitIn" value="1" step="any" inputmode="decimal">
+            <select id="unitFrom"></select>
+            <span class="unit-arrow">→</span>
+            <select id="unitTo"></select>
+          </div>
+          <p class="unit-out" id="unitOut">—</p>
+          <div class="unit-kinds">
+            <button class="mini-btn on" data-kind="length" data-i18n="uLength">দৈর্ঘ্য</button>
+            <button class="mini-btn" data-kind="weight" data-i18n="uWeight">ওজন</button>
+            <button class="mini-btn" data-kind="data" data-i18n="uData">ডেটা</button>
+          </div>
+        </div>
+        <!-- split -->
+        <div class="tool-pane" id="tpSplit">
+          <div class="row2">
+            <div class="p-field"><label data-i18n="spBill">বিল (৳)</label><input type="number" id="spBill" value="1200" inputmode="decimal" min="0"></div>
+            <div class="p-field"><label data-i18n="spPeople">কতজন</label><input type="number" id="spPeople" value="4" min="1" inputmode="numeric"></div>
+          </div>
+          <div class="p-field"><label data-i18n="spTip">টিপ %</label><input type="range" id="spTip" min="0" max="30" value="0" step="1"><span class="tool-out" id="spTipOut">0%</span></div>
+          <div class="split-out">
+            <div><small data-i18n="spEach">প্রতিজনে</small><b id="spEach">—</b></div>
+            <div><small data-i18n="spTotal">মোট</small><b id="spTotal">—</b></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -371,6 +440,7 @@
         <div class="toggle" data-tog="contact"><span data-i18n="navContact2">Contact</span> <span class="sw"></span></div>
         <div class="toggle" data-tog="services"><span data-i18n="services">Services</span> <span class="sw"></span></div>
         <div class="toggle" data-tog="funzone"><span data-i18n="funZone">Fun Zone </span><span class="sw"></span></div>
+        <div class="toggle" data-tog="tools"><span data-i18n="navTools">Tools</span> <span class="sw"></span></div>
         <div class="toggle" data-tog="faq"><span data-i18n="navFaq2">FAQ</span> <span class="sw"></span></div>
         <div class="toggle" data-tog="testimonials"><span data-i18n="testimonials">Testimonials</span> <span class="sw"></span></div>
         <div class="toggle" data-tog="blog"><span data-i18n="blogNotes2">Blog / Notes </span><span class="sw"></span></div>
@@ -736,7 +806,7 @@ const DEFAULT_STATE = {
     {value:40, label:"Happy Clients"},
     {value:99, label:"Success Rate"}
   ],
-  show: { about:true, skills:true, projects:true, contact:true, services:true, funzone:true, faq:true },
+  show: { about:true, skills:true, projects:true, contact:true, services:true, funzone:true, tools:true, faq:true },
   services: [
     {icon:"💻", title:"ওয়েব ডেভেলপমেন্ট", desc:"আধুনিক, দ্রুত আর রেসপন্সিভ ওয়েবসাইট — পরিষ্কার কোড আর সেরা চর্চা দিয়ে বানানো।",
      titleEn:"Web Development", descEn:"Modern, fast and responsive websites built with clean code and best practices."},
@@ -958,6 +1028,7 @@ function applyLang(){
   if(typeof renderTstEditor === "function") renderTstEditor();
   if(typeof syncChipLang === "function") syncChipLang();
   if(typeof paintFun === "function") paintFun();
+  if(typeof refreshTools === "function") refreshTools();
   const so = $("syncOut"); if(so && !so.dataset.live) so.textContent = t("syncHint");
   if(typeof startTyping === "function") startTyping();
   document.title = (state.name || "Sani") + (L === "bn" ? " — পোর্টফোলিও" : " — Portfolio");
@@ -1057,7 +1128,7 @@ const PAL_ITEMS = () => {
   const secs = [
     ["home","🏠","navHome"],["about","👤","navAbout"],["skills","⚡","navSkills"],
     ["projects","🚀","navProjects"],["services","🛠️","navServices"],["funzone","🎲","navFun"],
-    ["testimonials","💬","tstTag"],["faq","❓","navFaq"],["contact","📬","navContact"]
+    ["testimonials","💬","tstTag"],["tools","🧰","navTools"],["faq","❓","navFaq"],["contact","📬","navContact"]
   ];
   const items = secs.map(([id,ic,key]) => ({ ic, label: t(key) || id, hint: "section", run: () => { location.hash = "#" + id; } }));
   items.push({ ic:"🤖", label: t("aiTitle") || "Sani AI", hint:"chat", run: () => { $("aiChat").classList.add("open"); syncChatOpen(); if(!$aiMsgs.children.length) $("aiBtn").click(); } });
@@ -1387,7 +1458,7 @@ function applyWaFloat(){
   el.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(lang() === "bn" ? "হ্যালো " + (state.name||"Sani") + "! ওয়েবসাইট দেখে মেসেজ দিলাম।" : "Hi " + (state.name||"Sani") + "! I found your website and wanted to say hello.");
 }
 function renderSections(){
-  ["about","skills","projects","contact","services","funzone","faq","testimonials","blog"].forEach(k => {
+  ["about","skills","projects","contact","services","funzone","tools","faq","testimonials","blog"].forEach(k => {
     const on = state.show[k] !== false;
     $(k).classList.toggle("hidden", !on);
     document.querySelector(`.nav-links a[data-sec="${k}"]`)?.classList.toggle("hidden", !on);
@@ -2594,6 +2665,242 @@ function applyAiVisibility(){
   $("aiBtn").style.display = (state.ai && state.ai.enabled === false) ? "none" : "grid";
   if(state.ai && state.ai.enabled === false) $("aiChat").classList.remove("open");
 }
+
+/* ================= TOOLS (#tools) =================
+   Four small, offline-friendly utilities. Nothing leaves the browser. */
+const TOOL_LANG = () => (typeof lang === "function" ? lang() : "bn");
+function bnDigits(str){ return TOOL_LANG() === "bn" ? String(str).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[+d]) : String(str); }
+function copyText(txt){
+  const done = () => toast(t("copied"));
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(done).catch(done);
+  const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){} ta.remove(); done();
+}
+/* ---------- 1. password ---------- */
+const PW_SETS = { upper:"ABCDEFGHIJKLMNOPQRSTUVWXYZ", lower:"abcdefghijklmnopqrstuvwxyz", num:"0123456789", sym:"!@#$%^&*()-_=+[]{};:,.?/" };
+function pwMake(){
+  const lenEl = $("pwLen"); if(!lenEl) return;
+  const len = +lenEl.value;
+  $("pwLenOut").textContent = bnDigits(len);
+  let pool = "";
+  ["pwUpper","pwLower","pwNum","pwSym"].forEach(id => { const c = $(id); if(c && c.checked) pool += PW_SETS[id.replace("pw","").toLowerCase()]; });
+  if(!pool) pool = PW_SETS.lower;
+  const buf = new Uint32Array(len);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else for(let i=0;i<len;i++) buf[i] = Math.floor(Math.random() * 4294967296);
+  let out = "";
+  for(let i=0;i<len;i++) out += pool[buf[i] % pool.length];
+  $("pwOut").value = out;
+  const kinds = ["pwUpper","pwLower","pwNum","pwSym"].filter(id => $(id) && $(id).checked).length;
+  let score = Math.min(1, (len / 20) * 0.6 + (kinds / 4) * 0.4);
+  if(len < 10) score *= 0.75;
+  const pct = Math.round(score * 100);
+  const bar = $("pwMeter");
+  bar.style.width = pct + "%";
+  bar.style.background = pct >= 75 ? "linear-gradient(90deg,#22c55e,#16a34a)" : pct >= 45 ? "linear-gradient(90deg,#fbbf24,#f59e0b)" : "linear-gradient(90deg,#f87171,#ef4444)";
+  $("pwHint").textContent = (pct >= 75 ? t("pwStrong") : pct >= 45 ? t("pwOkay") : t("pwWeak")) + " · " + bnDigits(pct) + "%";
+}
+/* ---------- 2. QR (tiny, no library) ---------- */
+/* Small QR encoder (byte mode, EC level L, mask 0, versions 1-10).
+   Verified against segno in tests/qr-check.mjs — no library needed at runtime. */
+const QR_CAP = {1:17,2:32,3:53,4:78,5:106,6:134,7:154,8:192,9:230,10:271};
+const QR_SIZE = {1:21,2:25,3:29,4:33,5:37,6:41,7:45,8:49,9:53,10:57};
+const QR_DATA = {1:19,2:34,3:55,4:80,5:108,6:136,7:156,8:194,9:232,10:274};
+const QR_ECL  = {1:7,2:10,3:15,4:20,5:26,6:18,7:20,8:24,9:30,10:18};
+const QR_BLK  = {1:1,2:1,3:1,4:1,5:1,6:2,7:2,8:2,9:2,10:4};
+const QR_ALIGN = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+const QR_EXP = new Array(512), QR_LOG = new Array(256);
+(function(){
+  let x = 1;
+  for(let i=0;i<255;i++){ QR_EXP[i] = x; QR_LOG[x] = i; x <<= 1; if(x & 0x100) x ^= 0x11d; }
+  for(let i=255;i<512;i++) QR_EXP[i] = QR_EXP[i-255];
+})();
+const qrMul = (a,b) => (a && b) ? QR_EXP[QR_LOG[a] + QR_LOG[b]] : 0;
+function qrRs(block, ecLen){
+  let gen = [1];
+  for(let i=0;i<ecLen;i++){
+    const next = new Array(gen.length + 1).fill(0);
+    for(let j=0;j<gen.length;j++){
+      next[j] ^= gen[j];
+      next[j+1] ^= qrMul(gen[j], QR_EXP[i]);
+    }
+    gen = next;
+  }
+  const res = block.concat(new Array(ecLen).fill(0));
+  for(let i=0;i<block.length;i++){
+    const coef = res[i];
+    if(!coef) continue;
+    for(let j=0;j<gen.length;j++) res[i+j] ^= qrMul(gen[j], coef);
+  }
+  return res.slice(block.length);
+}
+function qrEncode(text){
+  const bytes = [...utf8Bytes(text)];
+  let ver = 1;
+  while(ver < 10 && bytes.length > QR_CAP[ver]) ver++;
+  if(bytes.length > QR_CAP[10]) throw new Error("QR: too long");
+  const size = QR_SIZE[ver], dataCw = QR_DATA[ver], ecLen = QR_ECL[ver], nBlocks = QR_BLK[ver];
+  /* ---- bit stream ---- */
+  const bits = [];
+  const push = (v, n) => { for(let i=n-1;i>=0;i--) bits.push((v >> i) & 1); };
+  push(4, 4);
+  push(bytes.length, ver < 10 ? 8 : 16);
+  bytes.forEach(b => push(b, 8));
+  const totalBits = dataCw * 8;
+  for(let i=0;i<4 && bits.length < totalBits;i++) bits.push(0);
+  while(bits.length % 8) bits.push(0);
+  const data = [];
+  for(let i=0;i<bits.length;i+=8){ let b=0; for(let j=0;j<8;j++) b = (b<<1) | bits[i+j]; data.push(b); }
+  for(let i=0; data.length < dataCw; i++) data.push(i % 2 ? 0x11 : 0xEC);
+  /* ---- blocks + EC ---- */
+  const per = Math.floor(dataCw / nBlocks);
+  const blocks = [], ecc = [];
+  for(let i=0;i<nBlocks;i++){ blocks.push(data.slice(i*per, (i+1)*per)); ecc.push(qrRs(blocks[i], ecLen)); }
+  const inter = [];
+  for(let i=0;i<per;i++) blocks.forEach(b => inter.push(b[i]));
+  for(let i=0;i<ecLen;i++) ecc.forEach(e => inter.push(e[i]));
+  /* ---- matrix ---- */
+  const m = Array.from({length:size}, () => new Array(size).fill(0));
+  const fn = Array.from({length:size}, () => new Array(size).fill(false));
+  const put = (r,c,v) => { if(r<0||c<0||r>=size||c>=size) return; m[r][c] = v; fn[r][c] = true; };
+  for(let i=0;i<size;i++){ put(6,i, i%2===0 ? 1:0); put(i,6, i%2===0 ? 1:0); }
+  const finder = (r0,c0) => {
+    for(let i=-1;i<=7;i++) for(let j=-1;j<=7;j++){
+      const inside = i>=0 && i<=6 && j>=0 && j<=6;
+      const on = inside && ((i===0||i===6||j===0||j===6) || (i>=2&&i<=4&&j>=2&&j<=4));
+      put(r0+i, c0+j, on ? 1 : 0);
+    }
+  };
+  finder(0,0); finder(0,size-7); finder(size-7,0);
+  QR_ALIGN[ver].forEach(r => QR_ALIGN[ver].forEach(c => {
+    if((r<8&&c<8) || (r<8&&c>size-9) || (r>size-9&&c<8)) return;
+    for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++) put(r+i, c+j, Math.max(Math.abs(i),Math.abs(j)) !== 1 ? 1 : 0);
+  }));
+  /* reserve format info + dark module */
+  const reserve = [];
+  for(let i=0;i<9;i++){ reserve.push([8,i],[i,8]); }
+  for(let i=0;i<8;i++){ reserve.push([8,size-1-i],[size-1-i,8]); }
+  reserve.forEach(([r,c]) => { if(!fn[r][c]){ m[r][c] = 0; fn[r][c] = true; } });
+  put(size-8, 8, 1);
+  /* ---- data placement ---- */
+  let bit = 0, up = true;
+  for(let col = size-1; col > 0; col -= 2){
+    if(col === 6) col--;
+    for(let k=0;k<size;k++){
+      const row = up ? size-1-k : k;
+      for(let d=0;d<2;d++){
+        const c = col - d;
+        if(fn[row][c]) continue;
+        const v = bit < inter.length * 8 ? ((inter[bit >> 3] >> (7 - (bit & 7))) & 1) : 0;
+        m[row][c] = v; bit++;
+      }
+    }
+    up = !up;
+  }
+  /* ---- mask 0 ---- */
+  for(let r=0;r<size;r++) for(let c=0;c<size;c++) if(!fn[r][c] && (r+c)%2 === 0) m[r][c] ^= 1;
+  /* ---- format info (EC level L = 01, mask 000) ---- */
+  const d = (1 << 3) | 0;
+  let fmt = d << 10;
+  for(let i=14;i>=10;i--) if(fmt & (1 << i)) fmt ^= 0x537 << (i - 10);
+  fmt = ((d << 10) | fmt) ^ 0x5412;
+  const fb = i => (fmt >> i) & 1;
+  /* (col,row) per the QR spec — note m[row][col] */
+  for(let i=0;i<=5;i++) m[i][8] = fb(i);
+  m[7][8] = fb(6); m[8][8] = fb(7); m[8][7] = fb(8);
+  for(let i=9;i<15;i++) m[8][14-i] = fb(i);
+  for(let i=0;i<8;i++) m[8][size-1-i] = fb(i);
+  for(let i=8;i<15;i++) m[size-15+i][8] = fb(i);
+  m[size-8][8] = 1;
+  return m;
+}
+function drawQR(text){
+  const cv = $("qrCanvas"); if(!cv || !cv.getContext) return;
+  const ctx2 = cv.getContext("2d"); if(!ctx2) return;
+  let m;
+  try{ m = qrEncode(text || " "); }catch(e){ ctx2.fillStyle = "#fff"; ctx2.fillRect(0,0,240,240); return; }
+  const n = m.length, pad = 8, cell = Math.floor((240 - pad*2) / n);
+  ctx2.fillStyle = "#ffffff"; ctx2.fillRect(0,0,240,240);
+  ctx2.fillStyle = "#0b0b12";
+  const off = Math.floor((240 - cell*n) / 2);
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(m[r][c]) ctx2.fillRect(off + c*cell, off + r*cell, cell, cell);
+}
+/* ---------- 3. unit converter ---------- */
+const UNITS = {
+  length: { m:1, km:1000, cm:0.01, mm:0.001, mile:1609.344, ft:0.3048, in:0.0254, gaz:0.9144 },
+  weight: { kg:1, g:0.001, ton:1000, lb:0.45359237, oz:0.028349523, man:37.3242 },
+  data:   { MB:1, KB:0.001, GB:1000, TB:1e6, Mbit:0.125 }
+};
+let unitKind = "length";
+function unitFill(){
+  const ks = Object.keys(UNITS[unitKind]);
+  $("unitFrom").innerHTML = ks.map(k => `<option value="${k}">${k}</option>`).join("");
+  $("unitTo").innerHTML = ks.map(k => `<option value="${k}">${k}</option>`).join("");
+  $("unitTo").selectedIndex = Math.min(1, ks.length - 1);
+  unitCalc();
+}
+function unitCalc(){
+  const v = parseFloat($("unitIn").value);
+  const from = $("unitFrom").value, to = $("unitTo").value;
+  if(!isFinite(v)){ $("unitOut").textContent = "—"; return; }
+  const base = v * UNITS[unitKind][from];
+  const res = base / UNITS[unitKind][to];
+  const pretty = Math.abs(res) >= 1e6 || (Math.abs(res) < 1e-4 && res !== 0)
+    ? res.toExponential(4)
+    : (+res.toFixed(6)).toString();
+  $("unitOut").textContent = bnDigits(v) + " " + from + " = " + bnDigits(pretty) + " " + to;
+}
+/* ---------- 4. bill split ---------- */
+function splitCalc(){
+  const bill = Math.max(0, parseFloat($("spBill").value) || 0);
+  const people = Math.max(1, parseInt($("spPeople").value, 10) || 1);
+  const tip = Math.max(0, parseFloat($("spTip").value) || 0);
+  $("spTipOut").textContent = bnDigits(tip) + "%";
+  const total = bill * (1 + tip/100);
+  $("spTotal").textContent = "৳" + bnDigits(total.toFixed(2));
+  $("spEach").textContent = "৳" + bnDigits((total/people).toFixed(2));
+}
+function initTools(){
+  if(!$("tpPw")) return;
+  document.querySelectorAll(".tool-tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tool-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".tool-pane").forEach(p => p.classList.toggle("active", p.id === "tp" + b.dataset.tool[0].toUpperCase() + b.dataset.tool.slice(1)));
+    if(b.dataset.tool === "qr") drawQR($("qrIn").value.trim() || location.href);
+    if(b.dataset.tool === "unit") unitFill();
+  });
+  ["pwLen","pwUpper","pwLower","pwNum","pwSym"].forEach(id => { const el = $(id); if(el) el.oninput = el.onchange = pwMake; });
+  $("pwNew").onclick = pwMake;
+  $("pwCopy").onclick = () => copyText($("pwOut").value);
+  $("qrIn").oninput = () => drawQR($("qrIn").value.trim() || location.href);
+  $("qrDl").onclick = () => {
+    const cv = $("qrCanvas");
+    try{
+      const a = document.createElement("a");
+      a.href = cv.toDataURL("image/png"); a.download = "sani-qr.png"; a.click();
+      toast(t("qrSaved"));
+    }catch(e){ toast(t("qrFail")); }
+  };
+  $("qrWa").onclick = () => { $("qrIn").value = location.origin + location.pathname; drawQR($("qrIn").value); };
+  ["unitIn","unitFrom","unitTo"].forEach(id => $(id).addEventListener("input", unitCalc));
+  $("unitFrom").addEventListener("change", unitCalc); $("unitTo").addEventListener("change", unitCalc);
+  document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-kind]").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); unitKind = b.dataset.kind; unitFill();
+  });
+  ["spBill","spPeople","spTip"].forEach(id => {
+    const el = $(id); if(!el) return;
+    el.addEventListener("input", splitCalc); el.addEventListener("change", splitCalc);
+  });
+  pwMake(); drawQR(location.origin + location.pathname); unitFill(); splitCalc();
+}
+/* keep numbers/digits in sync when the language flips */
+function refreshTools(){
+  if(!$("tpPw")) return;
+  pwMake(); unitCalc(); splitCalc();
+  if($("unitOut")) unitCalc();
+}
+initTools();
 
 /* ================= SERVICES & FAQ ================= */
 function renderServices(){

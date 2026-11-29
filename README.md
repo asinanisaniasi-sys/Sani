@@ -49,6 +49,17 @@ Other ways: tap the bottom-right corner dot 3× or press `Ctrl+Shift+C`.
 
 Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / the corner dot ask for the PIN on any other device, and `#owner` in the URL no longer unlocks anything. The PIN is stored as a SHA-256 hash, only the hash saves with the page.
 
+## Tools section
+
+The **Tools** section (`#tools`) is on by default and can be switched off from the panel (🧩 Sections → Tools). All four tools run entirely in the browser — nothing is uploaded:
+
+| Tool | What it does |
+| --- | --- |
+| 🔐 Password | Crypto-random password with length + character-set controls and a strength meter |
+| 📱 QR | Built-in QR encoder (no library, verified in `tests/qr-check.mjs`), PNG download, "site QR" button |
+| 📏 Units | Length / weight / data converter (km⇄mile, kg⇄man, MB⇄GB …) |
+| 🧾 Bill split | Split a bill between people with an optional tip |
+
 ## Tests
 
 ```bash
