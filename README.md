@@ -19,6 +19,10 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 | `worker/` | Cloudflare Worker that keeps the AI key server-side (#16) |
 | `server/` | Optional cloud-sync Worker + KV for chat history (#18) |
 | `CNAME.example` | Steps for a custom domain (#17) |
+| `rss.xml` + `tools/gen-rss.mjs` | Blog RSS feed, regenerated from the panel's JSON export |
+| `tools/og-image.mjs` | Rebuild the social share image with the current name/role |
+| `tools/check-domain.mjs` | Lists every URL to change after a custom domain |
+| `tests/` + `.github/workflows/ci.yml` | Syntax / structure / browser integration checks on every push |
 
 ## Features
 
@@ -40,6 +44,17 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 ## Owner mode
 
 Tap the bottom-right corner 3× (or press `Ctrl+Shift+C`). Set an **owner PIN** in the panel — after that the panel only opens on your own device, and `#owner` in the URL no longer unlocks it.
+
+## Tests
+
+```bash
+npm i --no-save jsdom
+node tests/syntax.mjs        # every inline + external script parses
+node tests/files.mjs         # required files, manifest icons, local refs, no leaked keys
+node tests/integration.mjs   # boots the real page in jsdom and exercises the features
+```
+
+CI (`.github/workflows/ci.yml`) runs all three on every push and fails the build on problems.
 
 ## Notes
 

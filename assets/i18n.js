@@ -31,7 +31,7 @@ window.I18N = {
     blogTag:"লেখালেখি", blogH1:"ব্লগ", blogH2:"ও নোট", blogSub:"শেখা, ভাবনা আর টিউটোরিয়াল — মাঝে মাঝে লিখি।",
     newsH:"নতুন লেখা পেতে চান?", newsSub:"ইমেইল দিলে নতুন পোস্টের খবর পাবেন। স্প্যাম নয়, যেকোনো সময় আনসাবস্ক্রাইব।",
     newsBtn:"সাবস্ক্রাইব", newsNote:"Formspree/Web3Forms key না থাকলে মেসেজটা WhatsApp/ইমেইলে যাবে।",
-    readMore:"পড়ুন", projectDetail:"প্রজেক্টের বিস্তারিত"
+    readMore:"পড়ুন", projectDetail:"প্রজেক্টের বিস্তারিত", skipTo:"মূল কনটেন্টে যান", toTop:"উপরে যান", searchPh:"সাইটে খুঁজুন...", newVersion:"নতুন ভার্সন এসেছে", updateNow:"রিফ্রেশ"
   },
   en: {
     navHome:"Home", navAbout:"About", navSkills:"Skills", navProjects:"Projects",
@@ -64,6 +64,6 @@ window.I18N = {
     blogTag:"Writing", blogH1:"Blog", blogH2:"& Notes", blogSub:"Learnings, thoughts and tutorials — I write now and then.",
     newsH:"Want new posts?", newsSub:"Drop your email and I'll let you know when something new is out. No spam, unsubscribe anytime.",
     newsBtn:"Subscribe", newsNote:"Without a Formspree/Web3Forms key the message goes to WhatsApp/email instead.",
-    readMore:"Read", projectDetail:"Project details"
+    readMore:"Read", projectDetail:"Project details", skipTo:"Skip to content", toTop:"Back to top", searchPh:"Search the site...", newVersion:"A new version is available", updateNow:"Refresh"
   }
 };
