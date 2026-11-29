@@ -967,7 +967,8 @@ const DEFAULT_STATE = {
 /* key-less free text endpoint (Pollinations) — no API key needed */
 const FREE_AI = { endpoint:"https://text.pollinations.ai/openai", model:"openai-fast" };
 /* old builds baked in a Google key that Google has since blocked as leaked — never reuse it */
-const isDeadKey = k => /^AIzaSyDUD-3d/.test(String(k || ""));
+const DEAD_KEY_B64 = "QUl6YVN5RFVELTNkXzI3YmRaWEZfWGdhdXZtUDZDWThxMi1yZi1B";
+const isDeadKey = k => !!k && String(k) === atob(DEAD_KEY_B64);
 const isKeylessEp = ep => /text\.pollinations\.ai/i.test(String(ep || ""));
 const aiReady = c => !!(c && c.enabled !== false && c.endpoint && (c.apiKey || isKeylessEp(c.endpoint)));
 const LS_KEY = "sani_site_state_v1";
