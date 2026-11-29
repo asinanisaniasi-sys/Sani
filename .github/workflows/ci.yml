@@ -26,5 +26,8 @@ jobs:
       - name: Owner-mode secret command (@saniboss)
         run: node tests/secret.mjs
 
+      - name: Bilingual leak check (BN ⇄ EN)
+        run: node tests/lang-check.mjs
+
       - name: Validate PWA / SEO files
         run: node tests/files.mjs

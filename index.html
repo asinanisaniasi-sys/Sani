@@ -89,11 +89,11 @@
     </div>
     <div class="nav-actions">
       <span id="clock">00:00:00</span>
-      <button class="nav-ic" id="langBtn" title="বাংলা / English" aria-label="Language switch" data-i18n-title="langTitle">🌐</button>
-      <button class="nav-ic" id="themeBtn" title="Dark/Light mode" aria-label="Theme toggle" data-i18n-title="themeTitle">🌙</button>
-      <button class="nav-ic" id="musicBtn" title="Music on/off">🎵</button>
-      <button class="btn btn-primary btn-sm" id="navCustomize">⚙ Customize</button>
-      <button id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="nav-ic" id="langBtn" title="বাংলা / English" aria-label="Language switch" data-i18n-aria="langTitle" data-i18n-title="langTitle">🌐</button>
+      <button class="nav-ic" id="themeBtn" title="Dark/Light mode" aria-label="Theme toggle" data-i18n-aria="themeTitle" data-i18n-title="themeTitle">🌙</button>
+      <button class="nav-ic" id="musicBtn" title="Music on/off" data-i18n-title="musicTitle" data-i18n-aria="musicTitle">🎵</button>
+      <button data-i18n="customize" class="btn btn-primary btn-sm" id="navCustomize">⚙ Customize</button>
+      <button id="menuBtn" aria-label="Menu" data-i18n-aria="menuTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </nav>
 </header>
@@ -216,11 +216,11 @@
         <p data-i18n="funSub">FreeAPI থেকে রিয়েল-টাইম ডেটা — ট্যাব চেপে উপভোগ করুন! 🎲</p>
       </div>
       <div class="fun-tabs reveal">
-        <button class="fun-tab active" data-fun="joke">😂 Joke</button>
-        <button class="fun-tab" data-fun="quote">💬 Quote</button>
-        <button class="fun-tab" data-fun="cat">🐱 Cat</button>
-        <button class="fun-tab" data-fun="dog">🐶 Dog</button>
-        <button class="fun-tab" data-fun="meal">🍽️ Meal</button>
+        <button data-i18n="joke" class="fun-tab active" data-fun="joke">😂 Joke</button>
+        <button data-i18n="quote" class="fun-tab" data-fun="quote">💬 Quote</button>
+        <button data-i18n="cat" class="fun-tab" data-fun="cat">🐱 Cat</button>
+        <button data-i18n="dog" class="fun-tab" data-fun="dog">🐶 Dog</button>
+        <button data-i18n="meal" class="fun-tab" data-fun="meal">🍽️ Meal</button>
       </div>
       <div class="glass fun-box reveal" id="funResult"></div>
       <div style="text-align:center;margin-top:22px">
@@ -254,9 +254,9 @@
           <form id="contactForm" novalidate>
             <!-- honeypot: bots fill this, humans never see it -->
             <input type="text" id="cfTrap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-            <div class="field"><label for="cfName" data-i18n="formName">আপনার নাম</label><input type="text" id="cfName" required placeholder="আপনার নাম" data-i18n-ph="formNamePh"></div>
+            <div class="field"><label for="cfName" data-i18n="formName">আপনার নাম</label><input type="text" id="cfName" required data-i18n-ph="phPh" placeholder="আপনার নাম" data-i18n-ph="formNamePh"></div>
             <div class="field"><label for="cfEmail" data-i18n="formEmail">আপনার ইমেইল</label><input type="email" id="cfEmail" required placeholder="you@example.com"></div>
-            <div class="field"><label for="cfMsg" data-i18n="formMsg">মেসেজ</label><textarea id="cfMsg" required placeholder="হ্যালো সানি, আমার একটা প্রজেক্ট আছে..." data-i18n-ph="formMsgPh"></textarea></div>
+            <div class="field"><label for="cfMsg" data-i18n="formMsg">মেসেজ</label><textarea id="cfMsg" required data-i18n-ph="phPh2" placeholder="হ্যালো সানি, আমার একটা প্রজেক্ট আছে..." data-i18n-ph="formMsgPh"></textarea></div>
             <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><span data-i18n="formSend">মেসেজ পাঠান</span> 🚀</button>
           </form>
         </div>
@@ -276,227 +276,227 @@
 </footer>
 
 <!-- CUSTOMIZE PANEL -->
-<button id="panelToggle" aria-label="Customize"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button>
+<button id="panelToggle" aria-label="Customize" data-i18n-aria="menuCustomize"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button>
 
 <aside id="panel">
   <div class="panel-head">
-    <h3>⚙️ Customize Website</h3>
+    <h3 data-i18n="panelTitle">⚙️ Customize Website</h3>
     <button class="icon-btn" id="panelClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="panel-body">
     <div class="p-group">
-      <h4>👤 Profile</h4>
-      <div class="p-field"><label>Your Name</label><input type="text" id="inName" placeholder="Sani"></div>
-      <div class="p-field"><label>Roles (comma separated)</label><input type="text" id="inRoles" placeholder="Developer, Designer"></div>
-      <div class="p-field"><label>Short Bio (hero) — বাংলা</label><textarea id="inBio"></textarea></div>
-      <div class="p-field"><label>Short Bio (hero) — English</label><textarea id="inBioEn" placeholder="English version (optional)"></textarea></div>
-      <div class="p-field"><label>About Text — বাংলা</label><textarea id="inAbout"></textarea></div>
-      <div class="p-field"><label>About Text — English</label><textarea id="inAboutEn" placeholder="English version (optional)"></textarea></div>
-      <div class="p-field"><label>Contact Form Key (Web3Forms / Formspree — optional)</label><input type="text" id="inFormKey" placeholder="https://formspree.io/f/xxxx othoba web3forms key"></div>
-      <div class="p-field"><label>Avatar Emoji</label><input type="text" id="inAvatar" placeholder="✨"></div>
-      <button class="mini-btn" id="btnTranslate" style="width:100%">🌐 English version auto-translate</button>
+      <h4 data-i18n="profile">👤 Profile</h4>
+      <div class="p-field"><label data-i18n="yourName">Your Name</label><input type="text" id="inName" placeholder="Sani"></div>
+      <div class="p-field"><label data-i18n="rolesCommaSeparated">Roles (comma separated)</label><input type="text" id="inRoles" data-i18n-ph="phDeveloperDesigner" placeholder="Developer, Designer"></div>
+      <div class="p-field"><label data-i18n="shortBioHero">Short Bio (hero) — বাংলা</label><textarea id="inBio"></textarea></div>
+      <div class="p-field"><label data-i18n="shortBioHeroEnglish">Short Bio (hero) — English</label><textarea id="inBioEn" data-i18n-ph="phEnglishVersionOptional" placeholder="English version (optional)"></textarea></div>
+      <div class="p-field"><label data-i18n="aboutText">About Text — বাংলা</label><textarea id="inAbout"></textarea></div>
+      <div class="p-field"><label data-i18n="aboutTextEnglish">About Text — English</label><textarea id="inAboutEn" data-i18n-ph="phEnglishVersionOptional" placeholder="English version (optional)"></textarea></div>
+      <div class="p-field"><label data-i18n="contactFormKeyWeb3FormsFormspreeOp">Contact Form Key (Web3Forms / Formspree — optional)</label><input type="text" id="inFormKey" placeholder="https://formspree.io/f/xxxx othoba web3forms key"></div>
+      <div class="p-field"><label data-i18n="avatarEmoji">Avatar Emoji</label><input type="text" id="inAvatar" placeholder="✨"></div>
+      <button data-i18n="englishVersionAutoTranslate" class="mini-btn" id="btnTranslate" style="width:100%">🌐 English version auto-translate</button>
     </div>
 
     <div class="p-group">
-      <h4>🎨 Theme Color</h4>
+      <h4 data-i18n="themeColor">🎨 Theme Color</h4>
       <div style="display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap" id="themePresets">
         ${""}
       </div>
       <div class="swatches" id="swatches"></div>
-      <div class="p-field" style="margin-top:12px"><label>Custom Color</label><input type="color" id="inCustomColor" style="width:100%;height:42px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.04);cursor:pointer"></div>
+      <div class="p-field" style="margin-top:12px"><label data-i18n="customColor">Custom Color</label><input type="color" id="inCustomColor" style="width:100%;height:42px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.04);cursor:pointer"></div>
     </div>
 
     <div class="p-group">
-      <h4>🌌 Background Style</h4>
+      <h4 data-i18n="backgroundStyle">🌌 Background Style</h4>
       <div class="bg-opts" id="bgOpts">
-        <div class="bg-opt" data-bg="aurora">🌈 Aurora</div>
-        <div class="bg-opt" data-bg="stars">⭐ Stars</div>
-        <div class="bg-opt" data-bg="network">🕸️ Network</div>
-        <div class="bg-opt" data-bg="grid">▦ Grid</div>
+        <div data-i18n="aurora" class="bg-opt" data-bg="aurora">🌈 Aurora</div>
+        <div data-i18n="stars" class="bg-opt" data-bg="stars">⭐ Stars</div>
+        <div data-i18n="network" class="bg-opt" data-bg="network">🕸️ Network</div>
+        <div data-i18n="grid" class="bg-opt" data-bg="grid">▦ Grid</div>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>🔗 Social Links</h4>
-      <div class="p-field"><label>GitHub URL</label><input type="url" id="inGithub" placeholder="https://github.com/username"></div>
-      <div class="p-field"><label>Facebook URL</label><input type="url" id="inFacebook" placeholder="https://facebook.com/username"></div>
-      <div class="p-field"><label>Instagram URL</label><input type="url" id="inInstagram" placeholder="https://instagram.com/username"></div>
-      <div class="p-field"><label>YouTube URL</label><input type="url" id="inYoutube" placeholder="https://youtube.com/@channel"></div>
-      <div class="p-field"><label>LinkedIn URL</label><input type="url" id="inLinkedin" placeholder="https://linkedin.com/in/username"></div>
-      <div class="p-field"><label>WhatsApp Number (with country code)</label><input type="text" id="inWhatsapp" placeholder="8801XXXXXXXXX"></div>
-      <div class="p-field"><label>Email Address</label><input type="email" id="inEmail" placeholder="you@example.com"></div>
+      <h4 data-i18n="socialLinks">🔗 Social Links</h4>
+      <div class="p-field"><label data-i18n="githubURL">GitHub URL</label><input type="url" id="inGithub" placeholder="https://github.com/username"></div>
+      <div class="p-field"><label data-i18n="facebookURL">Facebook URL</label><input type="url" id="inFacebook" placeholder="https://facebook.com/username"></div>
+      <div class="p-field"><label data-i18n="instagramURL">Instagram URL</label><input type="url" id="inInstagram" placeholder="https://instagram.com/username"></div>
+      <div class="p-field"><label data-i18n="youtubeURL">YouTube URL</label><input type="url" id="inYoutube" placeholder="https://youtube.com/@channel"></div>
+      <div class="p-field"><label data-i18n="linkedinURL">LinkedIn URL</label><input type="url" id="inLinkedin" placeholder="https://linkedin.com/in/username"></div>
+      <div class="p-field"><label data-i18n="whatsappNumberWithCountryCode">WhatsApp Number (with country code)</label><input type="text" id="inWhatsapp" placeholder="8801XXXXXXXXX"></div>
+      <div class="p-field"><label data-i18n="emailAddress">Email Address</label><input type="email" id="inEmail" placeholder="you@example.com"></div>
     </div>
 
     <div class="p-group">
-      <h4>✍️ Blog / Notes</h4>
+      <h4 data-i18n="blogNotes">✍️ Blog / Notes</h4>
       <div id="postEditorList"></div>
       <div class="editor-item">
-        <div class="row"><input type="text" id="newPostTitle" placeholder="Post title"></div>
+        <div class="row"><input type="text" id="newPostTitle" data-i18n-ph="phPostTitle" placeholder="Post title"></div>
         <div class="row"><input type="date" id="newPostDate"></div>
-        <div class="row"><textarea id="newPostBody" placeholder="Write the post..."></textarea></div>
-        <button class="mini-btn" id="addPost" style="width:100%">+ Add post</button>
+        <div class="row"><textarea id="newPostBody" data-i18n-ph="phWriteThePost" placeholder="Write the post..."></textarea></div>
+        <button data-i18n="addPost" class="mini-btn" id="addPost" style="width:100%">+ Add post</button>
       </div>
-      <div class="p-field" style="margin-top:10px"><label>Newsletter key (Formspree / Web3Forms)</label><input type="text" id="inNewsKey" placeholder="khali rakhle formKey use hobe"></div>
+      <div class="p-field" style="margin-top:10px"><label data-i18n="newsletterKeyFormspreeWeb3Forms">Newsletter key (Formspree / Web3Forms)</label><input type="text" id="inNewsKey" data-i18n-ph="phKhaliRakhleFormKey" placeholder="khali rakhle formKey use hobe"></div>
     </div>
 
     <div class="p-group">
-      <h4>💬 Testimonials</h4>
+      <h4 data-i18n="testimonials">💬 Testimonials</h4>
       <div id="tstEditorList"></div>
       <div class="editor-item">
-        <div class="row"><input type="text" id="newTstName" placeholder="Client name"></div>
-        <div class="row"><input type="text" id="newTstRole" placeholder="Role / company"></div>
-        <div class="row"><input type="text" id="newTstText" placeholder="What they said..."></div>
-        <button class="mini-btn" id="addTst" style="width:100%">+ Add testimonial</button>
+        <div class="row"><input type="text" id="newTstName" data-i18n-ph="phClientName" placeholder="Client name"></div>
+        <div class="row"><input type="text" id="newTstRole" data-i18n-ph="phRoleCompany" placeholder="Role / company"></div>
+        <div class="row"><input type="text" id="newTstText" data-i18n-ph="phWhatTheySaid" placeholder="What they said..."></div>
+        <button data-i18n="addTestimonial" class="mini-btn" id="addTst" style="width:100%">+ Add testimonial</button>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>📄 Resume / CV</h4>
-      <div class="p-field"><label>CV file link (PDF)</label><input type="url" id="inResume" placeholder="https://.../sani-cv.pdf"></div>
-      <p class="panel-note">PDF টা repo-তে upload করে লিংক দাও (যেমন <code>assets/sani-cv.pdf</code>) — hero-তে "📄 Resume" বাটন আসবে।</p>
+      <h4 data-i18n="resumeCV">📄 Resume / CV</h4>
+      <div class="p-field"><label data-i18n="cvFileLinkPDF">CV file link (PDF)</label><input type="url" id="inResume" placeholder="https://.../sani-cv.pdf"></div>
+      <p class="panel-note"><span data-i18n="pdfRepoUpload">PDF টা repo-তে upload করে লিংক দাও (যেমন </span><code>assets/sani-cv.pdf</code><span data-i18n="heroResume">) — hero-তে "📄 Resume" বাটন আসবে।</span></p>
     </div>
 
     <div class="p-group">
-      <h4>📊 Analytics (optional)</h4>
-      <div class="p-field"><label>Cloudflare Web Analytics token</label><input type="text" id="inAnalytics" placeholder="beacon token — khali rakhle analytics off"></div>
-      <p class="panel-note">cloudflare.com → Web Analytics → Add site → token copy করে বসাও। Cookie-less, GDPR-safe, ফ্রি।</p>
+      <h4 data-i18n="analyticsOptional">📊 Analytics (optional)</h4>
+      <div class="p-field"><label data-i18n="cloudflareWebAnalyticsToken">Cloudflare Web Analytics token</label><input type="text" id="inAnalytics" data-i18n-ph="phBeaconTokenKhali" placeholder="beacon token — khali rakhle analytics off"></div>
+      <p data-i18n="cloudflareComWebAnalyticsAddSiteTo" class="panel-note">cloudflare.com → Web Analytics → Add site → token copy করে বসাও। Cookie-less, GDPR-safe, ফ্রি।</p>
     </div>
 
     <div class="p-group">
-      <h4>🧩 Sections</h4>
+      <h4 data-i18n="sections">🧩 Sections</h4>
       <div class="toggles">
-        <div class="toggle" data-tog="about">About <span class="sw"></span></div>
-        <div class="toggle" data-tog="skills">Skills <span class="sw"></span></div>
-        <div class="toggle" data-tog="projects">Projects <span class="sw"></span></div>
-        <div class="toggle" data-tog="contact">Contact <span class="sw"></span></div>
-        <div class="toggle" data-tog="services">Services <span class="sw"></span></div>
-        <div class="toggle" data-tog="funzone">Fun Zone <span class="sw"></span></div>
-        <div class="toggle" data-tog="faq">FAQ <span class="sw"></span></div>
-        <div class="toggle" data-tog="testimonials">Testimonials <span class="sw"></span></div>
-        <div class="toggle" data-tog="blog">Blog / Notes <span class="sw"></span></div>
+        <div class="toggle" data-tog="about"><span data-i18n="navAbout2">About</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="skills"><span data-i18n="skills">Skills</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="projects"><span data-i18n="projects">Projects</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="contact"><span data-i18n="navContact2">Contact</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="services"><span data-i18n="services">Services</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="funzone"><span data-i18n="funZone">Fun Zone </span><span class="sw"></span></div>
+        <div class="toggle" data-tog="faq"><span data-i18n="navFaq2">FAQ</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="testimonials"><span data-i18n="testimonials">Testimonials</span> <span class="sw"></span></div>
+        <div class="toggle" data-tog="blog"><span data-i18n="blogNotes2">Blog / Notes </span><span class="sw"></span></div>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>🛠️ Skills</h4>
+      <h4 data-i18n="skills">🛠️ Skills</h4>
       <div id="skillList"></div>
       <div class="editor-item">
-        <div class="row"><input type="text" id="newSkillName" placeholder="Skill name (e.g. Python)"></div>
+        <div class="row"><input type="text" id="newSkillName" data-i18n-ph="phSkillNameE" placeholder="Skill name (e.g. Python)"></div>
         <div class="row"><input type="range" id="newSkillLevel" min="10" max="100" value="80"><span id="newSkillVal" style="font-size:.85rem;min-width:38px;text-align:right">80%</span></div>
-        <button class="mini-btn" id="addSkill" style="width:100%">+ Add Skill</button>
+        <button data-i18n="addSkill" class="mini-btn" id="addSkill" style="width:100%">+ Add Skill</button>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>🚀 Projects</h4>
+      <h4 data-i18n="projects">🚀 Projects</h4>
       <div id="projectList"></div>
       <div class="editor-item">
-        <div class="row"><input type="text" id="newProjectTitle" placeholder="Project title"></div>
-        <div class="row"><input type="text" id="newProjectDesc" placeholder="Short description"></div>
-        <div class="row"><input type="url" id="newProjectLink" placeholder="Project link (https://...)"></div>
+        <div class="row"><input type="text" id="newProjectTitle" data-i18n-ph="phProjectTitle" placeholder="Project title"></div>
+        <div class="row"><input type="text" id="newProjectDesc" data-i18n-ph="phShortDescription" placeholder="Short description"></div>
+        <div class="row"><input type="url" id="newProjectLink" data-i18n-ph="phProjectLink" placeholder="Project link (https://...)"></div>
         <div class="row"><input type="text" id="newProjectTag" placeholder="Tag (e.g. Web App)"></div>
         <div class="row"><input type="text" id="newProjectTitleEn" placeholder="English title (optional)"></div>
         <div class="row"><input type="text" id="newProjectDescEn" placeholder="English description (optional)"></div>
-        <button class="mini-btn" id="addProject" style="width:100%">+ Add Project</button>
+        <button data-i18n="addProject" class="mini-btn" id="addProject" style="width:100%">+ Add Project</button>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>🛠️ Services</h4>
+      <h4 data-i18n="services">🛠️ Services</h4>
       <div id="serviceList"></div>
       <div class="editor-item">
-        <div class="row"><input type="text" id="newServiceIcon" placeholder="Icon emoji (e.g. 💻)"></div>
-        <div class="row"><input type="text" id="newServiceTitle" placeholder="Service title"></div>
-        <div class="row"><input type="text" id="newServiceDesc" placeholder="Short description"></div>
-        <button class="mini-btn" id="addService" style="width:100%">+ Add Service</button>
+        <div class="row"><input type="text" id="newServiceIcon" data-i18n-ph="phIconEmojiE" placeholder="Icon emoji (e.g. 💻)"></div>
+        <div class="row"><input type="text" id="newServiceTitle" data-i18n-ph="phServiceTitle" placeholder="Service title"></div>
+        <div class="row"><input type="text" id="newServiceDesc" data-i18n-ph="phShortDescription" placeholder="Short description"></div>
+        <button data-i18n="addService" class="mini-btn" id="addService" style="width:100%">+ Add Service</button>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>❓ FAQs</h4>
+      <h4 data-i18n="faqs">❓ FAQs</h4>
       <div id="faqEditorList"></div>
       <div class="editor-item">
-        <div class="row"><input type="text" id="newFaqQ" placeholder="Question"></div>
-        <div class="row"><input type="text" id="newFaqA" placeholder="Answer"></div>
-        <button class="mini-btn" id="addFaq" style="width:100%">+ Add FAQ</button>
+        <div class="row"><input type="text" id="newFaqQ" data-i18n-ph="phQuestion" placeholder="Question"></div>
+        <div class="row"><input type="text" id="newFaqA" data-i18n-ph="phAnswer" placeholder="Answer"></div>
+        <button data-i18n="addFAQ" class="mini-btn" id="addFaq" style="width:100%">+ Add FAQ</button>
       </div>
     </div>
 
     <div class="p-group">
-      <h4>🤖 AI Assistant</h4>
-      <div class="toggle" id="tgAi" style="margin-bottom:13px">AI Chat on/off <span class="sw"></span></div>
-      <div class="p-field"><label>AI API Endpoint (OpenAI-compatible)</label><input type="url" id="inAiEndpoint" placeholder="default: free keyless endpoint ✅"></div>
-      <div class="p-field"><label>AI API Key <span style="opacity:.6">(free endpoint e lage na)</span></label><input type="password" id="inAiKey" placeholder="khali rakhle free AI cholbe"></div>
-      <div class="p-field"><label>Model Name</label><input type="text" id="inAiModel" placeholder="openai-fast"></div>
-      <div class="p-field"><label>AI Reply Language</label>
+      <h4 data-i18n="aiAssistant">🤖 AI Assistant</h4>
+      <div class="toggle" id="tgAi" style="margin-bottom:13px"><span data-i18n="aiChatOnOff">AI Chat on/off </span><span class="sw"></span></div>
+      <div class="p-field"><label data-i18n="aiAPIEndpointOpenAICompatible">AI API Endpoint (OpenAI-compatible)</label><input type="url" id="inAiEndpoint" data-i18n-ph="phDefaultFreeKeyless" placeholder="default: free keyless endpoint ✅"></div>
+      <div class="p-field"><label><span data-i18n="aiApiKey">AI API Key</span> <span data-i18n="freeEndpointELageNa" style="opacity:.6">(free endpoint e lage na)</span></label><input type="password" id="inAiKey" data-i18n-ph="phKhaliRakhleFree" placeholder="khali rakhle free AI cholbe"></div>
+      <div class="p-field"><label data-i18n="modelName">Model Name</label><input type="text" id="inAiModel" placeholder="openai-fast"></div>
+      <div class="p-field"><label data-i18n="aiReplyLanguage">AI Reply Language</label>
         <select id="selAiLang">
-          <option value="auto">🌍 Auto — যেই ভাষায় প্রশ্ন, সেই ভাষায় উত্তর</option>
-          <option value="bn">🇧🇩 সবসময় বাংলায়</option>
-          <option value="en">🇬🇧 Always English</option>
+          <option data-i18n="auto" value="auto">🌍 Auto — যেই ভাষায় প্রশ্ন, সেই ভাষায় উত্তর</option>
+          <option data-i18n="k" value="bn">🇧🇩 সবসময় বাংলায়</option>
+          <option data-i18n="alwaysEnglish" value="en">🇬🇧 Always English</option>
         </select>
       </div>
-      <p class="panel-note" style="margin-bottom:10px">🎓 AI এখন <b>সব বিষয়ের শিক্ষক</b> — যেকোনো প্রশ্ন করো, যেকোনো ভাষায়!</p>
+      <p class="panel-note" style="margin-bottom:10px"><span data-i18n="aiTeacher">🎓 AI এখন</span> <b data-i18n="k2">সব বিষয়ের শিক্ষক</b> <span data-i18n="aiNowAsk">— যেকোনো প্রশ্ন করো, যেকোনো ভাষায়!</span></p>
       <div style="display:flex;gap:8px;margin-bottom:10px">
-        <button class="mini-btn" id="btnTestAi" style="flex:1">🔌 Test</button>
-        <button class="mini-btn" id="btnGeminiPreset" style="flex:1">⚡ Free Preset</button>
+        <button data-i18n="test" class="mini-btn" id="btnTestAi" style="flex:1">🔌 Test</button>
+        <button data-i18n="freePreset" class="mini-btn" id="btnGeminiPreset" style="flex:1">⚡ Free Preset</button>
       </div>
-      <button class="mini-btn" id="btnGeminiKey" style="width:100%;margin-bottom:10px">🔷 Nijer Gemini Key use koro</button>
-      <div class="toggle" id="tgAiVoice" style="margin-bottom:10px">🔊 AI voice reply (TTS) <span class="sw"></span></div>
-      <div class="toggle" id="tgLiveVoice" style="margin-bottom:10px">🎧 Real-time voice (Gemini Live) <span class="sw"></span></div>
-      <div class="toggle" id="tgChatMem" style="margin-bottom:10px">💾 Chat memory (refresh-er por o thakbe) <span class="sw"></span></div>
-      <div class="toggle" id="tgStream" style="margin-bottom:10px">⚡ Reply streaming (fast type-out) <span class="sw"></span></div>
+      <button data-i18n="nijerGeminiKeyUseKoro" class="mini-btn" id="btnGeminiKey" style="width:100%;margin-bottom:10px">🔷 Nijer Gemini Key use koro</button>
+      <div class="toggle" id="tgAiVoice" style="margin-bottom:10px"><span data-i18n="aiVoiceReplyTTS">🔊 AI voice reply (TTS) </span><span class="sw"></span></div>
+      <div class="toggle" id="tgLiveVoice" style="margin-bottom:10px"><span data-i18n="realTimeVoiceGeminiLive">🎧 Real-time voice (Gemini Live) </span><span class="sw"></span></div>
+      <div class="toggle" id="tgChatMem" style="margin-bottom:10px"><span data-i18n="chatMemoryRefreshErPorOThakbe">💾 Chat memory (refresh-er por o thakbe) </span><span class="sw"></span></div>
+      <div class="toggle" id="tgStream" style="margin-bottom:10px"><span data-i18n="replyStreamingFastTypeOut">⚡ Reply streaming (fast type-out) </span><span class="sw"></span></div>
       <p class="panel-note" id="aiTestOut" style="margin-bottom:10px"></p>
-      <p class="panel-note">Default e <b>free keyless AI</b> cholbe — kono key lagbe na 🤖. Nijer key dile setao use hobe — 🔒 key ta <b>shudhu ei tab</b> e thake (sessionStorage), Download HTML / GitHub / share link e kothao jay na.</p>
+      <p class="panel-note"><span data-i18n="keyNote1">Default e</span> <b data-i18n="freeKeylessAI">free keyless AI</b> <span data-i18n="keyNote2">cholbe — kono key lagbe na 🤖. Nijer key dile setao use hobe — 🔒 key ta</span> <b data-i18n="shudhuEiTab">shudhu ei tab</b> <span data-i18n="keyNote3">e thake (sessionStorage), Download HTML / GitHub / share link e kothao jay na.</span></p>
     </div>
 
     <div class="p-group">
-      <h4>🗝️ Shared Key (sobai use korbe)</h4>
-      <p class="panel-note" style="margin-bottom:9px">Key ta <b>password diye encrypt</b> kore site-er bhitore rakha hoy. Visitor password dile AI chalu hobe — key ta kono UI-te dekhabe na, ar password ta kothao save thake na. <b>Password ta mone rakho</b>, hariye gele notun kore banahte hobe.</p>
-      <div class="toggle" id="tgShared" style="margin-bottom:10px">🗝️ Shared key chalu <span class="sw"></span></div>
-      <div class="toggle" id="tgSharedFree" style="margin-bottom:10px">🔓 Password chhara sobai use korbe <span class="sw"></span></div>
-      <div class="p-field"><label>Shared password (visitors-ke ei ta dibe)</label><input type="password" id="inSharedPw" placeholder="minimum 6 characters" autocomplete="new-password"></div>
-      <div class="p-field"><label>Key (owner-er nijer Gemini key)</label><input type="password" id="inSharedKey" placeholder="AIza... — kothao save hobe na" autocomplete="off"></div>
-      <button class="mini-btn" id="btnSharedSave" style="width:100%;margin-bottom:8px">🔐 Encrypt kore site-e bosao</button>
+      <h4 data-i18n="sharedKeySobaiUseKorbe">🗝️ Shared Key (sobai use korbe)</h4>
+      <p class="panel-note" style="margin-bottom:9px"><span data-i18n="sharedNote1">Key ta</span> <b data-i18n="passwordDiyeEncrypt">password diye encrypt</b> <span data-i18n="sharedNote2">kore site-er bhitore rakha hoy. Visitor password dile AI chalu hobe — key ta kono UI-te dekhabe na, ar password ta kothao save thake na.</span> <b data-i18n="passwordTaMoneRakho">Password ta mone rakho</b><span data-i18n="sharedNote3">, hariye gele notun kore banahte hobe.</span></p>
+      <div class="toggle" id="tgShared" style="margin-bottom:10px"><span data-i18n="sharedKeyChalu">🗝️ Shared key chalu </span><span class="sw"></span></div>
+      <div class="toggle" id="tgSharedFree" style="margin-bottom:10px"><span data-i18n="passwordChharaSobaiUseKorbe">🔓 Password chhara sobai use korbe </span><span class="sw"></span></div>
+      <div class="p-field"><label data-i18n="sharedPasswordVisitorsKeEiTaDibe">Shared password (visitors-ke ei ta dibe)</label><input type="password" id="inSharedPw" data-i18n-ph="phMinimum6Characters" placeholder="minimum 6 characters" autocomplete="new-password"></div>
+      <div class="p-field"><label data-i18n="keyOwnerErNijerGeminiKey">Key (owner-er nijer Gemini key)</label><input type="password" id="inSharedKey" data-i18n-ph="phAiza" placeholder="AIza... — kothao save hobe na" autocomplete="off"></div>
+      <button data-i18n="encryptKoreSiteEBosao" class="mini-btn" id="btnSharedSave" style="width:100%;margin-bottom:8px">🔐 Encrypt kore site-e bosao</button>
       <p class="panel-note" id="sharedOut" style="margin-bottom:10px"></p>
-      <p class="panel-note">✅ Encrypt hoye gele <b>⬇ Download HTML</b> koro → GitHub e upload → sob visitor oi key diye chalbe, kew key dekhte pabe na.</p>
-      <p class="panel-note" style="color:#fbbf24">⚠️ <b>Security:</b> <code>settings/bake.html</code> public site e rakho na — kaj sesh hole oi folder ta GitHub theke delete koro (ba repo ta private koro).</p>
+      <p class="panel-note"><span data-i18n="sharedNote4">✅ Encrypt hoye gele</span> <b data-i18n="downloadHTML">⬇ Download HTML</b> <span data-i18n="sharedNote5">koro → GitHub e upload → sob visitor oi key diye chalbe, kew key dekhte pabe na.</span></p>
+      <p class="panel-note" style="color:#fbbf24">⚠️ <b data-i18n="security">Security:</b> <code>settings/bake.html</code> <span data-i18n="securityNote">public site e rakho na — kaj sesh hole oi folder ta GitHub theke delete koro (ba repo ta private koro).</span></p>
     </div>
 
     <div class="p-group">
-      <h4>☁️ Cloud Sync (optional)</h4>
-      <div class="p-field"><label>Sync worker URL</label><input type="url" id="inSyncUrl" placeholder="https://sani-sync.xxx.workers.dev"></div>
-      <div class="p-field"><label>Sync token</label><input type="password" id="inSyncToken" placeholder="SYNC_TOKEN"></div>
+      <h4 data-i18n="cloudSyncOptional">☁️ Cloud Sync (optional)</h4>
+      <div class="p-field"><label data-i18n="syncWorkerURL">Sync worker URL</label><input type="url" id="inSyncUrl" data-i18n-ph="phSyncUrl" placeholder="https://sani-sync.xxx.workers.dev"></div>
+      <div class="p-field"><label data-i18n="syncToken">Sync token</label><input type="password" id="inSyncToken" placeholder="SYNC_TOKEN"></div>
       <div style="display:flex;gap:8px">
-        <button class="mini-btn" id="btnSyncSave" style="flex:1">☁️ Save to cloud</button>
-        <button class="mini-btn" id="btnSyncLoad" style="flex:1">⤓ Load from cloud</button>
+        <button data-i18n="saveToCloud" class="mini-btn" id="btnSyncSave" style="flex:1">☁️ Save to cloud</button>
+        <button data-i18n="loadFromCloud" class="mini-btn" id="btnSyncLoad" style="flex:1">⤓ Load from cloud</button>
       </div>
       <p class="panel-note" id="syncOut" style="margin-top:9px">Chat + settings device bodlaleo thakbe (server/README.md dekho).</p>
     </div>
 
     <div class="p-group">
-      <h4>♿ Accessibility</h4>
-      <div class="toggle" id="tgReduce" style="margin-bottom:9px">🎞️ Animations komao (reduce motion) <span class="sw"></span></div>
-      <p class="panel-note">OS-এ "reduce motion" চালু থাকলে সেটাও অটো ধরা হয়।</p>
+      <h4 data-i18n="accessibility">♿ Accessibility</h4>
+      <div class="toggle" id="tgReduce" style="margin-bottom:9px"><span data-i18n="animationsKomaoReduceMotion">🎞️ Animations komao (reduce motion) </span><span class="sw"></span></div>
+      <p data-i18n="osReduceMotion" class="panel-note">OS-এ "reduce motion" চালু থাকলে সেটাও অটো ধরা হয়।</p>
     </div>
 
     <div class="p-group">
-      <h4>🔒 Owner Mode</h4>
-      <p class="panel-note" style="margin-bottom:9px">এই panel শুধু তুমি দেখতে পাচ্ছো। Visitors-রা দেখবে না।<br><br><b>🤖 সহজে খুলতে:</b> Sani AI বক্সে <b>@saniboss</b> লিখে পাঠাও<br><b>লুকাতে:</b> <b>@lock</b> লিখো বা Ctrl+Shift+L চাপো<br><b>অন্য উপায়:</b> Ctrl+Shift+C অথবা corner-এর 🎯 তে ৩ বার tap</p>
-      <div class="p-field"><label>Owner PIN (panel lock)</label><input type="password" id="inOwnerPin" placeholder="4+ digit — khali rakhle PIN off" autocomplete="new-password"></div>
-      <button class="mini-btn" id="btnSetPin" style="width:100%;margin-bottom:9px">🔐 PIN set koro</button>
-      <button class="btn btn-ghost" id="btnLockOwner" style="width:100%">🔒 Lock (Customize লুকাও)</button>
+      <h4 data-i18n="ownerMode">🔒 Owner Mode</h4>
+      <p class="panel-note" style="margin-bottom:9px"><span data-i18n="PanelVisitors">এই panel শুধু তুমি দেখতে পাচ্ছো। Visitors-রা দেখবে না।</span><br><br><b data-i18n="k3">🤖 সহজে খুলতে:</b> <span data-i18n="k3a">Sani AI বক্সে</span> <b>@saniboss</b> <span data-i18n="k3b">লিখে পাঠাও</span><br><b data-i18n="k4">লুকাতে:</b> <b>@lock</b> <span data-i18n="k4a">লিখো বা Ctrl+Shift+L চাপো</span><br><b data-i18n="k5">অন্য উপায়:</b> <span data-i18n="k5a">Ctrl+Shift+C অথবা corner-এর 🎯 তে ৩ বার tap</span></p>
+      <div class="p-field"><label data-i18n="ownerPINPanelLock">Owner PIN (panel lock)</label><input type="password" id="inOwnerPin" data-i18n-ph="phDigitKhaliRakhle" placeholder="4+ digit — khali rakhle PIN off" autocomplete="new-password"></div>
+      <button data-i18n="pinSetKoro" class="mini-btn" id="btnSetPin" style="width:100%;margin-bottom:9px">🔐 PIN set koro</button>
+      <button data-i18n="lockCustomize" class="btn btn-ghost" id="btnLockOwner" style="width:100%">🔒 Lock (Customize লুকাও)</button>
     </div>
 
     <div class="p-group">
-      <h4>💾 Publish</h4>
+      <h4 data-i18n="publish">💾 Publish</h4>
       <div class="panel-actions">
-        <button class="btn btn-primary" id="btnDownload">⬇ Download HTML</button>
-        <button class="btn btn-ghost" id="btnShare">🔗 Copy Share Link</button>
-        <button class="btn btn-ghost" id="btnExport">⬇ Copy state JSON (for RSS)</button>
-        <button class="btn btn-ghost" id="btnPublish">🌐 Publish on GitHub</button>
-        <button class="btn btn-ghost" id="btnReset">↺ Reset All</button>
+        <button data-i18n="downloadHTML" class="btn btn-primary" id="btnDownload">⬇ Download HTML</button>
+        <button data-i18n="copyShareLink" class="btn btn-ghost" id="btnShare">🔗 Copy Share Link</button>
+        <button data-i18n="copyStateJSONForRSS" class="btn btn-ghost" id="btnExport">⬇ Copy state JSON (for RSS)</button>
+        <button data-i18n="publishOnGitHub" class="btn btn-ghost" id="btnPublish">🌐 Publish on GitHub</button>
+        <button data-i18n="resetAll" class="btn btn-ghost" id="btnReset">↺ Reset All</button>
       </div>
-      <p class="panel-note">Download HTML → upload to GitHub repo → enable Pages → your site is LIVE! 🎉</p>
+      <p data-i18n="downloadHTMLUploadToGitHubRepoEnab" class="panel-note">Download HTML → upload to GitHub repo → enable Pages → your site is LIVE! 🎉</p>
     </div>
   </div>
 </aside>
@@ -504,105 +504,105 @@
 <!-- PUBLISH MODAL -->
 <div id="publishModal">
   <div class="modal-card">
-    <h3>🌐 Publish on GitHub (Free)</h3>
-    <p class="sub">GitHub Pages diye 100% free te website live koro — matro 2 minute lagbe!</p>
-    <div class="step"><div class="n">1</div><p><b>Download HTML</b> button e click kore <code>index.html</code> file ta download koro.</p></div>
-    <div class="step"><div class="n">2</div><p>GitHub.com e jao → <b>New repository</b> create koro. Name dao <code>yourname.github.io</code> (e.g. <code>sani.github.io</code>) — tahole URL hobe <code>https://sani.github.io</code></p></div>
-    <div class="step"><div class="n">3</div><p>Repo te <b>index.html</b> file ta <b>Upload files</b> diye upload koro → Commit.</p></div>
-    <div class="step"><div class="n">4</div><p>Repo → <b>Settings → Pages</b> → Source: <b>Deploy from a branch</b> → Branch: <b>main / (root)</b> → Save.</p></div>
-    <div class="step"><div class="n">5</div><p>1-2 minute wait koro... 🎉 Tomar website LIVE! URL ta share koro sobar sathe.</p></div>
-    <button class="btn btn-primary modal-close" id="modalClose">Got it! 👍</button>
+    <h3 data-i18n="publishOnGitHubFree">🌐 Publish on GitHub (Free)</h3>
+    <p data-i18n="githubPagesDiye100FreeTeWebsiteLiv" class="sub">GitHub Pages diye 100% free te website live koro — matro 2 minute lagbe!</p>
+    <div class="step"><div class="n">1</div><p><b data-i18n="downloadHTML2">Download HTML</b> <span data-i18n="step1a">button e click kore</span> <code>index.html</code> <span data-i18n="step1b">file ta download koro.</span></p></div>
+    <div class="step"><div class="n">2</div><p><span data-i18n="step2a">GitHub.com e jao →</span> <b data-i18n="newRepository">New repository</b> <span data-i18n="step2b">create koro. Name dao</span> <code>yourname.github.io</code> <span data-i18n="step2c">(e.g.</span> <code>sani.github.io</code><span data-i18n="step2d">) — tahole URL hobe</span> <code>https://sani.github.io</code></p></div>
+    <div class="step"><div class="n">3</div><p><span data-i18n="repoTe">Repo te</span> <b>index.html</b> <span data-i18n="fileTa">file ta</span> <b data-i18n="uploadFiles">Upload files</b> <span data-i18n="step3b">diye upload koro → Commit.</span></p></div>
+    <div class="step"><div class="n">4</div><p><span data-i18n="step4a">Repo →</span> <b data-i18n="settingsPages">Settings → Pages</b> <span data-i18n="step4b">→ Source:</span> <b data-i18n="deployFromABranch">Deploy from a branch</b> <span data-i18n="step4c">→ Branch:</span> <b data-i18n="mainRoot">main / (root)</b> <span data-i18n="step4d">→ Save.</span></p></div>
+    <div class="step"><div class="n">5</div><p data-i18n="minuteWaitKoroTomarWebsiteLIVEURLT">1-2 minute wait koro... 🎉 Tomar website LIVE! URL ta share koro sobar sathe.</p></div>
+    <button data-i18n="gotIt" class="btn btn-primary modal-close" id="modalClose">Got it! 👍</button>
   </div>
 </div>
 
-<button id="toTop" aria-label="Top"><svg viewBox="0 0 24 24"><path d="M12 5l7 7-1.4 1.4L13 8.8V19h-2V8.8l-4.6 4.6L5 12z"/></svg></button>
+<button id="toTop" aria-label="Top" data-i18n-aria="toTop"><svg viewBox="0 0 24 24"><path d="M12 5l7 7-1.4 1.4L13 8.8V19h-2V8.8l-4.6 4.6L5 12z"/></svg></button>
 <!-- AI CHAT -->
-<button id="aiBtn" aria-label="AI Chat"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="ai-badge">AI</span></button>
-<button id="studioBtn" title="AI Studio — Image / Video / Music">🎨</button>
+<button id="aiBtn" aria-label="AI Chat" data-i18n-aria="aiChatTitle"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="ai-badge">AI</span></button>
+<button id="studioBtn" title="AI Studio — Image / Video / Music" data-i18n-title="studioTitle" data-i18n-aria="studioTitle">🎨</button>
 
 <div id="studioModal">
   <div class="studio-box">
     <div class="studio-head">
-      <h3>🎨 AI <span class="grad-text">Studio</span></h3>
+      <h3><span data-i18n="ai">🎨 AI </span><span class="grad-text" data-i18n="studioWord">Studio</span></h3>
       <button class="studio-x" id="studioClose">✕</button>
     </div>
-    <p class="st-note">ছবি, ভিডিও আর গান — সব এখানেই বানাও। সম্পূর্ণ ফ্রি!</p>
+    <p data-i18n="k6" class="st-note">ছবি, ভিডিও আর গান — সব এখানেই বানাও। সম্পূর্ণ ফ্রি!</p>
 
     <div class="studio-tabs">
-      <button class="st-tab active" data-st="img">🖼️ Image</button>
-      <button class="st-tab" data-st="vid">🎬 Video</button>
-      <button class="st-tab" data-st="music">🎵 Music</button>
+      <button data-i18n="image" class="st-tab active" data-st="img">🖼️ Image</button>
+      <button data-i18n="video" class="st-tab" data-st="vid">🎬 Video</button>
+      <button data-i18n="music" class="st-tab" data-st="music">🎵 Music</button>
     </div>
 
     <!-- IMAGE -->
     <div class="st-pane active" id="pane-img">
-      <textarea id="imgPrompt" rows="2" placeholder="কী বানাতে চাও? (English-এ লিখলে সবচেয়ে ভালো হয়) যেমন: a cyberpunk city at night, neon lights, 4k"></textarea>
+      <textarea id="imgPrompt" rows="2" data-i18n-ph="phPh23" placeholder="কী বানাতে চাও? (English-এ লিখলে সবচেয়ে ভালো হয়) যেমন: a cyberpunk city at night, neon lights, 4k"></textarea>
       <div class="st-ratio" id="imgRatios">
-        <button data-r="1024x1024" class="on">1:1 Square</button>
-        <button data-r="1024x1536">9:16 Portrait</button>
-        <button data-r="1536x1024">16:9 Landscape</button>
+        <button data-i18n="square" data-r="1024x1024" class="on">1:1 Square</button>
+        <button data-i18n="portrait" data-r="1024x1536">9:16 Portrait</button>
+        <button data-i18n="landscape" data-r="1536x1024">16:9 Landscape</button>
       </div>
       <div class="st-row">
         <select id="imgStyle">
-          <option value="">✨ No style</option>
-          <option value=", photorealistic, 8k, detailed">📷 Photorealistic</option>
-          <option value=", anime style, studio ghibli">🎌 Anime</option>
-          <option value=", digital art, vibrant colors, trending on artstation">🎨 Digital Art</option>
-          <option value=", 3d render, octane, cinematic lighting">🧊 3D Render</option>
-          <option value=", oil painting, classic art">🖌️ Oil Painting</option>
-          <option value=", pixel art, 16-bit">👾 Pixel Art</option>
-          <option value=", pencil sketch, black and white">✏️ Sketch</option>
+          <option data-i18n="noStyle" value="">✨ No style</option>
+          <option data-i18n="photorealistic" value=", photorealistic, 8k, detailed">📷 Photorealistic</option>
+          <option data-i18n="anime" value=", anime style, studio ghibli">🎌 Anime</option>
+          <option data-i18n="digitalArt" value=", digital art, vibrant colors, trending on artstation">🎨 Digital Art</option>
+          <option data-i18n="dRender" value=", 3d render, octane, cinematic lighting">🧊 3D Render</option>
+          <option data-i18n="oilPainting" value=", oil painting, classic art">🖌️ Oil Painting</option>
+          <option data-i18n="pixelArt" value=", pixel art, 16-bit">👾 Pixel Art</option>
+          <option data-i18n="sketch" value=", pencil sketch, black and white">✏️ Sketch</option>
         </select>
         <select id="imgCount">
-          <option value="1">1 image</option>
-          <option value="2">2 images</option>
-          <option value="4">4 images</option>
+          <option data-i18n="image2" value="1">1 image</option>
+          <option data-i18n="images" value="2">2 images</option>
+          <option data-i18n="images2" value="4">4 images</option>
         </select>
       </div>
-      <button class="st-go" id="imgGo">✨ Generate Image</button>
+      <button data-i18n="generateImage" class="st-go" id="imgGo">✨ Generate Image</button>
       <div class="st-out" id="imgOut"></div>
     </div>
 
     <!-- VIDEO -->
     <div class="st-pane" id="pane-vid">
-      <textarea id="vidPrompt" rows="2" placeholder="ভিডিওর বর্ণনা (English)... যেমন: a dragon flying over mountains, cinematic"></textarea>
+      <textarea id="vidPrompt" rows="2" data-i18n-ph="phEnglish" placeholder="ভিডিওর বর্ণনা (English)... যেমন: a dragon flying over mountains, cinematic"></textarea>
       <div class="st-row">
         <select id="vidScenes">
-          <option value="4">4 scenes</option>
-          <option value="6">6 scenes</option>
-          <option value="8">8 scenes</option>
+          <option data-i18n="scenes" value="4">4 scenes</option>
+          <option data-i18n="scenes2" value="6">6 scenes</option>
+          <option data-i18n="scenes3" value="8">8 scenes</option>
         </select>
         <select id="vidSpeed">
-          <option value="2600">🎬 Cinematic (slow)</option>
-          <option value="1600">⚡ Normal</option>
-          <option value="1100">🚀 Fast</option>
+          <option data-i18n="cinematicSlow" value="2600">🎬 Cinematic (slow)</option>
+          <option data-i18n="normal" value="1600">⚡ Normal</option>
+          <option data-i18n="fast" value="1100">🚀 Fast</option>
         </select>
       </div>
-      <button class="st-go" id="vidGo">🎬 Generate Video</button>
-      <p class="st-note">ℹ️ Video = AI দিয়ে scene-এর ছবি বানিয়ে Ken Burns effect দিয়ে animate করা হয়। ফোনে/GitHub Pages-এ সব জায়গায় চলবে।</p>
+      <button data-i18n="generateVideo" class="st-go" id="vidGo">🎬 Generate Video</button>
+      <p data-i18n="videoAISceneKenBurnsEffectAnimateG" class="st-note">ℹ️ Video = AI দিয়ে scene-এর ছবি বানিয়ে Ken Burns effect দিয়ে animate করা হয়। ফোনে/GitHub Pages-এ সব জায়গায় চলবে।</p>
       <div class="st-out" id="vidOut" style="grid-template-columns:1fr"></div>
     </div>
 
     <!-- MUSIC -->
     <div class="st-pane" id="pane-music">
-      <input type="text" id="musPrompt" placeholder="কেমন গান? যেমন: happy upbeat lofi for studying">
+      <input type="text" id="musPrompt" data-i18n-ph="phPh234" placeholder="কেমন গান? যেমন: happy upbeat lofi for studying">
       <div class="st-row">
         <select id="musMood">
-          <option value=", happy, uplifting, major key">😊 Happy</option>
-          <option value=", calm, relaxing, ambient, soft">😌 Calm</option>
-          <option value=", epic, cinematic, orchestral">🔥 Epic</option>
-          <option value=", lofi, chill hip hop beat, vinyl crackle">🎧 Lofi</option>
-          <option value=", sad, emotional, minor key, piano">😢 Sad</option>
-          <option value=", energetic, edm, dance">⚡ EDM</option>
+          <option data-i18n="happy" value=", happy, uplifting, major key">😊 Happy</option>
+          <option data-i18n="calm" value=", calm, relaxing, ambient, soft">😌 Calm</option>
+          <option data-i18n="epic" value=", epic, cinematic, orchestral">🔥 Epic</option>
+          <option data-i18n="lofi" value=", lofi, chill hip hop beat, vinyl crackle">🎧 Lofi</option>
+          <option data-i18n="sad" value=", sad, emotional, minor key, piano">😢 Sad</option>
+          <option data-i18n="edm" value=", energetic, edm, dance">⚡ EDM</option>
         </select>
         <select id="musLen">
-          <option value="16">Short (16s)</option>
-          <option value="24">Medium (24s)</option>
-          <option value="32">Long (32s)</option>
+          <option data-i18n="short16s" value="16">Short (16s)</option>
+          <option data-i18n="medium24s" value="24">Medium (24s)</option>
+          <option data-i18n="long32s" value="32">Long (32s)</option>
         </select>
       </div>
-      <button class="st-go" id="musGo">🎵 Generate Music</button>
-      <p class="st-note">ℹ️ গান তোমার ব্রাউজারেই তৈরি হয় (Web Audio), তাই কোনো API লাগে না — ইন্টারনেট ছাড়াও চলে!</p>
+      <button data-i18n="generateMusic" class="st-go" id="musGo">🎵 Generate Music</button>
+      <p data-i18n="WebAudioAPI" class="st-note">ℹ️ গান তোমার ব্রাউজারেই তৈরি হয় (Web Audio), তাই কোনো API লাগে না — ইন্টারনেট ছাড়াও চলে!</p>
       <div id="musOut" style="margin-top:16px"></div>
     </div>
   </div>
@@ -611,22 +611,22 @@
 <div id="aiChat">
   <div class="ai-head">
     <div class="ai-ava">🤖</div>
-    <div style="min-width:0"><h4 id="aiTitle">Sani AI</h4><small><i></i> <span id="aiStatus" class="ai-status">🔵 Built-in AI</span></small></div>
+    <div style="min-width:0"><h4 data-i18n="saniAI" id="aiTitle">Sani AI</h4><small><i></i> <span data-i18n="builtInAI" id="aiStatus" class="ai-status">🔵 Built-in AI</span></small></div>
     <button class="ai-clear" id="aiClear" title="Chat muchun" data-i18n-title="aiClearTitle">🗑️</button>
     <button class="ai-x" id="aiClose"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="useMyKeyBar">
-    <span>🔑 Nijer Gemini key diye chalao — key shudhu ei tab e thake, file/Internet e save hoy na</span>
-    <button id="useMyKeyBtn">🔑 Key dao</button>
+    <span data-i18n="nijerGeminiKeyDiyeChalaoKeyShudhuE">🔑 Nijer Gemini key diye chalao — key shudhu ei tab e thake, file/Internet e save hoy na</span>
+    <button data-i18n="keyDao" id="useMyKeyBtn">🔑 Key dao</button>
   </div>
   <div id="keyLockBar">
     <div class="kl-row">
-      <span id="klText">🔒 Shared key — password dile AI chalu hobe</span>
+      <span data-i18n="sharedKeyPasswordDileAIChaluHobe" id="klText">🔒 Shared key — password dile AI chalu hobe</span>
       <button id="klBtn">🔓</button>
     </div>
     <div id="klForm" class="kl-form">
-      <input type="password" id="klInput" placeholder="Shared password" autocomplete="off">
-      <button id="klGo">Unlock</button>
+      <input type="password" id="klInput" data-i18n-ph="phSharedPassword" placeholder="Shared password" autocomplete="off">
+      <button id="klGo" data-i18n="unlock">Unlock</button>
     </div>
     <p id="klErr" class="kl-err"></p>
   </div>
@@ -636,12 +636,12 @@
     <button class="gen-btn" id="genImgBtn">🖼️ <span data-i18n="aiImage">ছবি</span></button>
     <button class="gen-btn" id="genVidBtn">🎬 <span data-i18n="aiVideo">ভিডিও</span></button>
     <button class="gen-btn" id="genMusBtn">🎵 <span data-i18n="aiMusic">গান</span></button>
-    <button class="gen-btn" id="genToggle" title="Show/hide quick buttons">✨ <span data-i18n="aiSuggest">সাজেশন</span></button>
-    <button class="gen-btn" id="genClearBtn" title="Clear chat">🗑️</button>
+    <button class="gen-btn" id="genToggle" title="Show/hide quick buttons" data-i18n-title="genToggleTitle">✨ <span data-i18n="aiSuggest">সাজেশন</span></button>
+    <button class="gen-btn" id="genClearBtn" title="Clear chat" data-i18n-title="genClearTitle" data-i18n-aria="genClearTitle">🗑️</button>
   </div>
   <div class="ai-input">
-    <input type="text" id="aiText" placeholder="যেকোনো কিছু জিজ্ঞেস করুন..." data-i18n-ph="aiPlaceholder">
-    <button class="ai-mic" id="aiMic" title="Voice input">🎙️</button>
+    <input type="text" id="aiText" data-i18n-ph="phPh2345" placeholder="যেকোনো কিছু জিজ্ঞেস করুন..." data-i18n-ph="aiPlaceholder">
+    <button class="ai-mic" id="aiMic" title="Voice input" data-i18n-title="voiceInput" data-i18n-aria="voiceInput">🎙️</button>
     <button class="ai-send" id="aiSend"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
   </div>
 </div>
@@ -662,7 +662,7 @@
 <!-- Project detail modal (#13) -->
 <div id="projModal" role="dialog" aria-modal="true" aria-label="Project details">
   <div class="pm-card">
-    <button class="pm-close" id="pmClose" aria-label="Close">✕</button>
+    <button class="pm-close" id="pmClose" aria-label="Close" data-i18n-aria="closeTitle">✕</button>
     <span class="pm-tag" id="pmTag"></span>
     <h3 id="pmTitle"></h3>
     <p id="pmDesc"></p>
@@ -675,12 +675,12 @@
 <!-- Command palette (#3) -->
 <div id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
   <div class="pal-card">
-    <input id="palInput" class="pal-input" type="text" placeholder="Kichu lekho... (section, theme, language)" autocomplete="off" aria-label="Search commands">
+    <input id="palInput" class="pal-input" type="text" data-i18n-ph="phKichuLekhoSection" placeholder="Kichu lekho... (section, theme, language)" autocomplete="off" aria-label="Search commands">
     <div class="pal-list" id="palList"></div>
   </div>
 </div>
 
-<div class="owner-badge" id="ownerBadge">🔓 Owner mode — Customize চালু</div>
+<div data-i18n="ownerModeCustomize" class="owner-badge" id="ownerBadge">🔓 Owner mode — Customize চালু</div>
 <div id="ownerDot" style="position:fixed;right:0;bottom:0;width:44px;height:44px;z-index:999;opacity:0;background:transparent;border:none;outline:none" aria-hidden="true"></div>
 <div id="toast"></div>
 
@@ -723,9 +723,12 @@ const DEFAULT_STATE = {
     {name:"UI / UX Design", level:80}
   ],
   projects: [
-    {title:"Awesome Project", desc:"A modern web application with clean UI and powerful features built with the latest technologies.", link:"#", tag:"Web App"},
-    {title:"Creative Portfolio", desc:"A stunning personal portfolio website with smooth animations and a premium look.", link:"#", tag:"Website"},
-    {title:"Cool Tool", desc:"A handy utility tool that solves real problems with an elegant and simple interface.", link:"#", tag:"Tool"}
+    {title:"অসাধারণ প্রজেক্ট", titleEn:"Awesome Project", desc:"আধুনিক UI আর শক্তিশালী ফিচার দিয়ে বানানো একটা ওয়েব অ্যাপ — সর্বশেষ প্রযুক্তি দিয়ে।",
+     descEn:"A modern web application with clean UI and powerful features built with the latest technologies.", link:"#", tag:"ওয়েব অ্যাপ", tagEn:"Web App"},
+    {title:"ক্রিয়েটিভ পোর্টফোলিও", titleEn:"Creative Portfolio", desc:"মসৃণ অ্যানিমেশন আর প্রিমিয়াম লুকের একটা পোর্টফোলিও ওয়েবসাইট।",
+     descEn:"A stunning personal portfolio website with smooth animations and a premium look.", link:"#", tag:"ওয়েবসাইট", tagEn:"Website"},
+    {title:"কুল টুল", titleEn:"Cool Tool", desc:"আসল সমস্যা সমাধান করার একটা সহজ আর সুন্দর টুল।",
+     descEn:"A handy utility tool that solves real problems with an elegant and simple interface.", link:"#", tag:"টুল", tagEn:"Tool"}
   ],
   stats: [
     {value:25, label:"Projects Done"},
@@ -925,13 +928,19 @@ function t(key){
 function applyLang(){
   const L = lang();
   document.documentElement.lang = L;
+  const cur = dict()[L] || {};
+  const DICT_MISS = [];
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = t(el.dataset.i18n);
+    const k = el.dataset.i18n;
+    /* a key that exists but is empty (e.g. skillsH3 in English) must CLEAR the node */
+    if(k in cur){ el.textContent = cur[k]; return; }
+    const v = t(k);
     if(v !== undefined && v !== "") el.textContent = v;
     else if(L === "en") el.textContent = "";
   });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   /* dynamic content follows the language too */
   if(typeof renderIdentity === "function") renderIdentity();
   if(typeof renderStats === "function") renderStats();
@@ -939,6 +948,17 @@ function applyLang(){
   if(typeof renderFaqs === "function") renderFaqs();
   if(typeof renderProjects === "function") renderProjects();
   if(typeof renderChips === "function") renderChips();
+  if(typeof renderSocials === "function") renderSocials();
+  if(typeof renderTestimonials === "function") renderTestimonials();
+  if(typeof renderBlog === "function") renderBlog();
+  if(typeof renderSkillEditor === "function") renderSkillEditor();
+  if(typeof renderProjectEditor === "function") renderProjectEditor();
+  if(typeof renderServiceEditor === "function") renderServiceEditor();
+  if(typeof renderFaqEditor === "function") renderFaqEditor();
+  if(typeof renderTstEditor === "function") renderTstEditor();
+  if(typeof syncChipLang === "function") syncChipLang();
+  if(typeof paintFun === "function") paintFun();
+  const so = $("syncOut"); if(so && !so.dataset.live) so.textContent = t("syncHint");
   if(typeof startTyping === "function") startTyping();
   document.title = (state.name || "Sani") + (L === "bn" ? " — পোর্টফোলিও" : " — Portfolio");
   const lb = $("langBtn"); if(lb) lb.textContent = L === "bn" ? "বাং" : "EN";
@@ -993,7 +1013,7 @@ function renderSocials(){
   wrap.innerHTML = html;
   const ci = $("contactInfo");
   let items = "";
-  if(state.socials.email) items += `<div class="contact-item"><div class="ci-ic">${ICONS.mail}</div><div><small>Email</small><span>${esc(state.socials.email)}</span></div></div>`;
+  if(state.socials.email) items += `<div class="contact-item"><div class="ci-ic">${ICONS.mail}</div><div><small>${t("emailAddress")}</small><span>${esc(state.socials.email)}</span></div></div>`;
   if(state.socials.whatsapp){
     const waDisp = state.socials.whatsapp.replace(/^\+?880/, "0");
     items += `<div class="contact-item"><div class="ci-ic">${ICONS.whatsapp}</div><div><small>WhatsApp</small><span>${esc(waDisp)}</span></div></div>`;
@@ -1022,7 +1042,7 @@ function renderProjects(){
       <p>${esc(EN ? (p.descEn || p.desc) : (p.desc || p.descEn))}</p>
       <a class="go" href="${esc(p.link || "#")}" target="_blank" rel="noopener">${esc(t("viewProject"))} <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
       <button class="mini-btn" data-projinfo="${pi}" style="margin-top:10px">ℹ️ ${esc(t("projectDetail"))}</button>
-    </div>`).join("") || '<p style="color:var(--muted)">No projects yet — add some from the Customize panel ⚙️</p>';
+    </div>`).join("") || `<p style="color:var(--muted)">${t("noProjects")}</p>`;
   document.querySelectorAll("[data-projinfo]").forEach(b => b.onclick = () => openProjectDetail(+b.dataset.projinfo));
   initTilt();
 }
@@ -1129,7 +1149,7 @@ function renderBlog(){
       <h3>${esc(EN ? (x.titleEn || x.title || "") : (x.title || x.titleEn || ""))}</h3>
       <p>${esc(EN ? (x.bodyEn || x.body || "") : (x.body || x.bodyEn || ""))}</p>
     </article>`).join("")
-    || '<p style="color:var(--muted)">No posts yet — add some from the Customize panel ⚙️</p>';
+    || `<p style="color:var(--muted)">${t("noPosts")}</p>`;
   g.querySelectorAll("[data-post]").forEach(el => {
     const open = () => openPost(+el.dataset.post, list);
     el.onclick = open;
@@ -1199,6 +1219,7 @@ async function syncPull(){
 }
 $("btnSyncSave").onclick = async () => {
   const out = $("syncOut");
+  out.dataset.live = "1";
   if(!syncReady()){ out.textContent = "⚠️ URL ar token dao."; return; }
   out.textContent = "⏳ Saving...";
   try{ out.textContent = (await syncPush()) ? "✅ Cloud e save hoye geche." : "⚠️ Save holo na (token/URL check koro)"; }
@@ -1206,6 +1227,7 @@ $("btnSyncSave").onclick = async () => {
 };
 $("btnSyncLoad").onclick = async () => {
   const out = $("syncOut");
+  out.dataset.live = "1";
   if(!syncReady()){ out.textContent = "⚠️ URL ar token dao."; return; }
   out.textContent = "⏳ Loading...";
   try{
@@ -1317,7 +1339,7 @@ function renderTestimonials(){
       <p>${esc(x.text || "")}</p>
       <div class="who"><i>${esc((x.name || "?").trim()[0].toUpperCase())}</i><div><b>${esc(x.name || "")}</b><small>${esc(x.role || "")}</small></div></div>
     </div>`).join("")
-    || '<p style="color:var(--muted)">No testimonials yet — add some from the Customize panel ⚙️</p>';
+    || `<p style="color:var(--muted)">${t("noTestimonials")}</p>`;
 }
 function renderTstEditor(){
   const box = $("tstEditorList"); if(!box) return;
@@ -1527,14 +1549,14 @@ async function unlockOwner(showToast){
     }
   }
   document.body.classList.add("owner");
-  if(showToast) toast("🔓 Owner mode ON — Customize panel চালু হয়েছে");
+  if(showToast) toast(t("toastOwnerOn"));
   return true;
 }
 function lockOwner(){
   document.body.classList.remove("owner");
   panel.classList.remove("open");
   try{ localStorage.removeItem("sani_owner"); }catch(e){}
-  toast("🔒 Owner mode OFF — Customize লুকানো হয়েছে");
+  toast(t("toastOwnerOff"));
 }
 (function initOwner(){
   let saved = false;
@@ -1628,7 +1650,7 @@ function syncPanel(){
   if($("tgSharedFree")) $("tgSharedFree").classList.toggle("on", !!(state.ai.box && state.ai.box.on && state.ai.box.free));
   $("inAiEndpoint").value = state.ai.endpoint || "";
   $("inAiKey").value = "";
-  $("inAiKey").placeholder = keyVault.get() ? "🔑 nijer key chalu (ei tab e)" : "khali rakhle free AI cholbe";
+  $("inAiKey").placeholder = keyVault.get() ? t("phKeyOn") : t("phKhaliRakhleFree");
   $("inAiModel").value = state.ai.model || "";
   $("selAiLang").value = state.ai.lang || "auto";
   $("tgAiVoice").classList.toggle("on", !!state.ai.voice);
@@ -1650,7 +1672,7 @@ $("btnTranslate").onclick = async () => {
     ["bio", "inBioEn", "bioEn"], ["about", "inAboutEn", "aboutEn"],
     ["roles", "inRolesEn", "rolesEn"]
   ];
-  if(!state.bio && !state.about && !(state.roles||[]).length) return toast("⚠️ আগে বাংলা লেখা দাও");
+  if(!state.bio && !state.about && !(state.roles||[]).length) return toast(t("toastNeedBangla"));
   out.textContent = "⏳ অনুবাদ করছি (English)...";
   try{
     if(state.bio && !state.bioEn){
@@ -1801,12 +1823,12 @@ $("contactForm").onsubmit = async e => {
   /* bots fill the hidden field; humans leave it empty */
   if($("cfTrap") && $("cfTrap").value){ toast("⚠️ Spam detected"); return; }
   const n = $("cfName").value.trim(), em = $("cfEmail").value.trim(), m = $("cfMsg").value.trim();
-  if(n.length < 2) return toast("⚠️ নাম dao");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return toast("⚠️ সঠিক ইমেইল dao");
-  if(m.length < 5) return toast("⚠️ একটু বিস্তারিত লেখো");
+  if(n.length < 2) return toast(t("toastNeedName"));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return toast(t("toastBadEmail"));
+  if(m.length < 5) return toast(t("toastNeedMsg"));
   /* simple client-side rate limit: one message per 30s */
   const last = +(localStorage.getItem("sani_lastmsg") || 0);
-  if(Date.now() - last < 30000) return toast("⏳ একটু অপেক্ষা করো (৩০ সেকেন্ড)");
+  if(Date.now() - last < 30000) return toast(t("toastWait30"));
   localStorage.setItem("sani_lastmsg", String(Date.now()));
   const btn = e.target.querySelector('button[type="submit"]');
   const text = encodeURIComponent(`Hi ${state.name}! I'm ${n} (${em}).\n\n${m}`);
@@ -2012,18 +2034,18 @@ function setAiStatus(mode, detail){
   const hasShared = !!sharedKey, own = !!aiKeyOf(state.ai);
   const free = isKeylessEp(state.ai && state.ai.endpoint) || !state.ai.endpoint;
   if(mode === "live"){
-    p.textContent = hasShared ? "🟢 Live AI" : (own ? "🟢 Gemini (nijer key)" : "🟢 Live AI");
+    p.textContent = hasShared ? t("aiLiveShared") : (own ? t("aiLiveOwn") : t("aiLive"));
     p.className = "ai-status live";
-    p.title = hasShared ? "Owner-er shared key diye cholche (key hidden)" : "Model: " + (state.ai.model || "");
+    p.title = hasShared ? t("aiTitleShared") : "Model: " + (state.ai.model || "");
   }
-  else if(mode === "fallback"){ p.textContent = "🟠 Built-in (API error)"; p.className = "ai-status error"; p.title = detail || ""; }
-  else if(mode === "builtin"){ p.textContent = "🔵 Built-in AI"; p.className = "ai-status"; p.title = "Free AI kaj korche na — 🔑 Key dao te nijer key dao"; }
+  else if(mode === "fallback"){ p.textContent = t("aiFallback"); p.className = "ai-status error"; p.title = detail || ""; }
+  else if(mode === "builtin"){ p.textContent = t("aiBuiltin"); p.className = "ai-status"; p.title = t("aiBuiltinTitle"); }
   else {
-    p.textContent = boxOn() && !hasShared ? "🔒 Shared key locked" : (hasShared ? "🟢 Shared key ready" : (own ? "🟢 Ready (nijer key)" : (free ? "🟢 Free AI ready" : "🔵 Built-in AI")));
+    p.textContent = boxOn() && !hasShared ? t("aiBoxLocked") : (hasShared ? t("aiSharedReady") : (own ? t("aiOwnReady") : (free ? t("aiFreeReady") : t("aiBuiltin"))));
     p.className = (hasShared || own || free) && !(boxOn() && !hasShared) ? "ai-status live" : "ai-status";
-    p.title = hasShared ? "Key hidden — kew dekhte pabe na"
-          : boxOn() ? "Password diye unlock koro"
-          : own ? "Nijer key — shudhu ei tab e" : "Free AI cholche";
+    p.title = hasShared ? t("aiTitleHidden")
+          : boxOn() ? t("aiTitleUnlock")
+          : own ? t("aiTitleOwn") : t("aiTitleFree");
   }
   const b = $("useMyKeyBtn");
   if(b) b.style.display = (hasShared || own || state.ai.preferOwn) ? "none" : "flex";
@@ -2381,13 +2403,13 @@ function paintKeyLock(){
   const show = boxOn() && !sharedKey;
   bar.classList.toggle("show", show);
   if(!show){
-    $("klText").textContent = "🔒 Shared key — password dile AI chalu hobe";
+    $("klText").textContent = t("sharedKeyPasswordDileAIChaluHobe");
     $("klBtn").style.display = "";
     $("klForm").classList.remove("open");
     $("klErr").textContent = "";
     return;
   }
-  $("klText").textContent = boxState.loading ? "⏳ Key unlock hocche..." : "🔒 Shared key — password dile AI chalu hobe";
+  $("klText").textContent = boxState.loading ? t("keyUnlocking") : t("sharedKeyPasswordDileAIChaluHobe");
   $("klBtn").style.display = boxState.loading ? "none" : "";
 }
 async function unlockSharedKey(pw){
@@ -2518,7 +2540,18 @@ $("tgShared").onclick = () => {
 };
 
 function renderChips(){
-  const chips = ["📚 গণিত শেখাও","🔬 বিজ্ঞান বোঝাও","💻 Coding শেখাও","🌍 English practice","📝 Essay লিখে দাও","💼 Hire Sani","👨‍💻 Sani-র skills","😄 জোকস বলো"];
+  const EN = lang() === "en";
+  const chips = EN
+    ? ["📚 Teach Math","🔬 Explain science","💻 Teach coding","🌍 English practice","📝 Write an essay","💼 Hire Sani","👨‍💻 Sani's skills","😄 Tell a joke"]
+    : ["📚 গণিত শেখাও","🔬 বিজ্ঞান বোঝাও","💻 Coding শেখাও","🌍 English practice","📝 Essay লিখে দাও","💼 Hire Sani","👨‍💻 Sani-র skills","😄 জোকস বলো"];
+  const fullEn = { "📚 Teach Math":"Teach me math in a simple way — start with an example",
+                   "🔬 Explain science":"Explain an interesting science topic in a simple way",
+                   "💻 Teach coding":"Teach me coding — from the very beginning",
+                   "🌍 English practice":"Let's practice English conversation. Ask me a question!",
+                   "📝 Write an essay":"Write an essay — topic: my favourite season",
+                   "💼 Hire Sani":"I want to hire Sani, how do I get in touch?",
+                   "👨‍💻 Sani's skills":"What are Sani's skills?",
+                   "😄 Tell a joke":"Tell me a funny joke" };
   const full = { "📚 গণিত শেখাও":"আমাকে সহজ করে গণিত শেখাও — একটা উদাহরণ দিয়ে শুরু করো",
                  "🔬 বিজ্ঞান বোঝাও":"বিজ্ঞানের একটা মজার বিষয় সহজ করে বুঝিয়ে দাও",
                  "💻 Coding শেখাও":"আমাকে coding শেখাও — একদম শুরু থেকে",
@@ -2527,7 +2560,8 @@ function renderChips(){
                  "💼 Hire Sani":"Sani-কে hire করতে চাই, কীভাবে যোগাযোগ করবো?",
                  "👨‍💻 Sani-র skills":"Sani-র skills কী কী?",
                  "😄 জোকস বলো":"একটা মজার জোকস বলো" };
-  $("aiChips").innerHTML = chips.map(c => `<span class="chip" data-q="${esc(full[c]||c.replace(/^\S+\s/,""))}">${c}</span>`).join("");
+  const fullMap = EN ? fullEn : full;
+  $("aiChips").innerHTML = chips.map(c => `<span class="chip" data-q="${esc(fullMap[c]||c.replace(/^\S+\s/,""))}">${c}</span>`).join("");
   document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => aiSendMsg(ch.dataset.q));
 }
 function syncChatOpen(){
@@ -2540,7 +2574,7 @@ $("aiBtn").onclick = () => {
   syncChatOpen();
   if($("aiChat").classList.contains("open") && !$aiMsgs.children.length){
     if(loadChat()){ renderChips(); return; }
-    addMsg(`আসসালামু আলাইকুম! 👋 আমি **${state.name} AI** — তোমার সব বিষয়ের শিক্ষক 🎓\n\nগণিত, বিজ্ঞান, English, Coding, ইতিহাস — **যেকোনো প্রশ্ন** বাংলায় বা পৃথিবীর যেকোনো ভাষায় করতে পারো। আমি সেই ভাষাতেই উত্তর দিবো! 🌍`, "ai");
+    addMsg(t(lang() === "en" ? "welcomeEn" : "welcome").replace("{name}", state.name || "Sani"), "ai");
     renderChips();
   }
 };
@@ -2640,6 +2674,12 @@ const FUN_ENDPOINTS = {
   dog:{ url:"/public/dogs/dog/random", render:d => `<h3 class="fun-title">🐶 ${esc(d.name)}</h3>${d.image && d.image.url ? `<img class="fun-img" src="${esc(d.image.url)}" alt="${esc(d.name)}" loading="lazy" decoding="async">` : ""}<p class="fun-sub">Temperament: ${esc(d.temperament)} • Group: ${esc(d.breed_group)}</p>` },
   meal:{ url:"/public/meals/meal/random", render:d => `<h3 class="fun-title">🍽️ ${esc(d.strMeal)}</h3>${d.strMealThumb ? `<img class="fun-img" src="${esc(d.strMealThumb)}" alt="" loading="lazy" decoding="async">` : ""}<p class="fun-sub">${esc(d.strCategory)} • ${esc(d.strArea)}</p>` }
 };
+let lastFun = null;
+function paintFun(){
+  const box = $("funResult"); if(!box) return;
+  if(!lastFun){ return; }
+  box.innerHTML = lastFun.err ? `<p class="fun-sub">${t("funError")}</p>` : FUN_ENDPOINTS[lastFun.type].render(lastFun.data);
+}
 async function loadFun(){
   const box = $("funResult");
   box.innerHTML = '<div class="msg typing" style="align-self:center"><i></i><i></i><i></i></div>';
@@ -2647,9 +2687,11 @@ async function loadFun(){
     const res = await fetch(FREEAPI + FUN_ENDPOINTS[funType].url);
     const json = await res.json();
     if(!json.success) throw new Error("bad");
-    box.innerHTML = FUN_ENDPOINTS[funType].render(json.data);
+    lastFun = { type: funType, data: json.data };
+    paintFun();
   }catch(e){
-    box.innerHTML = '<p class="fun-sub">⚠️ Internet/API problem — আবার try করো!</p>';
+    lastFun = { type: funType, err: true };
+    paintFun();
   }
 }
 document.querySelectorAll(".fun-tab").forEach(t => t.onclick = () => {
