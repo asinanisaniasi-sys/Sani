@@ -786,6 +786,7 @@ body.light .grid-overlay{background-image:linear-gradient(rgba(0,0,0,.05) 1px,tr
       <h4>🗝️ Shared Key (sobai use korbe)</h4>
       <p class="panel-note" style="margin-bottom:9px">Key ta <b>password diye encrypt</b> kore site-er bhitore rakha hoy. Visitor password dile AI chalu hobe — key ta kono UI-te dekhabe na, ar password ta kothao save thake na. <b>Password ta mone rakho</b>, hariye gele notun kore banahte hobe.</p>
       <div class="toggle" id="tgShared" style="margin-bottom:10px">🗝️ Shared key chalu <span class="sw"></span></div>
+      <div class="toggle" id="tgSharedFree" style="margin-bottom:10px">🔓 Password chhara sobai use korbe <span class="sw"></span></div>
       <div class="p-field"><label>Shared password (visitors-ke ei ta dibe)</label><input type="password" id="inSharedPw" placeholder="minimum 6 characters" autocomplete="new-password"></div>
       <div class="p-field"><label>Key (owner-er nijer Gemini key)</label><input type="password" id="inSharedKey" placeholder="AIza... — kothao save hobe na" autocomplete="off"></div>
       <button class="mini-btn" id="btnSharedSave" style="width:100%;margin-bottom:8px">🔐 Encrypt kore site-e bosao</button>
@@ -1050,7 +1051,13 @@ let boxState = { on:false, label:"", loading:false, err:"" };
 const boxOn = (s) => {
   const st = s || (typeof state === "undefined" ? null : state);
   if(!st || !st.ai || !st.ai.box || !st.ai.box.on) return false;
-  return !!(SHARED_BOX || st.ai.box.ct);
+  /* .ct = password-encrypted box, .free = no-password (obfuscated) box */
+  return !!(SHARED_BOX || st.ai.box.ct || st.ai.box.free);
+};
+/* freeMode = "everyone gets the key, no password" (owner must choose this explicitly) */
+const boxFree = (s) => {
+  const st = s || (typeof state === "undefined" ? null : state);
+  return boxOn(st) && !!(st.ai.box.free || (SHARED_BOX && SHARED_BOX.free));
 };
 
 function b64ToBytes(b64){
@@ -1088,6 +1095,22 @@ async function boxOpen(password, box){
     const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv: b64ToBytes(box.iv)}, ck, b64ToBytes(box.ct));
     return new TextDecoder().decode(pt);
   }catch(e){ throw new Error("Password bhul"); }
+}
+/* no-password mode: the key is only obfuscated (XOR + base64), NOT secret —
+   the owner explicitly trades secrecy for "everyone can use it, zero clicks".
+   It still never appears as readable text in the page source. */
+function obfMake(key){
+  const plain = new TextEncoder().encode(key);
+  const pad = crypto.getRandomValues(new Uint8Array(plain.length));
+  const ct = new Uint8Array(plain.length);
+  for(let i=0;i<plain.length;i++) ct[i] = plain[i] ^ pad[i];
+  return { v:1, k:bytesToB64(ct), p:bytesToB64(pad) };
+}
+function obfOpen(box){
+  const ct = b64ToBytes(box.k), pad = b64ToBytes(box.p);
+  const out = new Uint8Array(ct.length);
+  for(let i=0;i<ct.length;i++) out[i] = ct[i] ^ pad[i];
+  return new TextDecoder().decode(out);
 }
 /* legacy: old builds stored a leaked Google key / a key-less Google endpoint */
 function sanitizeState(st){
@@ -1409,6 +1432,8 @@ function syncPanel(){
   $("inEmail").value = state.socials.email || "";
   document.querySelectorAll(".toggle[data-tog]").forEach(t => t.classList.toggle("on", state.show[t.dataset.tog] !== false));
   $("tgAi").classList.toggle("on", state.ai.enabled !== false);
+  if($("tgShared")) $("tgShared").classList.toggle("on", !!(state.ai.box && state.ai.box.on));
+  if($("tgSharedFree")) $("tgSharedFree").classList.toggle("on", !!(state.ai.box && state.ai.box.on && state.ai.box.free));
   $("inAiEndpoint").value = state.ai.endpoint || "";
   $("inAiKey").value = "";
   $("inAiKey").placeholder = keyVault.get() ? "🔑 nijer key chalu (ei tab e)" : "khali rakhle free AI cholbe";
@@ -1913,7 +1938,7 @@ function paintKeyLock(){
 async function unlockSharedKey(pw){
   /* the crypto material can live in the baked state (panel) or in SHARED_BOX (setup page) */
   const sbox = (state.ai && state.ai.box) || null;
-  const box = (sbox && sbox.ct) ? sbox : ((SHARED_BOX && SHARED_BOX.ct) ? SHARED_BOX : null);
+  const box = (sbox && (sbox.ct || sbox.free)) ? sbox : ((SHARED_BOX && (SHARED_BOX.ct || SHARED_BOX.free)) ? SHARED_BOX : null);
   if(!box){ $("klErr").textContent = "❌ Key box set kora nei"; return false; }
   boxState.loading = true; boxState.err = ""; paintKeyLock();
   $("klErr").textContent = "";
@@ -1939,7 +1964,17 @@ $("klGo").onclick = () => { const v = $("klInput").value; if(v) unlockSharedKey(
 $("klInput").addEventListener("keydown", e => { if(e.key === "Enter") $("klGo").click(); });
 /* remember the password for THIS tab only, and try it silently on load */
 (function initShared(){
-  if(!boxOn()) return;
+  if(!boxOn() || !crypto || !crypto.subtle) return;
+  /* free mode: turn the shared key on quietly, no password, no UI */
+  if(boxFree()){
+    try{
+      const b = (state.ai.box && state.ai.box.free) ? state.ai.box : SHARED_BOX;
+      const k = obfOpen(b);
+      if(k && !isDeadKey(k)){ sharedKey = k; setAiStatus("idle"); }
+    }catch(e){}
+    $("keyLockBar").classList.remove("show");
+    return;
+  }
   let pw = "";
   try{ pw = sessionStorage.getItem("sani_shared_ok") || ""; }catch(e){}
   if(pw) unlockSharedKey(pw); else paintKeyLock();
@@ -1950,8 +1985,9 @@ $("btnSharedSave").onclick = async () => {
   const out = $("sharedOut");
   const pw = $("inSharedPw").value.trim();
   const key = $("inSharedKey").value.trim();
-  if(!SHARED_BOX && !crypto.subtle){ out.textContent = "❌ Ei browser e crypto nei (HTTPS lagbe)"; return; }
-  if(pw.length < 6){ out.textContent = "⚠️ Password kom se kom 6 character dao."; return; }
+  if(!crypto || !crypto.subtle){ out.textContent = "❌ Ei browser e crypto nei (HTTPS lagbe)"; return; }
+  const freeMode = $("tgSharedFree").classList.contains("on");
+  if(!freeMode && pw.length < 6){ out.textContent = "⚠️ Password kom se kom 6 character dao (othoba 🔓 password chhara mode chalu koro)."; return; }
   if(!key){ out.textContent = "⚠️ Key dao."; return; }
   if(isDeadKey(key)){ out.textContent = "❌ Ei key Google block kore diyeche — notun key nao."; return; }
   if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(key)){ if(!confirm("Key ta Gemini key-er moto lagche na (AIza...). Tarpor o bosa?")) return; }
@@ -1962,25 +1998,50 @@ $("btnSharedSave").onclick = async () => {
     out.textContent = "❌ Key kaj korche na: " + prettyErr(e.message);
     return;
   }
-  out.textContent = "⏳ Encrypt korchi...";
+  out.textContent = freeMode ? "⏳ Key box-e bosachhi..." : "⏳ Encrypt korchi...";
   try{
-    const box = await boxMake(pw, key);
-    state.ai.box = { on:true, label:"owner", iter:box.iter, salt:box.salt, iv:box.iv, ver:box.ver, ct:box.ct };
+    state.ai.box = freeMode
+      ? Object.assign({ on:true, label:"owner", free:true }, obfMake(key))
+      : Object.assign({ on:true, label:"owner" }, await boxMake(pw, key));
     state.ai.enabled = true;
     state.ai.endpoint = GEMINI_EP;
     state.ai.model = GEMINI_MODEL;
     state.ai.preferOwn = false;
     keyVault.clear();
-    sharedKey = "";                      /* force a real unlock, so we test the password too */
+    sharedKey = "";
     saveState();
     $("tgShared").classList.add("on");
+    $("tgSharedFree").classList.toggle("on", freeMode);
     $("inSharedKey").value = "";
-    out.innerHTML = "✅ <b>Encrypt hoye site-e bosa gaya!</b> Ekhon <b>⬇ Download HTML</b> koro → GitHub e upload. Password: visitor-der <code>🔒</code> unlock e dite hobe.";
-    toast("🔐 Shared key ready — Download HTML kore upload koro");
-    if(boxOn()) paintKeyLock();
+    if(freeMode){
+      sharedKey = key;   /* this tab can use it right away */
+      setAiStatus("idle");
+      $("keyLockBar").classList.remove("show");
+      out.innerHTML = "✅ <b>Password chhara mode ready!</b> Ekhon <b>⬇ Download HTML</b> koro → GitHub e upload. Sob visitor ek click-o lagbe na, seedha AI chalu pabe.";
+      toast("🔓 Shared key ready — Download HTML kore upload koro");
+    }else{
+      out.innerHTML = "✅ <b>Encrypt hoye site-e bosa gaya!</b> Ekhon <b>⬇ Download HTML</b> koro → GitHub e upload. Password: visitor-der <code>🔒</code> unlock e dite hobe.";
+      toast("🔐 Shared key ready — Download HTML kore upload koro");
+      if(boxOn()) paintKeyLock();
+    }
   }catch(e){
-    out.textContent = "❌ Encrypt fail: " + e.message;
+    out.textContent = "❌ Fail: " + e.message;
   }
+};
+$("tgSharedFree").onclick = () => {
+  if(!state.ai.box) state.ai.box = { on:false, label:"" };
+  const on = !$("tgSharedFree").classList.contains("on");
+  $("tgSharedFree").classList.toggle("on", on);
+  state.ai.box.free = on;
+  if(on){
+    /* free mode and password mode are mutually exclusive */
+    state.ai.box.on = true;
+    $("tgShared").classList.add("on");
+    state.ai.endpoint = GEMINI_EP;
+    state.ai.model = GEMINI_MODEL;
+  }
+  saveState();
+  toast(on ? "🔓 Password chhara mode ON — key obfuscated, kintu secret na" : "🔐 Password mode ON");
 };
 $("tgShared").onclick = () => {
   if(!state.ai.box) state.ai.box = { on:false, label:"" };
