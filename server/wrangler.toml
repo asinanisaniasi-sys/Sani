@@ -1,0 +1,13 @@
+name = "sani-sync"
+main = "sync-worker.js"
+compatibility_date = "2026-01-01"
+
+# create the namespace first:  wrangler kv namespace create SANI_KV
+[[kv_namespaces]]
+binding = "SANI_KV"
+id = "PASTE_KV_NAMESPACE_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://asinanisaniasi-sys.github.io"
+
+# secrets:  wrangler secret put SYNC_TOKEN

@@ -1,0 +1,21 @@
+# #17 — custom domain
+#
+# To serve the site on your own domain (e.g. sani.dev) with free HTTPS:
+#   1. buy/own a domain (Cloudflare Registrar / Namecheap …)
+#   2. GitHub repo → Settings → Pages → Custom domain → type sani.dev → Save
+#      (this creates the file `CNAME` in the repo root containing exactly: sani.dev)
+#   3. at your DNS provider add:
+#        A     @    185.199.108.153
+#        A     @    185.199.109.153
+#        A     @    185.199.110.153
+#        A     @    185.199.111.153
+#        CNAME www  asinanisaniasi-sys.github.io
+#   4. wait for DNS, then tick "Enforce HTTPS"
+#
+# Then update these places in the repo to the new domain:
+#   index.html  → <link rel="canonical">, og:url, og:image, twitter:image,
+#                 hreflang links, JSON-LD "url"/"image", SW cache paths in sw.js
+#   404.html    → the /Sani/ prefixes on asset + home links
+#   robots.txt  → Sitemap line
+#   sitemap.xml → <loc>
+#   worker/wrangler.toml → ALLOWED_ORIGIN
