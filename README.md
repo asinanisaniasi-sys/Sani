@@ -12,7 +12,13 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 | `assets/` | Logo, favicons, app icons, social share card |
 | `manifest.webmanifest` + `sw.js` | PWA — installable, works offline |
 | `robots.txt`, `sitemap.xml` | Search-engine discovery |
+| `assets/site.css` | All styles (split out of the HTML for caching) |
+| `assets/i18n.js` | Bangla / English dictionary — edit text here |
+| `404.html` | Branded "page not found" page |
 | `settings/bake.html` | Owner-only helper to encrypt the shared AI key |
+| `worker/` | Cloudflare Worker that keeps the AI key server-side (#16) |
+| `server/` | Optional cloud-sync Worker + KV for chat history (#18) |
+| `CNAME.example` | Steps for a custom domain (#17) |
 
 ## Features
 
@@ -20,6 +26,16 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 - **AI assistant** (Sani AI) — free key-less endpoint by default, optional Gemini key.
 - **Shared key** — the owner can give every visitor AI access without exposing the key in the UI.
 - **Live Fun Zone** (jokes, quotes, cats, dogs, meals), AI Studio (image / video / music), theme switcher, owner-mode Customize panel.
+- **⌘K / Ctrl+K command palette**, WhatsApp floating button, project detail modals, testimonials, blog/notes with newsletter, resume button, chat memory, optional cloud sync, optional Cloudflare analytics.
+
+## Optional services (all free)
+
+| Feature | What to paste in the panel |
+|---|---|
+| Real contact form / newsletter | Web3Forms or Formspree key → *Contact Form Key* |
+| Private AI key (recommended) | Worker URL + token → see `worker/README.md` |
+| Chat history across devices | Sync worker URL + token → see `server/README.md` |
+| Visitor stats | Cloudflare Web Analytics token → *Analytics* |
 
 ## Owner mode
 

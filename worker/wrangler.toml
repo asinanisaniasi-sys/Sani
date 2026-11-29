@@ -1,0 +1,10 @@
+name = "sani-ai-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Plain-text vars (safe to commit). Secrets go in the dashboard / `wrangler secret put`:
+#   wrangler secret put GEMINI_KEY
+#   wrangler secret put SHARED_TOKEN
+[vars]
+ALLOWED_ORIGIN = "https://asinanisaniasi-sys.github.io"
+MODEL = "gemini-2.5-flash"
