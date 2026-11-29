@@ -50,6 +50,8 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#about" data-i18n="skipTo">মূল কনটেন্টে যান</a>
+<div id="scrollProg" aria-hidden="true"></div>
 
 <!-- PRELOADER -->
 <div id="preloader">
@@ -249,7 +251,9 @@
       <div class="contact-grid">
         <div class="glass reveal">
           <h3>📬 <span data-i18n="formTitle">মেসেজ পাঠান</span></h3>
-          <form id="contactForm">
+          <form id="contactForm" novalidate>
+            <!-- honeypot: bots fill this, humans never see it -->
+            <input type="text" id="cfTrap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div class="field"><label for="cfName" data-i18n="formName">আপনার নাম</label><input type="text" id="cfName" required placeholder="আপনার নাম" data-i18n-ph="formNamePh"></div>
             <div class="field"><label for="cfEmail" data-i18n="formEmail">আপনার ইমেইল</label><input type="email" id="cfEmail" required placeholder="you@example.com"></div>
             <div class="field"><label for="cfMsg" data-i18n="formMsg">মেসেজ</label><textarea id="cfMsg" required placeholder="হ্যালো সানি, আমার একটা প্রজেক্ট আছে..." data-i18n-ph="formMsgPh"></textarea></div>
@@ -284,14 +288,20 @@
       <h4>👤 Profile</h4>
       <div class="p-field"><label>Your Name</label><input type="text" id="inName" placeholder="Sani"></div>
       <div class="p-field"><label>Roles (comma separated)</label><input type="text" id="inRoles" placeholder="Developer, Designer"></div>
-      <div class="p-field"><label>Short Bio (hero)</label><textarea id="inBio"></textarea></div>
-      <div class="p-field"><label>About Text</label><textarea id="inAbout"></textarea></div>
+      <div class="p-field"><label>Short Bio (hero) — বাংলা</label><textarea id="inBio"></textarea></div>
+      <div class="p-field"><label>Short Bio (hero) — English</label><textarea id="inBioEn" placeholder="English version (optional)"></textarea></div>
+      <div class="p-field"><label>About Text — বাংলা</label><textarea id="inAbout"></textarea></div>
+      <div class="p-field"><label>About Text — English</label><textarea id="inAboutEn" placeholder="English version (optional)"></textarea></div>
       <div class="p-field"><label>Contact Form Key (Web3Forms / Formspree — optional)</label><input type="text" id="inFormKey" placeholder="https://formspree.io/f/xxxx othoba web3forms key"></div>
       <div class="p-field"><label>Avatar Emoji</label><input type="text" id="inAvatar" placeholder="✨"></div>
+      <button class="mini-btn" id="btnTranslate" style="width:100%">🌐 English version auto-translate</button>
     </div>
 
     <div class="p-group">
       <h4>🎨 Theme Color</h4>
+      <div style="display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap" id="themePresets">
+        ${""}
+      </div>
       <div class="swatches" id="swatches"></div>
       <div class="p-field" style="margin-top:12px"><label>Custom Color</label><input type="color" id="inCustomColor" style="width:100%;height:42px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.04);cursor:pointer"></div>
     </div>
@@ -385,6 +395,8 @@
         <div class="row"><input type="text" id="newProjectDesc" placeholder="Short description"></div>
         <div class="row"><input type="url" id="newProjectLink" placeholder="Project link (https://...)"></div>
         <div class="row"><input type="text" id="newProjectTag" placeholder="Tag (e.g. Web App)"></div>
+        <div class="row"><input type="text" id="newProjectTitleEn" placeholder="English title (optional)"></div>
+        <div class="row"><input type="text" id="newProjectDescEn" placeholder="English description (optional)"></div>
         <button class="mini-btn" id="addProject" style="width:100%">+ Add Project</button>
       </div>
     </div>
@@ -447,6 +459,7 @@
       <button class="mini-btn" id="btnSharedSave" style="width:100%;margin-bottom:8px">🔐 Encrypt kore site-e bosao</button>
       <p class="panel-note" id="sharedOut" style="margin-bottom:10px"></p>
       <p class="panel-note">✅ Encrypt hoye gele <b>⬇ Download HTML</b> koro → GitHub e upload → sob visitor oi key diye chalbe, kew key dekhte pabe na.</p>
+      <p class="panel-note" style="color:#fbbf24">⚠️ <b>Security:</b> <code>settings/bake.html</code> public site e rakho na — kaj sesh hole oi folder ta GitHub theke delete koro (ba repo ta private koro).</p>
     </div>
 
     <div class="p-group">
@@ -458,6 +471,12 @@
         <button class="mini-btn" id="btnSyncLoad" style="flex:1">⤓ Load from cloud</button>
       </div>
       <p class="panel-note" id="syncOut" style="margin-top:9px">Chat + settings device bodlaleo thakbe (server/README.md dekho).</p>
+    </div>
+
+    <div class="p-group">
+      <h4>♿ Accessibility</h4>
+      <div class="toggle" id="tgReduce" style="margin-bottom:9px">🎞️ Animations komao (reduce motion) <span class="sw"></span></div>
+      <p class="panel-note">OS-এ "reduce motion" চালু থাকলে সেটাও অটো ধরা হয়।</p>
     </div>
 
     <div class="p-group">
@@ -473,6 +492,7 @@
       <div class="panel-actions">
         <button class="btn btn-primary" id="btnDownload">⬇ Download HTML</button>
         <button class="btn btn-ghost" id="btnShare">🔗 Copy Share Link</button>
+        <button class="btn btn-ghost" id="btnExport">⬇ Copy state JSON (for RSS)</button>
         <button class="btn btn-ghost" id="btnPublish">🌐 Publish on GitHub</button>
         <button class="btn btn-ghost" id="btnReset">↺ Reset All</button>
       </div>
@@ -626,6 +646,14 @@
   </div>
 </div>
 
+<!-- PWA update banner (#20) -->
+<div id="updateBar" role="status"><span data-i18n="newVersion">নতুন ভার্সন এসেছে</span><button id="updateNow" data-i18n="updateNow">রিফ্রেশ</button></div>
+
+<!-- scroll to top (#4) -->
+<button id="toTop" aria-label="Back to top" data-i18n-title="toTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <!-- WhatsApp floating contact (#2) -->
 <a id="waFloat" class="hide" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" data-i18n-title="waTitle">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.58-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.09.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.49-8.41"/></svg>
@@ -682,6 +710,9 @@ const DEFAULT_STATE = {
   palette: true,
   chatMemory: true,
   streamReplies: true,
+  reduceMotion: false,
+  themePreset: "midnight",
+  extraLang: "",
   accent: "#8b5cf6", accent2: "#06b6d4",
   bgMode: "aurora",
   socials: { github:"https://github.com/", facebook:"", instagram:"", youtube:"", linkedin:"", whatsapp:"+8801935758993", email:"hello@example.com" },
@@ -704,16 +735,24 @@ const DEFAULT_STATE = {
   ],
   show: { about:true, skills:true, projects:true, contact:true, services:true, funzone:true, faq:true },
   services: [
-    {icon:"💻", title:"Web Development", desc:"Modern, fast and responsive websites built with clean code and best practices."},
-    {icon:"🎨", title:"UI/UX Design", desc:"Beautiful, intuitive interfaces that users love — designed with care and precision."},
-    {icon:"📱", title:"Responsive Design", desc:"Pixel-perfect on every device — mobile, tablet and desktop."},
-    {icon:"🚀", title:"Performance Optimization", desc:"Lightning-fast loading times and smooth animations for the best experience."}
+    {icon:"💻", title:"ওয়েব ডেভেলপমেন্ট", desc:"আধুনিক, দ্রুত আর রেসপন্সিভ ওয়েবসাইট — পরিষ্কার কোড আর সেরা চর্চা দিয়ে বানানো।",
+     titleEn:"Web Development", descEn:"Modern, fast and responsive websites built with clean code and best practices."},
+    {icon:"🎨", title:"UI/UX ডিজাইন", desc:"সুন্দর, সহজে বোঝা যায় এমন ইন্টারফেস — যত্ন আর নিখুঁততা দিয়ে ডিজাইন করা।",
+     titleEn:"UI/UX Design", descEn:"Beautiful, intuitive interfaces that users love — designed with care and precision."},
+    {icon:"📱", title:"রেসপন্সিভ ডিজাইন", desc:"মোবাইল, ট্যাবলেট, ডেস্কটপ — প্রতিটি ডিভাইসে নিখুঁত।",
+     titleEn:"Responsive Design", descEn:"Pixel-perfect on every device — mobile, tablet and desktop."},
+    {icon:"🚀", title:"পারফরম্যান্স অপটিমাইজেশন", desc:"দ্রুত লোডিং আর মসৃণ অ্যানিমেশন — সেরা অভিজ্ঞতার জন্য।",
+     titleEn:"Performance Optimization", descEn:"Lightning-fast loading times and smooth animations for the best experience."}
   ],
   faqs: [
-    {q:"How can I hire Sani?", a:"Just fill out the contact form or message on WhatsApp! Sani usually replies within 24 hours."},
-    {q:"What technologies does Sani use?", a:"HTML, CSS, JavaScript, React and modern web tools — always up to date with the latest tech."},
-    {q:"How long does a project take?", a:"It depends on the scope — a simple website can be done in a few days, bigger projects take longer. Let's discuss!"},
-    {q:"Is this website free to use?", a:"Yes! This website was built with free tools and can be published on GitHub Pages for free."}
+    {q:"সানিকে কীভাবে হায়ার করব?", a:"কন্ট্যাক্ট ফর্ম পূরণ করুন বা WhatsApp-এ মেসেজ দিন! সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দেওয়া হয়।",
+     qEn:"How can I hire Sani?", aEn:"Just fill out the contact form or message on WhatsApp! Sani usually replies within 24 hours."},
+    {q:"সানি কোন প্রযুক্তি ব্যবহার করেন?", a:"HTML, CSS, JavaScript, React আর আধুনিক ওয়েব টুল — সবসময় নতুন প্রযুক্তির সাথে আপডেট।",
+     qEn:"What technologies does Sani use?", aEn:"HTML, CSS, JavaScript, React and modern web tools — always up to date with the latest tech."},
+    {q:"একটা প্রজেক্টে কত সময় লাগে?", a:"প্রজেক্টের পরিধির উপর নির্ভর করে — সাধারণ সাইট কয়েক দিনে, বড় প্রজেক্টে বেশি সময়। চলুন আলোচনা করি!",
+     qEn:"How long does a project take?", aEn:"It depends on the scope — a simple website can be done in a few days, bigger projects take longer. Let's discuss!"},
+    {q:"এই ওয়েবসাইটটা কি ফ্রি ব্যবহার করা যায়?", a:"হ্যাঁ! ফ্রি টুল দিয়ে বানানো আর GitHub Pages-এ সম্পূর্ণ ফ্রিতে লাইভ করা যায়।",
+     qEn:"Is this website free to use?", aEn:"Yes! This website was built with free tools and can be published on GitHub Pages for free."}
   ],
   ai: { enabled:true, endpoint:"https://text.pollinations.ai/openai", apiKey:"", model:"openai-fast", voice:false, lang:"auto", preferOwn:false, box:{ on:false, label:"" } }
 };
@@ -975,11 +1014,12 @@ function renderSkills(){
   initTilt();
 }
 function renderProjects(){
+  const EN = lang() === "en";
   $("projectsGrid").innerHTML = state.projects.map((p,pi) => `
     <div class="proj tilt reveal visible">
-      <span class="tag">${esc(p.tag || "Project")}</span>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.desc)}</p>
+      <span class="tag">${esc((EN ? (p.tagEn || p.tag) : p.tag) || "Project")}</span>
+      <h3>${esc(EN ? (p.titleEn || p.title) : (p.title || p.titleEn))}</h3>
+      <p>${esc(EN ? (p.descEn || p.desc) : (p.desc || p.descEn))}</p>
       <a class="go" href="${esc(p.link || "#")}" target="_blank" rel="noopener">${esc(t("viewProject"))} <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
       <button class="mini-btn" data-projinfo="${pi}" style="margin-top:10px">ℹ️ ${esc(t("projectDetail"))}</button>
     </div>`).join("") || '<p style="color:var(--muted)">No projects yet — add some from the Customize panel ⚙️</p>';
@@ -1005,6 +1045,20 @@ const PAL_ITEMS = () => {
   items.push({ ic:"🌙", label: "Dark / Light", hint:"theme", run: () => $("themeBtn").click() });
   items.push({ ic:"🎨", label: "AI Studio", hint:"studio", run: () => $("studioBtn") ? $("studioBtn").click() : toast("Studio button nei") });
   items.push({ ic:"⬆️", label: "Top", hint:"scroll", run: () => scrollTo({ top:0, behavior:"smooth" }) });
+  /* site search: projects, posts and FAQs are searchable from here */
+  const EN = lang() === "en";
+  (state.projects || []).forEach((p,i) => items.push({
+    ic:"🚀", label: (EN ? (p.titleEn || p.title) : p.title) || "Project", hint:"project",
+    run: () => openProjectDetail(i)
+  }));
+  (state.posts || []).forEach((x,i) => items.push({
+    ic:"✍️", label: (EN ? (x.titleEn || x.title) : x.title) || "Post", hint:"blog",
+    run: () => openPost(i)
+  }));
+  (state.faqs || []).forEach((f,i) => items.push({
+    ic:"❓", label: (EN ? (f.qEn || f.q) : f.q) || "FAQ", hint:"faq",
+    run: () => { location.hash = "#faq"; const b = document.querySelector(`.faq-q[data-faq="${i}"]`); if(b) setTimeout(() => b.click(), 400); }
+  }));
   return items;
 };
 let palItems = [], palIdx = 0;
@@ -1052,9 +1106,10 @@ addEventListener("keydown", e => {
 
 function openProjectDetail(i){
   const p = state.projects[i]; if(!p) return;
-  $("pmTag").textContent = p.tag || "Project";
-  $("pmTitle").textContent = p.title || "";
-  $("pmDesc").textContent = p.desc || "";
+  const EN = lang() === "en";
+  $("pmTag").textContent = (EN ? (p.tagEn || p.tag) : p.tag) || "Project";
+  $("pmTitle").textContent = EN ? (p.titleEn || p.title || "") : (p.title || p.titleEn || "");
+  $("pmDesc").textContent = EN ? (p.descEn || p.desc || "") : (p.desc || p.descEn || "");
   const link = $("pmLink");
   if(p.link && p.link !== "#"){ link.href = p.link; link.classList.remove("hidden"); } else link.classList.add("hidden");
   $("projModal").classList.add("open");
@@ -1067,11 +1122,12 @@ addEventListener("keydown", e => { if(e.key === "Escape") $("projModal").classLi
 function renderBlog(){
   const g = $("blogGrid"); if(!g) return;
   const list = (state.posts || []).slice().sort((a,b) => (b.date||"").localeCompare(a.date||""));
+  const EN = lang() === "en";
   g.innerHTML = list.map((x,i) => `
-    <article class="post reveal visible" data-post="${i}" tabindex="0" role="button" aria-label="${esc(x.title)}">
+    <article class="post reveal visible" data-post="${i}" tabindex="0" role="button" aria-label="${esc(EN ? (x.titleEn || x.title) : x.title)}">
       <time>${esc(x.date || "")}</time>
-      <h3>${esc(x.title || "")}</h3>
-      <p>${esc(x.body || "")}</p>
+      <h3>${esc(EN ? (x.titleEn || x.title || "") : (x.title || x.titleEn || ""))}</h3>
+      <p>${esc(EN ? (x.bodyEn || x.body || "") : (x.body || x.bodyEn || ""))}</p>
     </article>`).join("")
     || '<p style="color:var(--muted)">No posts yet — add some from the Customize panel ⚙️</p>';
   g.querySelectorAll("[data-post]").forEach(el => {
@@ -1082,9 +1138,10 @@ function renderBlog(){
 }
 function openPost(i, list){
   const x = (list || state.posts)[i]; if(!x) return;
+  const EN = lang() === "en";
   $("pmTag").textContent = x.date || t("blogTag");
-  $("pmTitle").textContent = x.title || "";
-  $("pmDesc").textContent = x.body || "";
+  $("pmTitle").textContent = EN ? (x.titleEn || x.title || "") : (x.title || x.titleEn || "");
+  $("pmDesc").textContent = EN ? (x.bodyEn || x.body || "") : (x.body || x.bodyEn || "");
   const link = $("pmLink");
   if(x.link){ link.href = x.link; link.classList.remove("hidden"); } else link.classList.add("hidden");
   $("projModal").classList.add("open");
@@ -1215,6 +1272,13 @@ function liveStop(){
   try{ if(liveCtx) liveCtx.close(); }catch(e){}
   liveCtx = null;
 }
+$("tgReduce").onclick = () => {
+  state.reduceMotion = !state.reduceMotion;
+  document.documentElement.classList.toggle("reduce-motion", !!state.reduceMotion);
+  $("tgReduce").classList.toggle("on", !!state.reduceMotion);
+  saveState();
+  toast(state.reduceMotion ? "🎞️ Animations off" : "🎬 Animations on");
+};
 $("tgLiveVoice").onclick = () => {
   state.liveVoice = !state.liveVoice;
   $("tgLiveVoice").classList.toggle("on", state.liveVoice);
@@ -1507,6 +1571,20 @@ $("navCustomize").onclick = () => { if(document.body.classList.contains("owner")
 $("panelClose").onclick = closePanel;
 addEventListener("keydown", e => { if(e.key === "Escape"){ closePanel(); $("publishModal").classList.remove("open"); } });
 
+/* #15 — named theme presets (apply an accent pair + background in one tap) */
+const THEMES = [
+  { id:"midnight", name:"🌌 Midnight", a:"#8b5cf6", b:"#06b6d4", bg:"aurora" },
+  { id:"ocean",    name:"🌊 Ocean",    a:"#0ea5e9", b:"#22d3ee", bg:"network" },
+  { id:"sunset",   name:"🌅 Sunset",   a:"#f97316", b:"#ec4899", bg:"stars" }
+];
+function applyThemePreset(id){
+  const th = THEMES.find(x => x.id === id); if(!th) return;
+  state.accent = th.a; state.accent2 = th.b; state.bgMode = th.bg;
+  state.themePreset = id;
+  applyTheme(); saveState();
+  if(typeof initPts === "function") initPts();
+  toast("🎨 Theme: " + th.name);
+}
 const PRESETS = [
   ["#8b5cf6","#06b6d4"],["#ec4899","#f59e0b"],["#06b6d4","#3b82f6"],
   ["#10b981","#84cc16"],["#ef4444","#f97316"],["#f43f5e","#8b5cf6"],
@@ -1515,6 +1593,9 @@ const PRESETS = [
 $("swatches").innerHTML = PRESETS.map(p => `<div class="swatch" data-a="${p[0]}" data-b="${p[1]}" style="background:linear-gradient(135deg,${p[0]},${p[1]})" title="${p[0]}"></div>`).join("");
 document.querySelectorAll(".swatch").forEach(s => s.onclick = () => { state.accent = s.dataset.a; state.accent2 = s.dataset.b; applyTheme(); saveState(); toast("🎨 Theme color updated!"); });
 $("inCustomColor").oninput = e => { state.accent = e.target.value; applyTheme(); saveState(); };
+$("themePresets").innerHTML = THEMES.map(t =>
+  `<button class="mini-btn" data-theme="${t.id}" style="flex:1;min-width:84px">${t.name}</button>`).join("");
+document.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => applyThemePreset(b.dataset.theme));
 document.querySelectorAll(".bg-opt").forEach(o => o.onclick = () => { state.bgMode = o.dataset.bg; initPts(); applyTheme(); saveState(); toast("🌌 Background changed!"); });
 document.querySelectorAll(".toggle[data-tog]").forEach(t => t.onclick = () => { const k = t.dataset.tog; state.show[k] = !state.show[k]; t.classList.toggle("on", state.show[k]); renderSections(); saveState(); });
 
@@ -1525,8 +1606,10 @@ function bindText(id, get, set, after){
 function syncPanel(){
   $("inName").value = state.name;
   $("inRoles").value = (state.roles||[]).join(", ");
-  $("inBio").value = state.bio;
-  $("inAbout").value = state.about;
+  $("inBio").value = state.bio || "";
+  if($("inBioEn")) $("inBioEn").value = state.bioEn || "";
+  $("inAbout").value = state.about || "";
+  if($("inAboutEn")) $("inAboutEn").value = state.aboutEn || "";
   if($("inFormKey")) $("inFormKey").value = state.formKey || "";
   if($("inResume")) $("inResume").value = state.resume || "";
   if($("inAnalytics")) $("inAnalytics").value = state.analytics || "";
@@ -1557,7 +1640,37 @@ function syncPanel(){
 bindText("inName", null, v => { state.name = v; renderIdentity(); });
 bindText("inRoles", null, v => { state.roles = v.split(",").map(s=>s.trim()).filter(Boolean); renderIdentity(); startTyping(); });
 bindText("inBio", null, v => { state.bio = v; renderIdentity(); });
+bindText("inBioEn", null, v => { state.bioEn = v; renderIdentity(); });
 bindText("inAbout", null, v => { state.about = v; renderIdentity(); });
+bindText("inAboutEn", null, v => { state.aboutEn = v; renderIdentity(); });
+/* one click: if the English side is empty, fill it with a translation via the AI */
+$("btnTranslate").onclick = async () => {
+  const out = $("aiTestOut");
+  const jobs = [
+    ["bio", "inBioEn", "bioEn"], ["about", "inAboutEn", "aboutEn"],
+    ["roles", "inRolesEn", "rolesEn"]
+  ];
+  if(!state.bio && !state.about && !(state.roles||[]).length) return toast("⚠️ আগে বাংলা লেখা দাও");
+  out.textContent = "⏳ অনুবাদ করছি (English)...";
+  try{
+    if(state.bio && !state.bioEn){
+      const r = await aiCallApi("Translate into natural English. Reply with ONLY the translation:\n\n" + state.bio, aiEndpoints(state.ai)[0], "You are a precise translator.");
+      state.bioEn = r; $("inBioEn").value = r;
+    }
+    if(state.about && !state.aboutEn){
+      const r = await aiCallApi("Translate into natural English. Reply with ONLY the translation:\n\n" + state.about, aiEndpoints(state.ai)[0], "You are a precise translator.");
+      state.aboutEn = r; $("inAboutEn").value = r;
+    }
+    if((state.roles||[]).length && !(state.rolesEn||[]).length){
+      state.rolesEn = state.roles.slice();
+    }
+    renderIdentity(); saveState();
+    out.textContent = "✅ English ভার্সন তৈরি — চাইলে হাতে ঠিক করতে পারো।";
+    toast("🌐 English version ready");
+  }catch(e){
+    out.textContent = "❌ " + prettyErr(e.message);
+  }
+};
 bindText("inFormKey", null, v => { state.formKey = v.trim(); });
 bindText("inResume", null, v => { state.resume = v.trim(); renderResumeBtn(); });
 bindText("inAnalytics", null, v => { state.analytics = v.trim(); applyAnalytics(); });
@@ -1612,8 +1725,12 @@ function renderProjectEditor(){
 }
 $("addProject").onclick = () => {
   const t = $("newProjectTitle").value.trim(); if(!t) return toast("⚠️ Project title dao!");
-  state.projects.push({title:t, desc:$("newProjectDesc").value.trim(), link:$("newProjectLink").value.trim() || "#", tag:$("newProjectTag").value.trim() || "Project"});
-  ["newProjectTitle","newProjectDesc","newProjectLink","newProjectTag"].forEach(id => $(id).value = "");
+  state.projects.push({
+    title:t, desc:$("newProjectDesc").value.trim(), link:$("newProjectLink").value.trim() || "#",
+    tag:$("newProjectTag").value.trim() || "Project",
+    titleEn:$("newProjectTitleEn").value.trim(), descEn:$("newProjectDescEn").value.trim()
+  });
+  ["newProjectTitle","newProjectDesc","newProjectLink","newProjectTag","newProjectTitleEn","newProjectDescEn"].forEach(id => $(id).value = "");
   renderProjectEditor(); renderProjects(); saveState(); toast("✅ Project added!");
 };
 
@@ -1643,6 +1760,16 @@ $("btnShare").onclick = async () => {
   try{ await navigator.clipboard.writeText(url); toast("🔗 Share link copied!"); }
   catch(e){ prompt("Copy this link:", url); }
 };
+$("btnExport").onclick = async () => {
+  const json = JSON.stringify(publicState(), null, 2);
+  try{
+    const blob = new Blob([json], { type:"application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "posts.json"; a.click();
+    URL.revokeObjectURL(a.href);
+    toast("⬇ posts.json — then: node tools/gen-rss.mjs posts.json > rss.xml");
+  }catch(e){ prompt("Copy this JSON:", json); }
+};
 $("btnReset").onclick = () => {
   if(!confirm("Sure? Sob customization reset hoye jabe!")) return;
   localStorage.removeItem(LS_KEY);
@@ -1671,7 +1798,16 @@ $("publishModal").addEventListener("click", e => { if(e.target.id === "publishMo
 /* contact form */
 $("contactForm").onsubmit = async e => {
   e.preventDefault();
+  /* bots fill the hidden field; humans leave it empty */
+  if($("cfTrap") && $("cfTrap").value){ toast("⚠️ Spam detected"); return; }
   const n = $("cfName").value.trim(), em = $("cfEmail").value.trim(), m = $("cfMsg").value.trim();
+  if(n.length < 2) return toast("⚠️ নাম dao");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return toast("⚠️ সঠিক ইমেইল dao");
+  if(m.length < 5) return toast("⚠️ একটু বিস্তারিত লেখো");
+  /* simple client-side rate limit: one message per 30s */
+  const last = +(localStorage.getItem("sani_lastmsg") || 0);
+  if(Date.now() - last < 30000) return toast("⏳ একটু অপেক্ষা করো (৩০ সেকেন্ড)");
+  localStorage.setItem("sani_lastmsg", String(Date.now()));
   const btn = e.target.querySelector('button[type="submit"]');
   const text = encodeURIComponent(`Hi ${state.name}! I'm ${n} (${em}).\n\n${m}`);
   const wa = (state.socials.whatsapp || "").replace(/\D/g,"");
@@ -1962,6 +2098,26 @@ async function typeOut(el, text){
   }
   el.innerHTML = full;
 }
+/* ================= SCROLL UX (#4 #7) ================= */
+(function initScrollUX(){
+  const btn = $("toTop"), bar = $("scrollProg");
+  let ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const st = window.scrollY || document.documentElement.scrollTop;
+      const h = document.documentElement.scrollHeight - innerHeight;
+      if(bar) bar.style.width = (h > 0 ? Math.min(100, (st / h) * 100) : 0) + "%";
+      if(btn) btn.classList.toggle("show", st > 480);
+      ticking = false;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+  if(btn) btn.onclick = () => scrollTo({ top:0, behavior: state.reduceMotion ? "auto" : "smooth" });
+})();
+
 /* ================= CHAT MEMORY (#4) ================= */
 const CHAT_STORE = "sani_chat_v1";
 function saveChat(){
@@ -2020,6 +2176,20 @@ async function aiSendMsg(text){
   if(!bubble.textContent.trim()){ try{ await typeOut(bubble, reply); }catch(e){ bubble.innerHTML = mdRender(reply); } }
   else bubble.innerHTML = mdRender(reply);
   if(state.ai && state.ai.voice) speak(reply);
+  /* #12 — quick quality feedback on every answer */
+  const fb = document.createElement("div");
+  fb.className = "msg ai";
+  fb.style.background = "none";
+  fb.style.padding = "0";
+  fb.style.marginTop = "-6px";
+  fb.innerHTML = '<span style="display:inline-flex;gap:8px;opacity:.7"><button data-fb="up" aria-label="Good answer" style="font-size:14px">👍</button><button data-fb="down" aria-label="Bad answer" style="font-size:14px">👎</button></span>';
+  fb.querySelectorAll("[data-fb]").forEach(b => b.onclick = () => {
+    const votes = JSON.parse(localStorage.getItem("sani_fb") || "[]");
+    votes.push({ v: b.dataset.fb, q: text.slice(0,120), at: Date.now() });
+    localStorage.setItem("sani_fb", JSON.stringify(votes.slice(-200)));
+    fb.innerHTML = '<span style="font-size:11px;color:var(--muted)">' + (b.dataset.fb === "up" ? "🎉 ধন্যবাদ!" : "🙏 জানানোর জন্য ধন্যবাদ") + "</span>";
+  });
+  $aiMsgs.appendChild(fb);
   saveChat();
   aiBusy = false;
 }
@@ -2353,19 +2523,21 @@ function applyAiVisibility(){
 
 /* ================= SERVICES & FAQ ================= */
 function renderServices(){
+  const EN = lang() === "en";
   $("servicesGrid").innerHTML = state.services.map(s => `
     <div class="svc tilt reveal visible">
       <div class="svc-ic">${esc(s.icon || "✨")}</div>
-      <h3>${esc(s.title)}</h3>
-      <p>${esc(s.desc)}</p>
+      <h3>${esc(EN ? (s.titleEn || s.title) : (s.title || s.titleEn))}</h3>
+      <p>${esc(EN ? (s.descEn || s.desc) : (s.desc || s.descEn))}</p>
     </div>`).join("") || '<p style="color:var(--muted)">No services yet — add some from the Customize panel ⚙️</p>';
   initTilt();
 }
 function renderFaqs(){
+  const EN = lang() === "en";
   $("faqList").innerHTML = state.faqs.map((f,i) => `
     <div class="faq-item reveal visible">
-      <button class="faq-q" data-faq="${i}">${esc(f.q)}<span class="faq-arrow">▾</span></button>
-      <div class="faq-a"><p>${esc(f.a)}</p></div>
+      <button class="faq-q" data-faq="${i}">${esc(EN ? (f.qEn || f.q) : (f.q || f.qEn))}<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>${esc(EN ? (f.aEn || f.a) : (f.a || f.aEn))}</p></div>
     </div>`).join("") || '<p style="color:var(--muted)">No FAQs yet — add some from the Customize panel ⚙️</p>';
   document.querySelectorAll(".faq-q").forEach(b => b.onclick = () => {
     const item = b.parentElement, wasOpen = item.classList.contains("open");
@@ -2378,9 +2550,11 @@ function renderServiceEditor(){
     <div class="editor-item">
       <div class="row"><input type="text" value="${esc(s.icon)}" data-i="${i}" class="sv-ic" placeholder="💻"><input type="text" value="${esc(s.title)}" data-i="${i}" class="sv-t"><button class="mini-btn danger" data-svdel="${i}">✕</button></div>
       <div class="row"><input type="text" value="${esc(s.desc)}" data-i="${i}" class="sv-d"></div>
+      <div class="row"><input type="text" value="${esc(s.titleEn || "")}" data-i="${i}" class="sv-te" placeholder="English title"><input type="text" value="${esc(s.descEn || "")}" data-i="${i}" class="sv-de" placeholder="English description"></div>
     </div>`).join("");
   const bind = (cls,key) => document.querySelectorAll(cls).forEach(inp => inp.oninput = () => { state.services[+inp.dataset.i][key] = inp.value; renderServices(); saveState(); });
   bind(".sv-ic","icon"); bind(".sv-t","title"); bind(".sv-d","desc");
+  bind(".sv-te","titleEn"); bind(".sv-de","descEn");
   document.querySelectorAll("[data-svdel]").forEach(b => b.onclick = () => { state.services.splice(+b.dataset.svdel,1); renderServiceEditor(); renderServices(); saveState(); });
 }
 $("addService").onclick = () => {
@@ -2394,9 +2568,11 @@ function renderFaqEditor(){
     <div class="editor-item">
       <div class="row"><input type="text" value="${esc(f.q)}" data-i="${i}" class="fq-q"><button class="mini-btn danger" data-fqdel="${i}">✕</button></div>
       <div class="row"><input type="text" value="${esc(f.a)}" data-i="${i}" class="fq-a"></div>
+      <div class="row"><input type="text" value="${esc(f.qEn || "")}" data-i="${i}" class="fq-qe" placeholder="English question"><input type="text" value="${esc(f.aEn || "")}" data-i="${i}" class="fq-ae" placeholder="English answer"></div>
     </div>`).join("");
   const bind = (cls,key) => document.querySelectorAll(cls).forEach(inp => inp.oninput = () => { state.faqs[+inp.dataset.i][key] = inp.value; renderFaqs(); saveState(); });
   bind(".fq-q","q"); bind(".fq-a","a");
+  bind(".fq-qe","qEn"); bind(".fq-ae","aEn");
   document.querySelectorAll("[data-fqdel]").forEach(b => b.onclick = () => { state.faqs.splice(+b.dataset.fqdel,1); renderFaqEditor(); renderFaqs(); saveState(); });
 }
 $("addPost").onclick = () => {
@@ -2428,8 +2604,8 @@ const FUN_ENDPOINTS = {
   joke:{ url:"/public/randomjokes/joke/random", render:d => `<p class="fun-big">😂 "${esc(d.content)}"</p>` },
   quote:{ url:"/public/quotes/quote/random", render:d => `<p class="fun-big">"${esc(d.content)}"</p><p class="fun-sub">— ${esc(d.author)}</p>` },
   cat:{ url:"/public/cats/cat/random", render:d => `<h3 class="fun-title">🐱 ${esc(d.name)}</h3><p>${esc(d.description)}</p><p class="fun-sub">Temperament: ${esc(d.temperament)} • Origin: ${esc(d.origin)}</p>` },
-  dog:{ url:"/public/dogs/dog/random", render:d => `<h3 class="fun-title">🐶 ${esc(d.name)}</h3>${d.image && d.image.url ? `<img class="fun-img" src="${esc(d.image.url)}" alt="${esc(d.name)}">` : ""}<p class="fun-sub">Temperament: ${esc(d.temperament)} • Group: ${esc(d.breed_group)}</p>` },
-  meal:{ url:"/public/meals/meal/random", render:d => `<h3 class="fun-title">🍽️ ${esc(d.strMeal)}</h3>${d.strMealThumb ? `<img class="fun-img" src="${esc(d.strMealThumb)}" alt="">` : ""}<p class="fun-sub">${esc(d.strCategory)} • ${esc(d.strArea)}</p>` }
+  dog:{ url:"/public/dogs/dog/random", render:d => `<h3 class="fun-title">🐶 ${esc(d.name)}</h3>${d.image && d.image.url ? `<img class="fun-img" src="${esc(d.image.url)}" alt="${esc(d.name)}" loading="lazy" decoding="async">` : ""}<p class="fun-sub">Temperament: ${esc(d.temperament)} • Group: ${esc(d.breed_group)}</p>` },
+  meal:{ url:"/public/meals/meal/random", render:d => `<h3 class="fun-title">🍽️ ${esc(d.strMeal)}</h3>${d.strMealThumb ? `<img class="fun-img" src="${esc(d.strMealThumb)}" alt="" loading="lazy" decoding="async">` : ""}<p class="fun-sub">${esc(d.strCategory)} • ${esc(d.strArea)}</p>` }
 };
 async function loadFun(){
   const box = $("funResult");
@@ -2852,10 +3028,26 @@ $("genToggle").onclick = () => {
 /* ================= INIT ================= */
 $("year").textContent = new Date().getFullYear();
 renderAll(); applyLang(); syncPanel(); startTyping(); initReveal();
+if(state.reduceMotion) document.documentElement.classList.add("reduce-motion");
+if(state.extraLang) document.documentElement.setAttribute("dir", state.extraLang === "ar" ? "rtl" : "ltr");
 /* PWA: installable + offline */
 if("serviceWorker" in navigator && location.protocol === "https:"){
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(reg => {
+    /* #20 — tell the visitor when a new build is ready */
+    reg.addEventListener("updatefound", () => {
+      const nw = reg.installing;
+      if(!nw) return;
+      nw.addEventListener("statechange", () => {
+        if(nw.state === "installed" && navigator.serviceWorker.controller){
+          const bar = $("updateBar");
+          if(bar) bar.classList.add("show");
+        }
+      });
+    });
+  }).catch(()=>{}));
 }
+const updateBtn = $("updateNow");
+if(updateBtn) updateBtn.onclick = () => location.reload();
 tickClock(); setInterval(tickClock, 1000);
 loadFun();
 setTimeout(() => burstConfetti(90), 1400);
