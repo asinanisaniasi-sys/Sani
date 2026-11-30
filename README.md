@@ -53,7 +53,23 @@ Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / th
 
 The **🧰 tools icon** in the header (and `#tools`) opens a hub of browser-only utilities — no sign-up, no network calls. Switch the section off from the panel (🧩 Sections → Tools).
 
-Currently **17 tools**: password generator, QR code (own encoder, no library), unit converter (length/weight/data/temperature), bill split, text tools (case, trim, dedupe, sort, word count), colour shades, age & date difference, EMI calculator, GPA calculator (Bangladesh 5.0), image compressor (JPEG, client-side canvas), JSON formatter, Base64 (UTF-8 safe), percentage, countdown, lottery/random picker, UTM link builder, BMI.
+**100 tools**, all client-side. One 🧰 icon → searchable grid → modal pane.
+
+| group | tools |
+|---|---|
+| 🔐 security | password, passphrase, PIN, easy-password generator, strength meter, UUID |
+| 🔤 text | case converter, title/sentence, dedupe lines, text stats, palindrome, anagram, word→number, number→words, Bangla⇄English digits, Banglish→বাংলা, বাংলা⇄Roman, Morse, binary, fancy/stylish text, Lorem Ipsum, CSV→JSON |
+| 🧮 maths | percentage, ratio, GCD/LCM, prime check, factors, Fibonacci, multiplication table, average/median, stroke-free speed·distance·time, hex/bin/roman |
+| 💰 money | EMI, home loan, DPS/savings, simple & compound interest, VAT/discount, VAT reverse, tip split, net pay, savings goal, emergency fund, invoice total |
+| 🇧🇩 Bangladesh | income tax, zakat, fitrah, roza & prayer length, land (shotok/katha/bigha/acre/hectare), mobile & NID check, gold price (vori/ana) |
+| 📅 date & time | age, date difference, days until, next birthday, weekday, week number, leap year, hours→seconds, time-zone clock |
+| ❤️ health & daily | BMI, ideal weight, calorie (BMR), cooking cups→grams, shoe size, shirt size, fuel cost, dice & coin, bingo numbers |
+| 🛠️ dev | JSON formatter, Base64, URL encode/decode, regex tester, cron explainer, JWT decoder, hashes (MD5, SHA-1, SHA-256), QR, image compressor |
+
+Numbers follow the interface language (Bangla digits in Bangla mode); every label, button and
+result is translated in both Bangla and English. The 17 original tools are hand-written panes;
+the other 83 are one declarative engine (`TOOL_SPECS` + `TOOL_FN` / `TOOL_TEXT`) rendered into
+a single generic pane — see `tools/gen100/README.md` to add more.
 
 Numbers follow the interface language (Bangla digits in Bangla mode).
 
