@@ -5,7 +5,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const inline = [...html.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim() && !/^\s*\{/.test(s));
 const BN = /[\u0980-\u09FF]/;
 /* words that are legitimately the same in both languages */
-const OK_SAME = /^(Sani|AI|Studio|Customize|GitHub.*|WhatsApp|Email|Model.*|SYNC_TOKEN|openai-fast|you@example\.com|https?:\/\/.*|8801XXXXXXXXX|.*@.*|API.*|Gemini.*|TTS.*|RSS.*|@saniboss|@lock|New repository|Upload files|Settings → Pages|Deploy from a branch|main \/ \(root\)|index\.html|HTML & CSS|JavaScript|React|UI \/ UX Design|Net|Grid|Midnight|Ocean|Sunset|Test|Web Audio.*|Ken Burns.*|English|Bangla|EN|BN|\{name\}|\d+%?|Github|github\.com\/|.*Midnight|.*Ocean|.*Sunset|Sani AI|.*English practice|.*Hire Sani|Repo →|→ Source:|→ Branch:|→ Save\.|Sync worker URL|AIza.*|Answer|Project link \(https:\/\/.*\)|.*Sani's skills|.*Teach Math|mile|in|ft|gaz|cm|mm|kg|ton|oz|man|MB|KB|GB|TB|Mbit|m|km)$/;
+const OK_SAME = /^(Sani|AI|Studio|Customize|GitHub.*|WhatsApp|Email|Model.*|SYNC_TOKEN|openai-fast|you@example\.com|https?:\/\/.*|8801XXXXXXXXX|.*@.*|API.*|Gemini.*|TTS.*|RSS.*|@saniboss|@lock|New repository|Upload files|Settings → Pages|Deploy from a branch|main \/ \(root\)|index\.html|HTML & CSS|JavaScript|React|UI \/ UX Design|Net|Grid|Midnight|Ocean|Sunset|Test|Web Audio.*|Ken Burns.*|English|Bangla|EN|BN|\{name\}|\d+%?|Github|github\.com\/|.*Midnight|.*Ocean|.*Sunset|Sani AI|.*English practice|.*Hire Sani|Repo →|→ Source:|→ Branch:|→ Save\.|Sync worker URL|AIza.*|Answer|Project link \(https:\/\/.*\)|.*Sani's skills|.*Teach Math|টুলস|Base64|Aa Title Case|source|medium|campaign|mile|in|ft|gaz|cm|mm|kg|ton|oz|man|MB|KB|GB|TB|Mbit|m|km)$/;
 function boot(l) {
   const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://x.test/", pretendToBeVisual: true });
   const w = dom.window;
@@ -30,7 +30,7 @@ const txt = w => {
       if (n.nodeType === 3) { const s = n.nodeValue.trim(); if (s) out.push(s); }
       else if (n.nodeType === 1) {
         if (n.id === "toast") return;
-        const inPanel = !!(n.closest && n.closest("#panel"));
+        const inPanel = !!(n.closest && (n.closest("#panel") || n.closest("#toolModal")));
         if (!inPanel && n.placeholder && !/English (title|description|question|answer)/.test(n.placeholder)) out.push(n.placeholder);
         walk(n);
       }

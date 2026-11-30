@@ -51,14 +51,11 @@ Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / th
 
 ## Tools section
 
-The **Tools** section (`#tools`) is on by default and can be switched off from the panel (🧩 Sections → Tools). All four tools run entirely in the browser — nothing is uploaded:
+The **🧰 tools icon** in the header (and `#tools`) opens a hub of browser-only utilities — no sign-up, no network calls. Switch the section off from the panel (🧩 Sections → Tools).
 
-| Tool | What it does |
-| --- | --- |
-| 🔐 Password | Crypto-random password with length + character-set controls and a strength meter |
-| 📱 QR | Built-in QR encoder (no library, verified in `tests/qr-check.mjs`), PNG download, "site QR" button |
-| 📏 Units | Length / weight / data converter (km⇄mile, kg⇄man, MB⇄GB …) |
-| 🧾 Bill split | Split a bill between people with an optional tip |
+Currently **17 tools**: password generator, QR code (own encoder, no library), unit converter (length/weight/data/temperature), bill split, text tools (case, trim, dedupe, sort, word count), colour shades, age & date difference, EMI calculator, GPA calculator (Bangladesh 5.0), image compressor (JPEG, client-side canvas), JSON formatter, Base64 (UTF-8 safe), percentage, countdown, lottery/random picker, UTM link builder, BMI.
+
+Numbers follow the interface language (Bangla digits in Bangla mode).
 
 ## Tests
 
