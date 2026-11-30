@@ -69,6 +69,33 @@ Everything below runs in the browser — no server needed.
 The system prompt is tone-aware, knows the 100 tools, and is capped at 6 000 chars; chat history sent to the
 model is trimmed to the last 6 turns. Nothing is sent anywhere until you actually ask a question.
 
+### AI chat 2.0 — live tools, photos, quiz, voice
+
+| Feature | How it works |
+|---|---|
+| 🧮 **Tool cards inside answers** | the model can emit `[[tool:zakat 500000]]`; the site swaps it for the **real, working calculator**, prefilled and editable, plus a ⤢ button to open it full-screen |
+| 📎 **Ask about a photo or a PDF** | images are shrunk to ≤1400 px JPEG and sent as a vision message; PDFs are read locally (text layer) and sent as text. Nothing is uploaded anywhere except to the model |
+| 🔖 **Saved answers** | bookmark any reply → 📚 panel lists them, tap to ask again, 🗑️ to remove (localStorage, works offline) |
+| 🔍 **Search this chat** | filters and highlights matching bubbles, shows the hit count |
+| 🎯 **AI quiz** | asks the model for 5 MCQs, falls back to a built-in quiz offline; tap an option to get instant right/wrong + why + score |
+| 🎧 **Hands-free voice** | speak → AI answers out loud → it listens again; browser voice by default, Gemini TTS when a proxy is set |
+| 🤖 **Ask AI about this tool** | every one of the 100 tool panes has a button that opens the chat with the tool name and your values already in the prompt |
+
+### Hiding the API key properly (Cloudflare Worker proxy)
+
+A static site cannot keep a secret from someone who opens DevTools. The fix is the tiny proxy in [`worker/`](worker/):
+the Gemini key lives in the Worker's environment, the browser only holds a throw-away token.
+
+```
+browser  --POST https://<worker>.workers.dev/ai   (header: x-sani-token: <token>)-->  Worker  --key-->  Gemini
+browser  --POST https://<worker>.workers.dev/tts  ---------------------------------->  Worker  --key-->  Gemini TTS
+```
+
+* `/ai` — chat + vision passthrough (streaming supported)
+* `/tts` — Gemini voice, returned as `audio/wav`, so the answers sound natural
+* `SHARED_TOKEN` in `wrangler.toml` is the only thing the browser sees
+* put the Worker URL + token in *Customize → AI* and every request goes through it; no key in the page.
+
 ## Tools section
 
 The **🧰 tools icon** in the header (and `#tools`) opens a hub of browser-only utilities — no sign-up, no network calls. Switch the section off from the panel (🧩 Sections → Tools).

@@ -562,6 +562,85 @@ html[dir="rtl"] .hero-ctas,html[dir="rtl"] .hero-socials{flex-direction:row-reve
   font-size:.9rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;min-height:44px;font-variant-numeric:tabular-nums}
 
 
+
+/* ================= AI CHAT 2.0 (quiz · bookmarks · attach · inline tools) ================= */
+.ai-attach{padding:6px 12px 0}
+.ai-attach-chip{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:11px;
+  border:1px solid var(--border);background:rgba(255,255,255,.05);font-size:11px;color:var(--muted)}
+.ai-attach-chip img{width:34px;height:34px;object-fit:cover;border-radius:8px}
+.ai-attach-chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-attach-chip button{color:var(--muted);font-size:12px;padding:2px 5px;border-radius:6px}
+.ai-attach-chip button:hover{color:#f43f5e}
+.ai-attach-in{display:block;max-width:190px;border-radius:10px;margin-top:8px}
+.ai-searchbar{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--border);background:rgba(6,182,212,.08)}
+.ai-searchbar input{flex:1;min-width:0;padding:7px 10px;border-radius:9px;border:1px solid var(--border);
+  background:rgba(255,255,255,.06);color:var(--text);font-size:12px;outline:none}
+.ai-searchbar span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.msg.dim{opacity:.28}
+.msg.hit{outline:2px solid rgba(6,182,212,.55);outline-offset:2px;border-radius:16px}
+.ai-saved{max-height:60%;overflow:auto;padding:10px 12px;border-bottom:1px solid var(--border);background:rgba(10,10,18,.6)}
+.ai-saved-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted)}
+.ai-saved-x{font-size:12px;padding:2px 6px;border-radius:6px;color:var(--muted)}
+.ai-saved-item{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.ai-saved-go{flex:1;min-width:0;text-align:left;font-size:11.5px;line-height:1.4;padding:7px 9px;border-radius:9px;
+  border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ai-saved-go:hover{border-color:var(--accent)}
+.ai-saved-del{font-size:12px;color:var(--muted);padding:4px 6px;border-radius:7px}
+.ai-saved-del:hover{color:#f43f5e}
+.ai-empty{font-size:11.5px;color:var(--muted);text-align:center;padding:10px 0}
+.ai-mic.loop{background:linear-gradient(120deg,#f43f5e,#f59e0b);color:#fff;animation:pulseMic 1.6s infinite}
+@keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.5)}50%{box-shadow:0 0 0 9px rgba(244,63,94,0)}}
+/* inline tool card inside an answer */
+.ai-tool-card{margin:10px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
+.ai-tool-head{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;
+  background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(6,182,212,.22));font-size:12px;font-weight:700}
+.ai-tool-open{font-size:12px;padding:1px 7px;border-radius:7px;color:var(--accent2)}
+.ai-tool-body{padding:10px}
+.ai-tool-body .p-field{margin-bottom:8px}
+.ai-tool-body .p-field label{min-width:60px;font-size:11px}
+.ai-tool-body .tool-out-row{padding:6px 9px}
+.ai-tool-body .tool-out-row small,.ai-tool-body .tool-out-row b{font-size:11.5px}
+/* quiz card */
+.quiz-card{max-width:92%;padding:12px 14px}
+.quiz-head{font-weight:800;font-size:.9rem;margin-bottom:10px}
+.quiz-q{margin-bottom:12px}
+.quiz-q p{margin:0 0 7px;font-size:.84rem;line-height:1.5}
+.quiz-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 11px;border-radius:10px;
+  border:1px solid var(--border);background:rgba(255,255,255,.04);font-size:.82rem;transition:.2s}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(2px)}
+.quiz-opt.right{background:rgba(74,222,128,.16);border-color:#4ade80}
+.quiz-opt.wrong{background:rgba(244,63,94,.16);border-color:#f43f5e}
+.quiz-opt b{display:inline-block;width:16px;opacity:.7}
+.quiz-why{font-size:.78rem;color:var(--accent2);margin-top:6px!important}
+.quiz-score{margin-top:10px;font-size:.82rem;text-align:right;color:var(--muted)}
+.quiz-score b{color:var(--accent2);font-size:.95rem}
+/* ask-AI bar inside the tool modal */
+.tm-askbar{display:flex;justify-content:flex-end;margin:-6px 0 10px}
+.tm-askbar .mini-btn{font-size:.75rem;padding:5px 11px;border-radius:9px}
+/* ================= DESIGN POLISH ================= */
+.tool-card{position:relative;overflow:hidden}
+.tool-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120px 80px at 100% 0%,rgba(139,92,246,.22),transparent 70%);
+  opacity:0;transition:.3s}
+.tool-card:hover::after{opacity:1}
+.tool-card:hover{transform:translateY(-3px)}
+.tc-ic{transition:transform .3s}
+.tool-card:hover .tc-ic{transform:scale(1.12) rotate(-4deg)}
+.msg.ai{border-left:2px solid rgba(139,92,246,.5)}
+.ai-head{background:linear-gradient(120deg,var(--accent),var(--accent2))}
+.ai-head h4{letter-spacing:.2px}
+#aiSend{border-radius:12px;transition:.2s}
+#aiSend:hover{transform:scale(1.06)}
+#aiChat{border-radius:24px}
+.tm-card{border-radius:24px}
+.quiz-opt:focus-visible,.tool-card:focus-visible,.ai-tool:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media (max-width:560px){
+  .ai-tools{gap:5px}
+  .ai-tools .ai-tool span{display:none}     /* icons only on phones */
+  .ai-tool-card .ai-tool-body{padding:8px}
+}
+
 /* AI chat: toolbar, resizable input, message actions, wide mode, stop button */
 .ai-tbl-wrap{overflow-x:auto;margin:8px 0;border-radius:10px;border:1px solid var(--border)}
 .ai-tbl{border-collapse:collapse;width:100%;font-size:.78rem}

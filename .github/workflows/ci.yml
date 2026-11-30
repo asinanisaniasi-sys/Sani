@@ -35,6 +35,9 @@ jobs:
       - name: AI chat upgrade (tone / markdown / actions / export)
         run: node tests/ai.mjs
 
+      - name: Cloudflare Worker proxy (token / vision / tts)
+        run: node tests/worker.mjs
+
       - name: QR encoder against the qrcode library
         run: node tests/qr-check.mjs
 

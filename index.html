@@ -253,6 +253,7 @@
         <h3 id="tmTitle" data-i18n="toolWord">Tool</h3>
         <button class="pm-close" id="tmClose" aria-label="Close" data-i18n-aria="closeTitle">✕</button>
       </div>
+      <div class="tm-askbar"><button id="tmAskAi" class="mini-btn">🤖 <span data-i18n="aiAskTool">Ask AI</span></button></div>
       <div class="tm-body">
         <!-- password -->
         <div class="tm-pane" id="tpPw">
@@ -622,6 +623,7 @@
       <h4 data-i18n="aiAssistant">🤖 AI Assistant</h4>
       <div class="toggle" id="tgAi" style="margin-bottom:13px"><span data-i18n="aiChatOnOff">AI Chat on/off </span><span class="sw"></span></div>
       <div class="p-field"><label data-i18n="aiAPIEndpointOpenAICompatible">AI API Endpoint (OpenAI-compatible)</label><input type="url" id="inAiEndpoint" data-i18n-ph="phDefaultFreeKeyless" placeholder="default: free keyless endpoint ✅"></div>
+      <div class="p-field"><label data-i18n="aiProxyVoice">Natural voice via proxy</label><input type="checkbox" id="inAiProxyVoice"></div>
       <div class="p-field"><label><span data-i18n="aiApiKey">AI API Key</span> <span data-i18n="freeEndpointELageNa" style="opacity:.6">(free endpoint e lage na)</span></label><input type="password" id="inAiKey" data-i18n-ph="phKhaliRakhleFree" placeholder="khali rakhle free AI cholbe"></div>
       <div class="p-field"><label data-i18n="modelName">Model Name</label><input type="text" id="inAiModel" placeholder="openai-fast"></div>
       <div class="p-field"><label data-i18n="aiReplyLanguage">AI Reply Language</label>
@@ -836,6 +838,11 @@
     </div>
     <p id="klErr" class="kl-err"></p>
   </div>
+  <div id="aiSearchBar" class="ai-searchbar" hidden>
+    <input type="search" id="aiSearchIn" data-i18n-ph="aiSearchPh" placeholder="চ্যাটে খুঁজো…">
+    <span id="aiSearchCnt" data-no-i18n></span>
+  </div>
+  <div id="aiSavedPanel" class="ai-saved" hidden></div>
   <div id="aiMsgs"></div>
   <div class="ai-chips" id="aiChips"></div>
   <div class="ai-genbar">
@@ -848,12 +855,25 @@
   <div id="aiToolsBar" class="ai-tools">
     <button class="ai-tool" id="aiNewChat" title="New chat" data-i18n-title="aiNewChat">🆕 <span data-i18n="aiNewChatW">নতুন</span></button>
     <button class="ai-tool" id="aiExport" title="Export chat" data-i18n-title="aiExport">⬇️ <span data-i18n="aiExportW">সেভ</span></button>
+    <button class="ai-tool" id="aiFindBtn" title="Search this chat" data-i18n-title="aiSearchTitle">🔍</button>
     <button class="ai-tool" id="aiToneBtn" title="Answer style" data-i18n-title="aiToneTitle">🎭 <span id="aiToneW" data-i18n="toneNormal">স্বাভাবিক</span></button>
+    <button class="ai-tool" id="aiQuizBtn" title="Quiz me" data-i18n-title="aiQuizTitle">🎯 <span data-i18n="aiQuizW">কুইজ</span></button>
+    <button class="ai-tool" id="aiSavedBtn" title="Saved answers" data-i18n-title="aiSavedTitle">📚 <span data-i18n="aiSavedW">সেভড</span></button>
+    <button class="ai-tool" id="aiVoiceBtn" title="Hands-free voice chat" data-i18n-title="aiVoiceChatTitle">🎧 <span data-i18n="aiVoiceChatW">ভয়েস</span></button>
     <button class="ai-tool" id="aiBigBtn" title="Bigger chat" data-i18n-title="aiBigTitle">⤢ <span data-i18n="aiBigW">বড়</span></button>
     <span class="ai-tool-spacer"></span>
     <button class="ai-tool" id="aiStop" title="Stop" data-i18n-title="aiStop" hidden>⏹ <span data-i18n="aiStopW">থামাও</span></button>
   </div>
+  <div id="aiAttachWrap" class="ai-attach" hidden>
+    <div class="ai-attach-chip">
+      <img id="aiAttachImg" alt="attachment">
+      <span id="aiAttachName" data-no-i18n></span>
+      <button id="aiAttachX" aria-label="remove" data-i18n-aria="aiRemove">✕</button>
+    </div>
+  </div>
   <div class="ai-input">
+    <button class="ai-mic" id="aiAttachBtn" title="Photo / PDF" data-i18n-title="aiAttach" aria-label="attach">📎</button>
+    <input type="file" id="aiFile" accept="image/*,application/pdf,.pdf" hidden>
     <textarea id="aiText" rows="1" data-i18n-ph="aiPlaceholder" placeholder="যেকোনো কিছু জিজ্ঞেস করুন..."></textarea>
     <button class="ai-mic" id="aiMic" title="Voice input" data-i18n-title="voiceInput" data-i18n-aria="voiceInput">🎙️</button>
     <button class="ai-send" id="aiSend"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
@@ -927,6 +947,7 @@ const DEFAULT_STATE = {
   streamReplies: true,
   aiTone: "normal",
   aiBig: false,
+  proxyVoice: true,
   reduceMotion: false,
   themePreset: "midnight",
   extraLang: "",
@@ -1143,6 +1164,7 @@ function t(key){
   return bn !== undefined ? bn : key;
 }
 function applyLang(){
+  if(typeof paintTone === "function") { try{ paintTone(); paintBig(); }catch(e){} }
   const L = lang();
   document.documentElement.lang = L;
   const cur = dict()[L] || {};
@@ -1928,6 +1950,8 @@ bindText("inAvatar", null, v => { state.avatarEmoji = v; renderIdentity(); });
   bindText(id, null, v => { state.socials[k] = v; renderSocials(); });
 });
 bindText("inAiEndpoint", null, v => { state.ai.endpoint = v; setAiStatus("idle"); });
+$("inAiProxyVoice").checked = state.proxyVoice !== false;
+$("inAiProxyVoice").onchange = e => { state.proxyVoice = e.target.checked; saveState(); };
 bindText("inAiModel", null, v => { state.ai.model = v; setAiStatus("idle"); });
 /* the key field goes straight into the session vault — deliberately NOT into state */
 $("inAiKey").addEventListener("input", e => {
@@ -2141,6 +2165,23 @@ If the user asks you to "make/draw/generate an image", "make a video", "create m
 3. Tell them to press the 🖼️ Image / 🎬 Video / 🎵 Music button in the chat bar (or the 🎨 Studio button on the page).
 4. NEVER say you cannot generate media — you can, through the Studio.
 
+## EMBED A WORKING TOOL INSIDE YOUR ANSWER
+You can put a live calculator into your reply by writing a marker on its own line:
+  [[tool:<id>]]
+  [[tool:<id> <value1> <value2> <value3>]]
+The website replaces the marker with the real tool, prefilled with your values.
+Tool ids: zakat, fitrah, interest, dps, loan2, emi, tip, discount, taxbd, bmi, weight, calorie,
+unit2, land, gold, fuel, fuel2, speed, ratio, gcdlcm, prime, factors, fib, table, grade, cgpa,
+attendance, caesar, vigenere, morse, roman, hexbin, timezone, countdown2, age2, weeknum, clock,
+savegoal, emergency, netpay, salary, shoe, shirt.
+Use it when a calculation is involved — answer in words AND drop the marker so they can change the numbers.
+
+## IF A PHOTO IS ATTACHED
+- Read the text/number/diagram in it, then answer. Say what you can see in one line first.
+- If it is a question from a book, solve it and show the steps.
+- Bangla handwriting, exam papers, receipts, medicine strips, forms — all fine.
+- If the photo is unreadable, say exactly what is unclear.
+
 ## THE SITE HAS 100 BUILT-IN TOOLS (all in the browser, off the 🧰 icon)
 When a question can be answered by a tool, do the maths yourself AND tell them the tool name so they can re-check.
 Useful ones: ${(typeof TOOL_LIST2 !== "undefined" ? TOOL_LIST2.slice(0, 60).map(x => t(x.k1)).join(" · ") : "tools")}
@@ -2182,10 +2223,19 @@ function aiBrain(q){
   if(has("name")) return `My owner's name is ${name}! 😊`;
   return `Hmm, I'm not sure about that 🤔 But I can help with:\n• ${name}'s skills\n• Projects\n• Contact info\n• Hiring ${name}\nTry one of those!`;
 }
+/* any endpoint that is not one of the well-known public APIs is treated as a
+   user-owned proxy (Cloudflare Worker). Proxies get the token in a header that is
+   NEVER logged, and never see the real Gemini key. */
+function isProxyEp(ep){
+  const e = String(ep || "");
+  if(!e) return false;
+  return !/generativelanguage\.googleapis\.com|text\.pollinations\.ai|image\.pollinations\.ai|api\.openai\.com/i.test(e);
+}
 function aiHeaders(cfg){
   const h = { "Content-Type":"application/json" };
   if(cfg.apiKey){
-    h["Authorization"] = "Bearer " + cfg.apiKey;
+    if(isProxyEp(cfg.endpoint)) h["x-sani-token"] = cfg.apiKey;
+    else h["Authorization"] = "Bearer " + cfg.apiKey;
     if(cfg.endpoint && cfg.endpoint.indexOf("generativelanguage.googleapis.com") > -1) h["x-goog-api-key"] = cfg.apiKey;
   }
   return h;
@@ -2200,6 +2250,85 @@ function scrubKeys(s){
 function prettyErr(m){ return scrubKeys(m); }
 /* #10 — streaming: yield tokens as they arrive (OpenAI-compatible SSE).
    Any problem -> throw, and the caller falls back to the normal non-streaming call. */
+/* ---------- vision: one photo (or a PDF page) can be attached to a question ---------- */
+let aiAttach = null;         /* { name, dataUrl, kind:"image"|"pdf", text } */
+const AI_ATTACH_MAX = 1400;  /* longest edge in px — keeps the base64 payload small */
+function aiAttachClear(){
+  aiAttach = null;
+  const w = $("aiAttachWrap"); if(w) w.hidden = true;
+  const i = $("aiAttachImg"); if(i) i.removeAttribute("src");
+  const f = $("aiFile"); if(f) f.value = "";
+}
+function aiUserContent(q){
+  if(!aiAttach) return scrubKeys(q);
+  if(aiAttach.kind === "image"){
+    return [
+      { type:"text", text: scrubKeys(q) || t("aiLookAtPhoto") },
+      { type:"image_url", image_url:{ url: aiAttach.dataUrl } }
+    ];
+  }
+  /* a PDF (or any unreadable file) is sent as extracted text, not as an image */
+  return scrubKeys(q + "\n\n--- " + aiAttach.name + " ---\n" + (aiAttach.text || ""));
+}
+async function aiHandleFile(file){
+  if(!file) return;
+  const isImg = /^image\//.test(file.type);
+  const isPdf = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name);
+  if(!isImg && !isPdf) return toast(t("aiBadFile"));
+  if(file.size > 12 * 1024 * 1024) return toast(t("aiBigFile"));
+  if(isPdf){ await aiReadPdf(file); return; }
+  const dataUrl = await new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(String(fr.result));
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+  const small = await aiShrink(dataUrl);
+  aiAttach = { name: file.name, dataUrl: small, kind: "image" };
+  paintAttach();
+}
+function aiShrink(dataUrl){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, AI_ATTACH_MAX / Math.max(img.width, img.height));
+      const cvs = document.createElement("canvas");
+      cvs.width = Math.round(img.width * scale);
+      cvs.height = Math.round(img.height * scale);
+      const ctx = cvs.getContext("2d");
+      if(!ctx) return res(dataUrl);
+      ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+      try{ res(cvs.toDataURL("image/jpeg", 0.82)); }catch(e){ res(dataUrl); }
+    };
+    img.onerror = () => res(dataUrl);
+    img.src = dataUrl;
+  });
+}
+/* tiny PDF text extractor: reads uncompressed text operators, enough for slides/notes */
+async function aiReadPdf(file){
+  try{
+    const buf = new Uint8Array(await file.arrayBuffer());
+    let txt = "";
+    const latin = new TextDecoder("latin1").decode(buf);
+    const chunks = latin.match(/BT[\s\S]{0,4000}?ET/g) || [];
+    chunks.forEach(c => {
+      (c.match(/\(([^()\\]{2,})\)/g) || []).forEach(m => { txt += m.slice(1, -1) + " "; });
+    });
+    txt = txt.replace(/\\[nrt]/g, " ").replace(/\s+/g, " ").trim();
+    if(txt.length < 20) return toast(t("aiPdfScanned"));
+    aiAttach = { name: file.name, kind: "pdf", text: txt.slice(0, 6000) };
+    paintAttach();
+  }catch(e){ toast(t("aiPdfFail")); }
+}
+function paintAttach(){
+  if(!aiAttach) return aiAttachClear();
+  if($("aiAttachWrap")) $("aiAttachWrap").hidden = false;
+  if($("aiAttachName")) $("aiAttachName").textContent = (aiAttach.kind === "pdf" ? "📄 " : "🖼️ ") + aiAttach.name;
+  if($("aiAttachImg")){
+    if(aiAttach.dataUrl) $("aiAttachImg").src = aiAttach.dataUrl;
+    else $("aiAttachImg").removeAttribute("src");
+  }
+}
 let aiAbort = null;          /* AbortController for the request in flight */
 function aiAbortNow(){
   if(aiAbort){ try{ aiAbort.abort(); }catch(e){} aiAbort = null; return true; }
@@ -2261,7 +2390,7 @@ async function aiCallApi(q, cfg, sysPrompt){
     signal: aiAbort.signal,
     body: JSON.stringify({
       model: cfg.model || "openai-fast",
-      messages:[{role:"system", content: sys}, ...hist, {role:"user", content: scrubKeys(q)}],
+      messages:[{role:"system", content: sys}, ...hist, {role:"user", content: aiUserContent(q)}],
       temperature: aiTemp(), max_tokens: aiMaxTokens()
     })
   });
@@ -2313,10 +2442,14 @@ function setAiStatus(mode, detail){
 function aiEndpoints(cfg){
   const list = [];
   if(isDeadKey(sharedKey)) sharedKey = "";
+  const proxy = isProxyEp(cfg.endpoint);
+  const ownKey0 = aiKeyOf(cfg);
+  /* a configured proxy is the best option: the real key never reaches the browser */
+  if(proxy && ownKey0) list.push({ endpoint: cfg.endpoint, apiKey: ownKey0, model: cfg.model || GEMINI_MODEL, via:"proxy" });
   if(sharedKey) list.push({ endpoint: GEMINI_EP, apiKey: sharedKey, model: GEMINI_MODEL, via:"shared" });
   const ownKey = aiKeyOf(cfg);
   const google = /generativelanguage\.googleapis\.com/i.test(cfg.endpoint || "");
-  if(ownKey) list.push({ endpoint: google ? cfg.endpoint : GEMINI_EP, apiKey: ownKey, model: google ? (cfg.model || GEMINI_MODEL) : GEMINI_MODEL, via:"own" });
+  if(ownKey && !proxy) list.push({ endpoint: google ? cfg.endpoint : GEMINI_EP, apiKey: ownKey, model: google ? (cfg.model || GEMINI_MODEL) : GEMINI_MODEL, via:"own" });
   list.push({ endpoint: FREE_AI.endpoint, apiKey: "", model: FREE_AI.model, via:"free" });
   return list;
 }
@@ -2377,6 +2510,8 @@ function mdRender(text){
   t = t.replace(/^\s*(\d{1,2})[.)]\s+(.+)$/gm, "<li>$2</li>");
   t = t.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, m => "<ul class=\"ai-list\">" + m + "</ul>");
   t = t.replace(/^#{1,4}\s*(.+)$/gm, "<strong class=\"ai-h\">$1</strong>");
+  t = t.replace(AI_TOOL_RE, (m, id, args) =>
+    '<div class="ai-tool-slot" data-tool-embed="' + esc(String(id).toLowerCase()) + '" data-prefill="' + esc((args || "").trim()) + '"></div>');
   t = t.replace(/\n/g, "<br>");
   /* put the code blocks back */
   t = t.replace(/\u0000CODE(\d+)\u0000/g, (m, i) => {
@@ -2386,6 +2521,34 @@ function mdRender(text){
       esc(b.code) + '">' + esc(b.code) + "</pre></div>";
   });
   return t;
+}
+/* ---------- answers can embed a working tool ----------
+   The model writes [[tool:zakat]] (or [[tool:emi 3000000 9 20]]) and we mount the
+   real calculator inside the bubble instead of printing an id nobody understands. */
+const AI_TOOL_RE = /\[\[tool:([a-z0-9_]+)((?:\s+[\w.,-]+){0,3})\]\]/gi;
+function aiMountTools(root){
+  if(!root) return;
+  [...root.querySelectorAll("[data-tool-embed]")].forEach(box => {
+    const id = box.dataset.toolEmbed;
+    const spec = (typeof TOOL_SPECS !== "undefined" ? TOOL_SPECS.find(x => x.id === id) : null);
+    if(!spec) return;
+    const big = document.createElement("div");
+    big.className = "ai-tool-card";
+    big.innerHTML = '<div class="ai-tool-head"><span>' + esc(spec.ic + " " + t(spec.n)) + '</span>' +
+      '<button class="ai-tool-open" data-open-tool="' + esc(id) + '">⤢</button></div><div class="ai-tool-body"></div>';
+    const pre = box.dataset.prefill;     /* read the prefill before the slot is replaced */
+    box.replaceWith(big);
+    const body = big.querySelector(".ai-tool-body");
+    try{ buildToolBody(spec, body); }catch(e){ body.textContent = "⚠️ " + e.message; }
+    if(pre){
+      const vals = pre.trim().split(/\s+/);
+      const ins = [...body.querySelectorAll("[data-in]")];
+      vals.forEach((v, i) => { if(ins[i] && v){ ins[i].value = v; ins[i].dispatchEvent(new Event("input")); } });
+    }
+    const open = big.querySelector("[data-open-tool]");
+    if(open) open.onclick = () => { closeTool(); openTool(id); };
+    return big;
+  });
 }
 /* copy buttons inside rendered answers */
 document.addEventListener("click", e => {
@@ -2403,6 +2566,7 @@ function addMsg(text, who){
   div.className = "msg " + who;
   div.dataset.raw = String(text || "");
   div.innerHTML = who === "ai" ? mdRender(text) : esc(text).replace(/\n/g, "<br>");
+  if(who === "ai") aiMountTools(div);
   $aiMsgs.appendChild(div);
   if(who === "ai") addMsgActs(div);
   $aiMsgs.scrollTop = $aiMsgs.scrollHeight;
@@ -2415,11 +2579,20 @@ function addMsgActs(bubble){
   row.innerHTML = '<button data-mact="copy" data-i18n-title="aiCopy" title="Copy">⧉</button>' +
                   '<button data-mact="speak" data-i18n-title="aiSpeak" title="Speak">🔊</button>' +
                   '<button data-mact="regen" data-i18n-title="aiRegen" title="Regenerate">🔄</button>' +
-                  '<button data-mact="good" data-i18n-title="aiGood" title="Good answer">👍</button>';
+                  '<button data-mact="good" data-i18n-title="aiGood" title="Good answer">👍</button>' +
+                  '<button data-mact="save" data-i18n-title="aiBookmark" title="Save">🔖</button>';
   row.querySelectorAll("[data-mact]").forEach(b => b.onclick = async () => {
     const act = b.dataset.mact;
     if(act === "copy"){ copyText(bubble.dataset.raw || bubble.textContent); b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 1400); return; }
     if(act === "speak"){ speak(bubble.dataset.raw || bubble.textContent); return; }
+    if(act === "save"){
+      const qq = bubble.previousElementSibling && bubble.previousElementSibling.dataset.raw
+        ? bubble.previousElementSibling.dataset.raw
+        : (bubble.dataset.raw || "").slice(0, 300);
+      b.classList.toggle("ok", toggleSaved(String(qq).slice(0, 400)));
+      toast(t("aiBookmarked"));
+      return;
+    }
     if(act === "good"){
       try{ const v = JSON.parse(localStorage.getItem("sani_fb") || "[]"); v.push({ v:"up", q:(bubble.dataset.raw||"").slice(0,120), at:Date.now() }); localStorage.setItem("sani_fb", JSON.stringify(v.slice(-200))); }catch(e){}
       b.classList.add("ok"); toast(t("aiThanksFB")); return;
@@ -2428,6 +2601,94 @@ function addMsgActs(bubble){
   });
   bubble.insertAdjacentElement("afterend", row);
   return row;
+}
+/* ---------- 🎯 quiz mode: the AI writes questions, we mark them instantly ----------
+   Questions come back as:  Q: ...  A: 1  B: 2  C: 3  D: 4  ANS: B  WHY: ...  */
+let aiQuizTopic = "";
+let aiQuizPending = null;   /* set while a quiz request is queued */
+function aiQuizPrompt(topic){
+  return "You are an exam setter. Topic: " + topic + ". Write exactly 5 multiple-choice questions, " +
+    "Bangla or English to match the topic. Use EXACTLY this plain format, one question per block, no extra text:\n" +
+    "Q: <question>\nA: <option>\nB: <option>\nC: <option>\nD: <option>\nANS: <A|B|C|D>\nWHY: <one line why>\n---";
+}
+function aiParseQuiz(text){
+  const out = [];
+  String(text || "").split(/\n\s*---+\s*\n|\n(?=Q[:.])/i).forEach(chunk => {
+    const q = /Q[:.]\s*(.+)/i.exec(chunk);
+    if(!q) return;
+    const opts = {};
+    ["A", "B", "C", "D"].forEach(k => {
+      const m = new RegExp("^\\s*" + k + "[:.)]\\s*(.+)$", "im").exec(chunk);
+      if(m) opts[k] = m[1].trim();
+    });
+    const ans = /ANS(?:WER)?[:.]\s*([ABCD])/i.exec(chunk);
+    if(!ans || Object.keys(opts).length < 2) return;
+    const why = /WHY[:.]\s*(.+)/i.exec(chunk);
+    out.push({ q: q[1].trim(), opts, ans: ans[1].toUpperCase(), why: why ? why[1].trim() : "" });
+  });
+  return out.slice(0, 6);
+}
+/* offline fallback so the quiz works even with no model at all */
+function aiLocalQuiz(topic){
+  const tn = topic || "general";
+  const bank = [
+    { q:"2 + 2 × 2 = ?", opts:{ A:"8", B:"6", C:"4", D:"2" }, ans:"B", why:"× আগে: 2 + 4 = 6" },
+    { q:"বাংলাদেশের রাজধানী কোনটি?", opts:{ A:"চট্টগ্রাম", B:"ঢাকা", C:"খুলনা", D:"সিলেট" }, ans:"B", why:"ঢাকা বাংলাদেশের রাজধানী" },
+    { q:"HTML-এ হেডিং ট্যাগ কোনটা?", opts:{ A:"<p>", B:"<h1>", C:"<div>", D:"<span>" }, ans:"B", why:"<h1> সবচেয়ে বড় হেডিং" },
+    { q:"১ কিলোমিটার = কত মিটার?", opts:{ A:"100", B:"1000", C:"10", D:"10000" }, ans:"B", why:"কিলো = ১০০০" },
+    { q:"পানির রাসায়নিক সংকেত?", opts:{ A:"CO2", B:"H2O", C:"O2", D:"NaCl" }, ans:"B", why:"দুই হাইড্রোজেন + এক অক্সিজেন" }
+  ];
+  return bank.map(x => ({ ...x }));
+}
+function aiStartQuiz(topic){
+  aiQuizTopic = topic || "";
+  aiQuizPending = topic || "";
+  $("aiQuizBtn").classList.add("on");
+  aiSendMsg(t("aiQuizAsk").replace("{topic}", topic || t("aiQuizAny")));
+}
+async function aiRenderQuiz(topic){
+  toast(t("aiQuizGen"));
+  let qs = [];
+  const prompt = aiQuizPrompt(topic || "general knowledge");
+  try{
+    for(const c of aiEndpoints(state.ai || {})){
+      try{
+        const raw = await aiCallApi(prompt, c, prompt);
+        qs = aiParseQuiz(raw);
+        if(qs.length) break;
+      }catch(e){}
+    }
+  }catch(e){ qs = []; }
+  if(!qs.length) qs = aiLocalQuiz(topic);
+  const box = document.createElement("div");
+  box.className = "msg ai quiz-card";
+  box.innerHTML = '<div class="quiz-head">🎯 ' + esc(t("aiQuizTitle")) + (topic ? " · " + esc(topic) : "") + "</div>" +
+    qs.map((qq, qi) => '<div class="quiz-q" data-q="' + qi + '"><p><b>' + (qi + 1) + ".</b> " + esc(qq.q) + "</p>" +
+      Object.entries(qq.opts).map(([k, v]) => '<button class="quiz-opt" data-k="' + k + '"><b>' + k + "</b> " + esc(v) + "</button>").join("") +
+      '<p class="quiz-why" hidden>' + esc(qq.why || "") + "</p></div>").join("") +
+    '<div class="quiz-score">' + esc(t("aiQuizScore")) + ": <b id='qs'>0/" + qs.length + "</b></div>";
+  $aiMsgs.appendChild(box);
+  aiHistory.push({ role:"assistant", content:"🎯 Quiz: " + (topic || "") });
+  saveChat();
+  let score = 0, done = 0;
+  box.querySelectorAll(".quiz-q").forEach(qEl => {
+    const qi = +qEl.dataset.q, qq = qs[qi];
+    qEl.querySelectorAll(".quiz-opt").forEach(b => b.onclick = () => {
+      if(qEl.dataset.answered) return;
+      qEl.dataset.answered = "1"; done++;
+      qEl.querySelectorAll(".quiz-opt").forEach(x => {
+        x.disabled = true;
+        if(x.dataset.k === qq.ans) x.classList.add("right");
+        else if(x === b) x.classList.add("wrong");
+      });
+      if(b.dataset.k === qq.ans) score++;
+      const why = qEl.querySelector(".quiz-why");
+      if(why) why.hidden = false;
+      const sc = box.querySelector("#qs"); if(sc) sc.textContent = score + "/" + qs.length;
+      if(done === qs.length) setTimeout(() => toast("🎉 " + score + "/" + qs.length), 300);
+    });
+  });
+  $aiMsgs.scrollTop = $aiMsgs.scrollHeight;
 }
 /* ask the model again for a different answer to the same question */
 let aiBusyNow = false;
@@ -2446,6 +2707,7 @@ async function regenerate(bubble){
     const reply = await aiGetReply(question, partial => { bubble.innerHTML = mdRender(partial); $aiMsgs.scrollTop = $aiMsgs.scrollHeight; });
     bubble.dataset.raw = reply;
     bubble.innerHTML = mdRender(reply);
+    aiMountTools(bubble);
     if(next && next.classList.contains("msg-acts")) next.remove();
     addMsgActs(bubble);
     aiHistory.push({ role:"assistant", content: reply });
@@ -2466,6 +2728,7 @@ async function typeOut(el, text){
     await new Promise(r => setTimeout(r, 12));
   }
   el.innerHTML = full;
+  aiMountTools(el);
 }
 /* ================= SCROLL UX (#4 #7) ================= */
 (function initScrollUX(){
@@ -2545,12 +2808,27 @@ async function secretCommand(text){
 }
 async function aiSendMsg(text){
   text = (text !== undefined ? text : $("aiText").value).trim();
-  if(!text || aiBusy) return;
+  if((!text && !aiAttach) || aiBusy) return;
+  if(!text && aiAttach) text = t("aiAskAboutAttach");
+  const attachSent = aiAttach;
   $("aiText").value = "";
-  if(await secretCommand(text)) return;
+  if(!attachSent && await secretCommand(text)) return;
   addMsg(text, "user");
+  const lastUserBubble = $aiMsgs.querySelector(".msg.user:last-of-type");
+  if(lastUserBubble && aiAttach && aiAttach.kind === "image"){
+    const im = document.createElement("img");
+    im.src = aiAttach.dataUrl; im.className = "ai-attach-in";
+    lastUserBubble.appendChild(im);
+  }
   lastUserText = text;
   aiHistory.push({role:"user", content:text});
+  if(aiQuizPending){
+    /* this "message" is the quiz request — render the quiz card instead of a normal reply */
+    const topic = aiQuizPending === true ? "" : aiQuizPending;
+    aiQuizPending = null;
+    await aiRenderQuiz(topic);
+    return;
+  }
   aiBusy = true;
   if($("aiStop")) $("aiStop").hidden = false;
   if(innerWidth <= 768) $("aiChips").classList.add("hide");
@@ -2586,6 +2864,7 @@ async function aiSendMsg(text){
     return;
   }
   if($("aiStop")) $("aiStop").hidden = true;
+  aiAttachClear();
   if(!reply){
     typing.remove();
     const err = document.createElement("div");
@@ -2604,12 +2883,48 @@ async function aiSendMsg(text){
   aiHistory.push({role:"assistant", content:reply});
   bubble.dataset.raw = reply;
   if(!bubble.textContent.trim()){ try{ await typeOut(bubble, reply); }catch(e){ bubble.innerHTML = mdRender(reply); } }
-  else bubble.innerHTML = mdRender(reply);
+  else { bubble.innerHTML = mdRender(reply); aiMountTools(bubble); }
   addMsgActs(bubble);
   try{ bubble.scrollIntoView({ block:"nearest" }); }catch(e){}
   if(state.ai && state.ai.voice) speak(reply);
+  if(aiVoiceLoop){
+    /* hands-free: wait for TTS to finish (or 4s) then listen again */
+    const again = () => setTimeout(() => { if(aiVoiceLoop){ aiBusy = false; aiListenOnce(); } }, 500);
+    try{
+      const u = new SpeechSynthesisUtterance("");   /* probe */
+      u.onend = again;
+      setTimeout(again, 4000);
+    }catch(e){ again(); }
+  }
   saveChat();
   aiBusy = false;
+}
+/* proxy TTS: when a proxy endpoint is configured we ask the Worker for a natural voice
+   instead of the robot browser voice. Falls back to speechSynthesis on any error. */
+let proxyTtsAudio = null;
+function proxyTtsUrl(){
+  const cfg = state.ai || {};
+  if(!isProxyEp(cfg.endpoint)) return null;
+  const token = aiKeyOf(cfg);
+  if(!token) return null;
+  return String(cfg.endpoint).replace(/\/ai\/?$/, "") + "/tts";
+}
+function speakProxy(text){
+  const url = proxyTtsUrl();
+  if(!url) return false;
+  try{ if(proxyTtsAudio){ proxyTtsAudio.pause(); proxyTtsAudio = null; } }catch(e){}
+  fetch(url, {
+    method:"POST",
+    headers: { "Content-Type":"application/json", "x-sani-token": aiKeyOf(state.ai || {}) },
+    body: JSON.stringify({ text: String(text).replace(/[#*`_>\[\]]/g, " ").slice(0, 900) })
+  }).then(r => {
+    if(!r.ok) throw new Error("tts " + r.status);
+    return r.blob();
+  }).then(blob => {
+    proxyTtsAudio = new Audio(URL.createObjectURL(blob));
+    proxyTtsAudio.play().catch(() => speakTextBrowser(text));
+  }).catch(() => speakTextBrowser(text));
+  return true;
 }
 let ttsVoice = null;
 function pickVoice(){
@@ -2622,6 +2937,10 @@ function pickVoice(){
 if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 let lastUserText = "";
 function speak(text){
+  if(state.proxyVoice !== false && speakProxy(text)) return;
+  speakTextBrowser(text);
+}
+function speakTextBrowser(text){
   if(!("speechSynthesis" in window)) return;
   try{
     speechSynthesis.cancel();
@@ -2641,9 +2960,21 @@ let recog = null, recActive = false;
 if(SRok){
   recog = new SRok();
   recog.interimResults = false; recog.maxAlternatives = 1;
-  recog.onresult = e => { const txt = e.results[0][0].transcript; $("aiText").value = txt; aiSendMsg(txt); };
-  recog.onend = () => { recActive = false; $("aiMic").classList.remove("rec"); };
-  recog.onerror = () => { recActive = false; $("aiMic").classList.remove("rec"); toast("🎙️ Mic error — permission dao"); };
+  recog.onresult = e => {
+    const txt = e.results[0][0].transcript;
+    $("aiText").value = txt;
+    aiSendMsg(txt);
+  };
+  recog.onend = () => {
+    recActive = false; $("aiMic").classList.remove("rec");
+    /* hands-free mode: if nothing was heard, just listen again (no reply = no loop break) */
+    if(aiVoiceLoop && !aiBusy) setTimeout(() => aiListenOnce(), 700);
+  };
+  recog.onerror = (e) => {
+    recActive = false; $("aiMic").classList.remove("rec");
+    if(aiVoiceLoop && e && /not-allowed|service-not-allowed/.test(e.error || "")){ aiVoiceStop(); toast(t("aiMicDenied")); return; }
+    toast("🎙️ Mic error — permission dao");
+  };
 }
 $("aiMic").onclick = () => {
   if(!recog) return toast("⚠️ Ei browser e voice input nei (Chrome try koro)");
@@ -2994,6 +3325,106 @@ function aiExport(){
   }catch(e){ toast("⚠️ " + prettyErr(e.message)); }
 }
 if($("aiExport")) $("aiExport").onclick = aiExport;
+
+/* ---------- 📚 saved answers (bookmarks) ---------- */
+const SAVED_KEY = "sani_saved_answers_v1";
+function savedList(){ try{ const a = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function savedSet(list){ try{ localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(-80))); }catch(e){} }
+function isSaved(txt){ return savedList().some(x => x.q === txt); }
+function toggleSaved(txt){
+  const list = savedList();
+  const i = list.findIndex(x => x.q === txt);
+  if(i > -1){ list.splice(i, 1); }
+  else list.push({ q: txt, at: Date.now() });
+  savedSet(list);
+  paintSavedPanel();
+  return i < 0;
+}
+function paintSavedPanel(){
+  const pnl = $("aiSavedPanel"); if(!pnl) return;
+  const list = savedList().slice().reverse();
+  if(!list.length){ pnl.innerHTML = '<p class="ai-empty">' + esc(t("aiSavedEmpty")) + "</p>"; return; }
+  pnl.innerHTML = '<div class="ai-saved-head">📚 ' + esc(t("aiSavedTitle")) +
+    '<button class="ai-saved-x" id="aiSavedClose">✕</button></div>' +
+    list.map((x, i) => '<div class="ai-saved-item"><button class="ai-saved-go" data-saved="' + i + '">' +
+      esc(String(x.q || "").replace(/\s+/g, " ").slice(0, 120)) + "</button>" +
+      '<button class="ai-saved-del" data-saved-del="' + i + '" title="' + esc(t("aiDelete")) + '">🗑️</button></div>').join("");
+  const close = pnl.querySelector("#aiSavedClose"); if(close) close.onclick = () => { pnl.hidden = true; };
+  pnl.querySelectorAll("[data-saved]").forEach(b => b.onclick = () => {
+    const item = list[+b.dataset.saved];
+    pnl.hidden = true;
+    if(item) aiSendMsg(item.q);
+  });
+  pnl.querySelectorAll("[data-saved-del]").forEach(b => b.onclick = () => {
+    const item = list[+b.dataset.savedDel];
+    if(item){ const all = savedList(); const k = all.findIndex(x => x.q === item.q); if(k > -1) all.splice(k, 1); savedSet(all); }
+    paintSavedPanel();
+  });
+}
+if($("aiSavedBtn")) $("aiSavedBtn").onclick = () => {
+  const pnl = $("aiSavedPanel");
+  if(!pnl) return;
+  pnl.hidden = !pnl.hidden;
+  if(!pnl.hidden) paintSavedPanel();
+};
+
+/* ---------- 🔍 search inside this chat ---------- */
+function aiFilterMsgs(q){
+  const term = String(q || "").trim().toLowerCase();
+  const all = [...$aiMsgs.querySelectorAll(".msg")];
+  let hits = 0;
+  all.forEach(m => {
+    const hit = !!term && (m.textContent || "").toLowerCase().includes(term);
+    m.classList.toggle("dim", !!term && !hit);
+    m.classList.toggle("hit", hit);
+    if(hit) hits++;
+  });
+  if($("aiSearchCnt")) $("aiSearchCnt").textContent = term ? bnDigits(hits) : "";
+  return hits;
+}
+if($("aiFindBtn")) $("aiFindBtn").onclick = () => {
+  const bar = $("aiSearchBar");
+  if(!bar) return;
+  bar.hidden = !bar.hidden;
+  if(!bar.hidden && $("aiSearchIn")) { $("aiSearchIn").focus(); }
+  else { if($("aiSearchIn")) $("aiSearchIn").value = ""; aiFilterMsgs(""); }
+};
+if($("aiSearchIn")) $("aiSearchIn").oninput = () => aiFilterMsgs($("aiSearchIn").value);
+
+/* ---------- 🎧 hands-free voice chat (speak → AI → speaks back → listen again) ---------- */
+let aiVoiceLoop = false;
+function aiVoiceLoopPaint(){
+  if($("aiVoiceBtn")) $("aiVoiceBtn").classList.toggle("on", aiVoiceLoop);
+  if($("aiMic")) $("aiMic").classList.toggle("loop", aiVoiceLoop);
+}
+function aiVoiceStop(){
+  aiVoiceLoop = false; aiVoiceLoopPaint();
+  try{ if(recog) recog.stop(); }catch(e){}
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+}
+function aiVoiceStart(){
+  if(!SRok) return toast(t("aiNoSpeech"));
+  aiVoiceLoop = true; aiVoiceLoopPaint();
+  toast(t("aiVoiceOn"));
+  aiListenOnce();
+}
+function aiListenOnce(){
+  if(!aiVoiceLoop || !recog) return;
+  try{
+    recog.lang = (state.ai && state.ai.lang === "en") ? "en-US" : "bn-BD";
+    recog.start();
+    recActive = true;
+    if($("aiMic")) $("aiMic").classList.add("rec");
+  }catch(e){}
+}
+if($("aiVoiceBtn")) $("aiVoiceBtn").onclick = () => { aiVoiceLoop ? aiVoiceStop() : aiVoiceStart(); };
+if($("aiAttachBtn")) $("aiAttachBtn").onclick = () => { if($("aiFile")) $("aiFile").click(); };
+if($("aiFile")) $("aiFile").onchange = e => { const f = e.target.files && e.target.files[0]; aiHandleFile(f); };
+if($("aiAttachX")) $("aiAttachX").onclick = () => aiAttachClear();
+if($("aiQuizBtn")) $("aiQuizBtn").onclick = () => {
+  const topic = (lastUserText || "").slice(0, 60);
+  aiStartQuiz(/\?|কি|কী|how|what|why/i.test(topic) ? "" : topic);
+};
 function paintBig(){
   const on = !!state.aiBig;
   if($("aiChat")) $("aiChat").classList.toggle("ai-big", on);
@@ -3001,6 +3432,19 @@ function paintBig(){
 }
 if($("aiBigBtn")) $("aiBigBtn").onclick = () => { state.aiBig = !state.aiBig; saveState(); paintBig(); };
 paintTone(); paintBig();
+
+/* small introspection bridge — lets the test suite and the console poke at the
+   AI state without leaking anything secret (real keys never live here) */
+try{
+  window.__sani = {
+    get state(){ return state; },
+    set state(v){ state = v; },
+    get aiAttach(){ return aiAttach; },
+    set aiAttach(v){ aiAttach = v; paintAttach(); },
+    aiKeyOf, isProxyEp, proxyTtsUrl, aiUserContent, aiParseQuiz, aiLocalQuiz, aiQuizPrompt,
+    toggleSaved, savedList, aiEndpoints, speak, aiMountTools
+  };
+}catch(e){}
 function applyAiVisibility(){
   $("aiBtn").style.display = (state.ai && state.ai.enabled === false) ? "none" : "grid";
   if(state.ai && state.ai.enabled === false) $("aiChat").classList.remove("open");
@@ -3881,9 +4325,9 @@ function md5Hex(str){
   }).join("");
 }
 /* ---------- generic pane renderer ---------- */
-function buildToolBody(meta){
-  const box = $("tmDynamic");
-  if(!box) return;
+function buildToolBody(meta, target){
+  const box = target || $("tmDynamic");
+  if(!box || !meta) return;
   box.innerHTML = "";
   if(meta.kind === "text"){
     box.innerHTML = '<textarea id="tmText" rows="6" data-no-i18n placeholder="' + esc(t("t100e")) + '"></textarea>' +
@@ -4227,6 +4671,16 @@ function initTools(){
   if($("toolsBtn")) $("toolsBtn").onclick = () => { location.hash = "#tools"; };
   if($("toolSearch")) $("toolSearch").oninput = renderToolGrid;
   if($("tmClose")) $("tmClose").onclick = closeTool;
+  if($("tmAskAi")) $("tmAskAi").onclick = () => {
+    const known = TOOL_LIST2.find(x => x.id === curTool);
+    const name = known ? t(known.k1) : curTool;
+    /* pull whatever the user already typed in the pane so the question is concrete */
+    const vals = [...document.querySelectorAll(".tm-pane.active [data-in], .tm-pane.active input, .tm-pane.active textarea, .tm-pane.active select")]
+      .map(el => el.value).filter(v => v !== undefined && v !== "").slice(0, 3).join(", ");
+    closeTool();
+    $("aiChat").classList.add("open"); syncChatOpen();
+    aiSendMsg(t("aiAskToolMsg").replace("{tool}", name).replace("{vals}", vals ? " (" + vals + ")" : ""));
+  };
   if($("toolModal")) $("toolModal").addEventListener("click", e => { if(e.target.id === "toolModal") closeTool(); });
   addEventListener("keydown", e => { if(e.key === "Escape" && $("toolModal") && $("toolModal").classList.contains("open")) closeTool(); });
   /* password */
