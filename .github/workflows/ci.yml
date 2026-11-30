@@ -32,6 +32,9 @@ jobs:
       - name: Tools section (password / QR / units / bill split)
         run: node tests/tools.mjs
 
+      - name: AI chat upgrade (tone / markdown / actions / export)
+        run: node tests/ai.mjs
+
       - name: QR encoder against the qrcode library
         run: node tests/qr-check.mjs
 

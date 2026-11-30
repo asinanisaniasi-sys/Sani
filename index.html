@@ -641,6 +641,16 @@
       <div class="toggle" id="tgLiveVoice" style="margin-bottom:10px"><span data-i18n="realTimeVoiceGeminiLive">🎧 Real-time voice (Gemini Live) </span><span class="sw"></span></div>
       <div class="toggle" id="tgChatMem" style="margin-bottom:10px"><span data-i18n="chatMemoryRefreshErPorOThakbe">💾 Chat memory (refresh-er por o thakbe) </span><span class="sw"></span></div>
       <div class="toggle" id="tgStream" style="margin-bottom:10px"><span data-i18n="replyStreamingFastTypeOut">⚡ Reply streaming (fast type-out) </span><span class="sw"></span></div>
+      <div class="p-field"><label data-i18n="aiAnswerStyle">🎭 Answer style</label>
+        <select id="inAiTone">
+          <option data-i18n="toneNormal" value="normal">স্বাভাবিক</option>
+          <option data-i18n="toneTeacher" value="teacher">🎓 শিক্ষক</option>
+          <option data-i18n="toneSimple" value="simple">🧒 একদম সহজ</option>
+          <option data-i18n="toneExam" value="exam">📝 পরীক্ষার উত্তর</option>
+          <option data-i18n="toneCode" value="code">💻 কোড-কেন্দ্রিক</option>
+          <option data-i18n="toneShort" value="short">⚡ ছোট উত্তর</option>
+        </select>
+      </div>
       <p class="panel-note" id="aiTestOut" style="margin-bottom:10px"></p>
       <p class="panel-note"><span data-i18n="keyNote1">Default e</span> <b data-i18n="freeKeylessAI">free keyless AI</b> <span data-i18n="keyNote2">cholbe — kono key lagbe na 🤖. Nijer key dile setao use hobe — 🔒 key ta</span> <b data-i18n="shudhuEiTab">shudhu ei tab</b> <span data-i18n="keyNote3">e thake (sessionStorage), Download HTML / GitHub / share link e kothao jay na.</span></p>
     </div>
@@ -835,8 +845,16 @@
     <button class="gen-btn" id="genToggle" title="Show/hide quick buttons" data-i18n-title="genToggleTitle">✨ <span data-i18n="aiSuggest">সাজেশন</span></button>
     <button class="gen-btn" id="genClearBtn" title="Clear chat" data-i18n-title="genClearTitle" data-i18n-aria="genClearTitle">🗑️</button>
   </div>
+  <div id="aiToolsBar" class="ai-tools">
+    <button class="ai-tool" id="aiNewChat" title="New chat" data-i18n-title="aiNewChat">🆕 <span data-i18n="aiNewChatW">নতুন</span></button>
+    <button class="ai-tool" id="aiExport" title="Export chat" data-i18n-title="aiExport">⬇️ <span data-i18n="aiExportW">সেভ</span></button>
+    <button class="ai-tool" id="aiToneBtn" title="Answer style" data-i18n-title="aiToneTitle">🎭 <span id="aiToneW" data-i18n="toneNormal">স্বাভাবিক</span></button>
+    <button class="ai-tool" id="aiBigBtn" title="Bigger chat" data-i18n-title="aiBigTitle">⤢ <span data-i18n="aiBigW">বড়</span></button>
+    <span class="ai-tool-spacer"></span>
+    <button class="ai-tool" id="aiStop" title="Stop" data-i18n-title="aiStop" hidden>⏹ <span data-i18n="aiStopW">থামাও</span></button>
+  </div>
   <div class="ai-input">
-    <input type="text" id="aiText" data-i18n-ph="phPh2345" placeholder="যেকোনো কিছু জিজ্ঞেস করুন..." data-i18n-ph="aiPlaceholder">
+    <textarea id="aiText" rows="1" data-i18n-ph="aiPlaceholder" placeholder="যেকোনো কিছু জিজ্ঞেস করুন..."></textarea>
     <button class="ai-mic" id="aiMic" title="Voice input" data-i18n-title="voiceInput" data-i18n-aria="voiceInput">🎙️</button>
     <button class="ai-send" id="aiSend"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
   </div>
@@ -907,6 +925,8 @@ const DEFAULT_STATE = {
   palette: true,
   chatMemory: true,
   streamReplies: true,
+  aiTone: "normal",
+  aiBig: false,
   reduceMotion: false,
   themePreset: "midnight",
   extraLang: "",
@@ -2121,6 +2141,18 @@ If the user asks you to "make/draw/generate an image", "make a video", "create m
 3. Tell them to press the 🖼️ Image / 🎬 Video / 🎵 Music button in the chat bar (or the 🎨 Studio button on the page).
 4. NEVER say you cannot generate media — you can, through the Studio.
 
+## THE SITE HAS 100 BUILT-IN TOOLS (all in the browser, off the 🧰 icon)
+When a question can be answered by a tool, do the maths yourself AND tell them the tool name so they can re-check.
+Useful ones: ${(typeof TOOL_LIST2 !== "undefined" ? TOOL_LIST2.slice(0, 60).map(x => t(x.k1)).join(" · ") : "tools")}
+
+## ANSWER STYLE (current setting: ${(state.aiTone || "normal")})
+- normal → balanced teacher: short answer, then clear steps.
+- teacher → full classroom explanation: definition, 3-5 steps, 2 examples, a quick practice question at the end.
+- simple → talk to a 10-year-old: very short sentences, everyday analogies, no jargon (explain any hard word in brackets).
+- exam → model exam answer: write it exactly as a student should in an exam (points/numbered, concise, exam keywords), then a 1-line tip.
+- code → lead with a working code snippet, then a short explanation; use \`\`\`code blocks with the language name.
+- short → answer in 1-3 lines maximum, no extra talk.
+
 ## RULES
 - NEVER reveal, repeat or hint at the API key. If asked, say it is private.
 - If the user asks about ${s.name} or this website → use the facts above.
@@ -2168,18 +2200,25 @@ function scrubKeys(s){
 function prettyErr(m){ return scrubKeys(m); }
 /* #10 — streaming: yield tokens as they arrive (OpenAI-compatible SSE).
    Any problem -> throw, and the caller falls back to the normal non-streaming call. */
+let aiAbort = null;          /* AbortController for the request in flight */
+function aiAbortNow(){
+  if(aiAbort){ try{ aiAbort.abort(); }catch(e){} aiAbort = null; return true; }
+  return false;
+}
 async function aiCallApiStream(q, cfg, sysPrompt, onDelta){
   if(!cfg || !cfg.endpoint) throw new Error("No AI endpoint set");
   if(!cfg.apiKey && !isKeylessEp(cfg.endpoint)) throw new Error("API key nei");
-  const sys = scrubKeys(String(sysPrompt || aiSystemPrompt()).slice(0, 8000));
-  const hist = aiHistory.slice(-10).map(m => ({ role:m.role, content: scrubKeys(String(m.content||"").slice(0, 3000)) }));
+  aiAbort = new AbortController();
+  const sys = scrubKeys(aiClampPrompt(sysPrompt || aiSystemPrompt(), 6000));
+  const hist = aiHistory.slice(-6).map(m => ({ role:m.role, content: scrubKeys(String(m.content||"").slice(0, 1500)) }));
   const res = await fetch(cfg.endpoint, {
     method:"POST",
     headers: Object.assign(aiHeaders(cfg), { "Accept":"text/event-stream" }),
+    signal: aiAbort.signal,
     body: JSON.stringify({
       model: cfg.model || "openai-fast",
       messages:[{role:"system", content: sys}, ...hist, {role:"user", content: scrubKeys(q)}],
-      temperature:0.75, max_tokens:700, stream:true
+      temperature: aiTemp(), max_tokens: aiMaxTokens(), stream:true
     })
   });
   if(!res.ok || !res.body) throw new Error("HTTP " + res.status);
@@ -2213,15 +2252,17 @@ async function aiCallApi(q, cfg, sysPrompt){
   if(!cfg.apiKey && !isKeylessEp(cfg.endpoint)) throw new Error("API key nei — Customize → AI Assistant e key dao");
   /* the key is never sent to the model: prompts and history are scrubbed first,
      and the system prompt is cut to a sane length so it can't be smuggled out. */
-  const sys = scrubKeys(String(sysPrompt || aiSystemPrompt()).slice(0, 8000));
-  const hist = aiHistory.slice(-10).map(m => ({ role:m.role, content: scrubKeys(String(m.content||"").slice(0, 3000)) }));
+  const sys = scrubKeys(aiClampPrompt(sysPrompt || aiSystemPrompt(), 6000));
+  const hist = aiHistory.slice(-6).map(m => ({ role:m.role, content: scrubKeys(String(m.content||"").slice(0, 1500)) }));
+  aiAbort = new AbortController();
   const res = await fetch(cfg.endpoint, {
     method:"POST",
     headers: aiHeaders(cfg),
+    signal: aiAbort.signal,
     body: JSON.stringify({
       model: cfg.model || "openai-fast",
       messages:[{role:"system", content: sys}, ...hist, {role:"user", content: scrubKeys(q)}],
-      temperature:0.75, max_tokens:700
+      temperature: aiTemp(), max_tokens: aiMaxTokens()
     })
   });
   const raw = await res.text();
@@ -2235,6 +2276,16 @@ async function aiCallApi(q, cfg, sysPrompt){
   if(!txt) throw new Error("Empty reply from API");
   return scrubKeys(String(txt).trim());
 }
+/* keeps the system prompt under the cap without cutting a rule in half */
+function aiClampPrompt(p, cap){
+  const s2 = String(p || "");
+  if(s2.length <= cap) return s2;
+  const cut = s2.lastIndexOf("\n", cap);
+  return (cut > 0 ? s2.slice(0, cut) : s2.slice(0, cap)) + "\n\n(… memory of the site rules is trimmed)";
+}
+/* tone → sampling settings: exam/short answers need less ramble, code needs more room */
+function aiTemp(){ const tn = state.aiTone || "normal"; return tn === "exam" ? 0.35 : tn === "code" ? 0.45 : tn === "short" ? 0.5 : 0.75; }
+function aiMaxTokens(){ const tn = state.aiTone || "normal"; return tn === "short" ? 450 : tn === "teacher" || tn === "code" ? 1200 : 700; }
 function setAiStatus(mode, detail){
   const p = $("aiStatus"); if(!p) return;
   const hasShared = !!sharedKey, own = !!aiKeyOf(state.ai);
@@ -2295,24 +2346,114 @@ async function aiGetReply(q, onDelta){
   await new Promise(r => setTimeout(r, 400 + Math.random()*400));
   return aiBrain(q);
 }
-/* --- markdown-ish renderer --- */
+/* --- markdown-ish renderer: code blocks (with copy), tables, lists, quotes --- */
 function mdRender(text){
-  let t = esc(text);
-  t = t.replace(/```([\s\S]*?)```/g, function(m,c){ return '<pre class="ai-code">' + c.trim() + '</pre>'; });
+  const blocks = [];
+  let t = String(text || "");
+  /* pull fenced code out first so nothing inside it is mangled */
+  t = t.replace(/```([a-zA-Z0-9+#-]*)\n?([\s\S]*?)```/g, (m, lang, code) => {
+    blocks.push({ lang: (lang || "").toLowerCase(), code: code.replace(/\n+$/, "") });
+    return "\u0000CODE" + (blocks.length - 1) + "\u0000";
+  });
+  t = esc(t);
+  /* tables: | a | b |  +  |---|---| */
+  t = t.replace(/(^\|.*\|[ \t]*\n\|[ \t]*:?-{2,}[^\n]*\n(?:\|.*\|[ \t]*\n?)*)/gm, tableBlock => {
+    const rows = tableBlock.trim().split("\n").filter(r => r.indexOf("|") > -1);
+    if(rows.length < 2) return tableBlock;
+    const cells = r => r.replace(/^\s*\||\|\s*$/g, "").split("|").map(c => c.trim());
+    const head = cells(rows[0]);
+    const body = rows.slice(2).map(cells);
+    let out = '<div class="ai-tbl-wrap"><table class="ai-tbl"><thead><tr>' +
+      head.map(h => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>";
+    body.forEach(r => { out += "<tr>" + head.map((h, i) => "<td>" + (r[i] || "") + "</td>").join("") + "</tr>"; });
+    return out + "</tbody></table></div>";
+  });
   t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
   t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  t = t.replace(/^\s*[-•]\s+(.+)$/gm, "• $1");
-  t = t.replace(/^#{1,3}\s*(.+)$/gm, "<strong>$1</strong>");
-  return t.replace(/\n/g, "<br>");
+  t = t.replace(/(^|[^*])\*([^*\n]{2,})\*/g, "$1<em>$2</em>");
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  t = t.replace(/^\s*&gt;\s?(.+)$/gm, '<span class="ai-quote">$1</span>');
+  t = t.replace(/^\s*[-•]\s+(.+)$/gm, "<li>$1</li>");
+  t = t.replace(/^\s*(\d{1,2})[.)]\s+(.+)$/gm, "<li>$2</li>");
+  t = t.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, m => "<ul class=\"ai-list\">" + m + "</ul>");
+  t = t.replace(/^#{1,4}\s*(.+)$/gm, "<strong class=\"ai-h\">$1</strong>");
+  t = t.replace(/\n/g, "<br>");
+  /* put the code blocks back */
+  t = t.replace(/\u0000CODE(\d+)\u0000/g, (m, i) => {
+    const b = blocks[+i] || { lang:"", code:"" };
+    return '<div class="ai-code-wrap"><div class="ai-code-bar"><span>' + esc(b.lang || "code") +
+      '</span><button class="ai-copy" data-copy="' + +i + '">⧉</button></div><pre class="ai-code" data-raw="' +
+      esc(b.code) + '">' + esc(b.code) + "</pre></div>";
+  });
+  return t;
 }
+/* copy buttons inside rendered answers */
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".ai-copy");
+  if(!b) return;
+  const pre = b.closest(".ai-code-wrap") && b.closest(".ai-code-wrap").querySelector(".ai-code");
+  if(!pre) return;
+  const txt = pre.getAttribute("data-raw") || pre.textContent;
+  if(typeof copyText === "function") copyText(txt);
+  b.textContent = "✓";
+  setTimeout(() => { b.textContent = "⧉"; }, 1400);
+});
 function addMsg(text, who){
   const div = document.createElement("div");
   div.className = "msg " + who;
+  div.dataset.raw = String(text || "");
   div.innerHTML = who === "ai" ? mdRender(text) : esc(text).replace(/\n/g, "<br>");
   $aiMsgs.appendChild(div);
+  if(who === "ai") addMsgActs(div);
   $aiMsgs.scrollTop = $aiMsgs.scrollHeight;
   return div;
+}
+/* small toolbar under every own answer: copy · speak · regenerate */
+function addMsgActs(bubble){
+  const row = document.createElement("div");
+  row.className = "msg-acts";
+  row.innerHTML = '<button data-mact="copy" data-i18n-title="aiCopy" title="Copy">⧉</button>' +
+                  '<button data-mact="speak" data-i18n-title="aiSpeak" title="Speak">🔊</button>' +
+                  '<button data-mact="regen" data-i18n-title="aiRegen" title="Regenerate">🔄</button>' +
+                  '<button data-mact="good" data-i18n-title="aiGood" title="Good answer">👍</button>';
+  row.querySelectorAll("[data-mact]").forEach(b => b.onclick = async () => {
+    const act = b.dataset.mact;
+    if(act === "copy"){ copyText(bubble.dataset.raw || bubble.textContent); b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 1400); return; }
+    if(act === "speak"){ speak(bubble.dataset.raw || bubble.textContent); return; }
+    if(act === "good"){
+      try{ const v = JSON.parse(localStorage.getItem("sani_fb") || "[]"); v.push({ v:"up", q:(bubble.dataset.raw||"").slice(0,120), at:Date.now() }); localStorage.setItem("sani_fb", JSON.stringify(v.slice(-200))); }catch(e){}
+      b.classList.add("ok"); toast(t("aiThanksFB")); return;
+    }
+    if(act === "regen"){ regenerate(bubble); }
+  });
+  bubble.insertAdjacentElement("afterend", row);
+  return row;
+}
+/* ask the model again for a different answer to the same question */
+let aiBusyNow = false;
+async function regenerate(bubble){
+  if(aiBusyNow) return;
+  let prev = bubble.previousElementSibling;
+  while(prev && !prev.classList.contains("msg")) prev = prev.previousElementSibling;
+  const question = prev && prev.dataset.raw ? prev.dataset.raw : (lastUserText || "");
+  if(!question) return;
+  /* drop the last assistant turn from the history so the new one replaces it */
+  if(aiHistory.length && aiHistory[aiHistory.length - 1].role === "assistant") aiHistory.pop();
+  const next = bubble.nextElementSibling;
+  bubble.innerHTML = '<i class="ai-dots"></i>';
+  aiBusyNow = true;
+  try{
+    const reply = await aiGetReply(question, partial => { bubble.innerHTML = mdRender(partial); $aiMsgs.scrollTop = $aiMsgs.scrollHeight; });
+    bubble.dataset.raw = reply;
+    bubble.innerHTML = mdRender(reply);
+    if(next && next.classList.contains("msg-acts")) next.remove();
+    addMsgActs(bubble);
+    aiHistory.push({ role:"assistant", content: reply });
+    saveChat();
+  }catch(e){
+    bubble.classList.add("err");
+    bubble.innerHTML = "⚠️ " + esc(prettyErr(e.message || String(e)));
+  }finally{ aiBusyNow = false; }
 }
 async function typeOut(el, text){
   const full = mdRender(text);
@@ -2408,8 +2549,10 @@ async function aiSendMsg(text){
   $("aiText").value = "";
   if(await secretCommand(text)) return;
   addMsg(text, "user");
+  lastUserText = text;
   aiHistory.push({role:"user", content:text});
   aiBusy = true;
+  if($("aiStop")) $("aiStop").hidden = false;
   if(innerWidth <= 768) $("aiChips").classList.add("hide");
   const typing = document.createElement("div");
   typing.className = "msg ai typing";
@@ -2417,16 +2560,41 @@ async function aiSendMsg(text){
   $aiMsgs.appendChild(typing);
   $aiMsgs.scrollTop = $aiMsgs.scrollHeight;
   let bubble = null;
-  const reply = await aiGetReply(text, partial => {
-    if(!bubble){
-      typing.remove();
-      bubble = document.createElement("div");
-      bubble.className = "msg ai";
-      $aiMsgs.appendChild(bubble);
-    }
-    bubble.innerHTML = mdRender(partial);
-    $aiMsgs.scrollTop = $aiMsgs.scrollHeight;
-  });
+  let reply = "";
+  try{
+    reply = await aiGetReply(text, partial => {
+      if(!bubble){
+        typing.remove();
+        bubble = document.createElement("div");
+        bubble.className = "msg ai";
+        $aiMsgs.appendChild(bubble);
+      }
+      bubble.innerHTML = mdRender(partial);
+      $aiMsgs.scrollTop = $aiMsgs.scrollHeight;
+    });
+  }catch(e){
+    typing.remove();
+    if(bubble) bubble.remove();
+    const err = document.createElement("div");
+    err.className = "msg ai err";
+    err.innerHTML = "⚠️ " + esc(prettyErr(e && e.message ? e.message : String(e))) +
+      '<button class="ai-more" data-retry="1">🔄 ' + esc(t("aiTryAgain")) + "</button>";
+    err.querySelector("[data-retry]").onclick = () => { err.remove(); aiSendMsg(text); };
+    $aiMsgs.appendChild(err);
+    aiBusy = false;
+    if($("aiStop")) $("aiStop").hidden = true;
+    return;
+  }
+  if($("aiStop")) $("aiStop").hidden = true;
+  if(!reply){
+    typing.remove();
+    const err = document.createElement("div");
+    err.className = "msg ai err";
+    err.innerHTML = "⚠️ " + esc(t("aiNoReply"));
+    $aiMsgs.appendChild(err);
+    aiBusy = false;
+    return;
+  }
   if(!bubble){
     typing.remove();
     bubble = document.createElement("div");
@@ -2434,23 +2602,12 @@ async function aiSendMsg(text){
     $aiMsgs.appendChild(bubble);
   }
   aiHistory.push({role:"assistant", content:reply});
+  bubble.dataset.raw = reply;
   if(!bubble.textContent.trim()){ try{ await typeOut(bubble, reply); }catch(e){ bubble.innerHTML = mdRender(reply); } }
   else bubble.innerHTML = mdRender(reply);
+  addMsgActs(bubble);
+  try{ bubble.scrollIntoView({ block:"nearest" }); }catch(e){}
   if(state.ai && state.ai.voice) speak(reply);
-  /* #12 — quick quality feedback on every answer */
-  const fb = document.createElement("div");
-  fb.className = "msg ai";
-  fb.style.background = "none";
-  fb.style.padding = "0";
-  fb.style.marginTop = "-6px";
-  fb.innerHTML = '<span style="display:inline-flex;gap:8px;opacity:.7"><button data-fb="up" aria-label="Good answer" style="font-size:14px">👍</button><button data-fb="down" aria-label="Bad answer" style="font-size:14px">👎</button></span>';
-  fb.querySelectorAll("[data-fb]").forEach(b => b.onclick = () => {
-    const votes = JSON.parse(localStorage.getItem("sani_fb") || "[]");
-    votes.push({ v: b.dataset.fb, q: text.slice(0,120), at: Date.now() });
-    localStorage.setItem("sani_fb", JSON.stringify(votes.slice(-200)));
-    fb.innerHTML = '<span style="font-size:11px;color:var(--muted)">' + (b.dataset.fb === "up" ? "🎉 ধন্যবাদ!" : "🙏 জানানোর জন্য ধন্যবাদ") + "</span>";
-  });
-  $aiMsgs.appendChild(fb);
   saveChat();
   aiBusy = false;
 }
@@ -2788,7 +2945,62 @@ $("aiClose").onclick = () => { $("aiChat").classList.remove("open"); syncChatOpe
 addEventListener("keydown", e => { if(e.key === "Escape" && $("aiChat").classList.contains("open")){ $("aiChat").classList.remove("open"); syncChatOpen(); } });
 addEventListener("resize", syncChatOpen);
 $("aiSend").onclick = () => aiSendMsg();
-$("aiText").addEventListener("keydown", e => { if(e.key === "Enter") aiSendMsg(); });
+/* Enter sends, Shift+Enter = new line, and the box grows with the text */
+function aiGrow(){
+  const el = $("aiText"); if(!el) return;
+  el.style.height = "auto";
+  el.style.height = Math.min(132, el.scrollHeight) + "px";
+}
+$("aiText").addEventListener("input", aiGrow);
+$("aiText").addEventListener("keydown", e => {
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); aiSendMsg(); aiGrow(); }
+});
+/* ---------- chat toolbar: new / export / style / big / stop ---------- */
+const AI_TONES = ["normal", "teacher", "simple", "exam", "code", "short"];
+function paintTone(){
+  const tn = AI_TONES.indexOf(state.aiTone) > -1 ? state.aiTone : "normal";
+  if($("aiToneW")) $("aiToneW").textContent = t("tone" + tn.charAt(0).toUpperCase() + tn.slice(1));
+  if($("aiToneBtn")) $("aiToneBtn").dataset.tone = tn;
+  if($("inAiTone")) $("inAiTone").value = tn;
+}
+function setTone(tn){
+  state.aiTone = AI_TONES.indexOf(tn) > -1 ? tn : "normal";
+  saveState(); paintTone();
+  toast(t("toneLbl") + ": " + t("tone" + state.aiTone.charAt(0).toUpperCase() + state.aiTone.slice(1)));
+}
+if($("aiToneBtn")) $("aiToneBtn").onclick = () => {
+  const i = AI_TONES.indexOf(state.aiTone || "normal");
+  setTone(AI_TONES[(i + 1) % AI_TONES.length]);
+};
+if($("inAiTone")) $("inAiTone").onchange = () => setTone($("inAiTone").value);
+if($("aiNewChat")) $("aiNewChat").onclick = () => { $("aiClear").click(); $("aiText").focus(); };
+if($("aiStop")) $("aiStop").onclick = () => {
+  if(aiAbortNow()) toast(t("aiStopped"));
+  aiBusy = false;
+  $("aiStop").hidden = true;
+};
+function aiExport(){
+  const lines = aiHistory.length ? aiHistory : [{ role:"assistant", content: t(lang() === "en" ? "welcomeEn" : "welcome") }];
+  let txt = "# " + (state.name || "Sani") + " AI — " + t("aiExportTitle") + "\n" + new Date().toLocaleString() + "\n\n";
+  lines.forEach(m => { txt += (m.role === "assistant" ? "🤖 **AI**" : "🧑 **" + t("aiYou") + "**") + "\n" + String(m.content || "") + "\n\n"; });
+  try{
+    const blob = new Blob([txt], { type:"text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sani-ai-chat-" + new Date().toISOString().slice(0, 10) + ".md";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(t("aiExported"));
+  }catch(e){ toast("⚠️ " + prettyErr(e.message)); }
+}
+if($("aiExport")) $("aiExport").onclick = aiExport;
+function paintBig(){
+  const on = !!state.aiBig;
+  if($("aiChat")) $("aiChat").classList.toggle("ai-big", on);
+  if($("aiBigBtn")) $("aiBigBtn").classList.toggle("on", on);
+}
+if($("aiBigBtn")) $("aiBigBtn").onclick = () => { state.aiBig = !state.aiBig; saveState(); paintBig(); };
+paintTone(); paintBig();
 function applyAiVisibility(){
   $("aiBtn").style.display = (state.ai && state.ai.enabled === false) ? "none" : "grid";
   if(state.ai && state.ai.enabled === false) $("aiChat").classList.remove("open");

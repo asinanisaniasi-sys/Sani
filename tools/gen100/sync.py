@@ -14,10 +14,16 @@ BN_START, END = "\n  },\n  en: {", "\n  }\n};"
 raw = io.open("assets/i18n.js", encoding="utf-8").read()
 if MARK in raw:                      # strip a previous insert (bn block)
     a = raw.index(MARK)
-    raw = raw[:a].rstrip().rstrip(",") + raw[raw.index(BN_START, a):]
+    head = raw[:a].rstrip()
+    if not head.endswith(","):
+        head += ","
+    raw = head + raw[raw.index(BN_START, a):]
 if MARK_EN in raw:                   # ... and the en block
     b = raw.index(MARK_EN)
-    raw = raw[:b].rstrip().rstrip(",") + raw[raw.index(END, b):]
+    head = raw[:b].rstrip()
+    if not head.endswith(","):
+        head += ","
+    raw = head + raw[raw.index(END, b):]
 
 ia, ib = raw.index(BN_START), raw.rindex(END)
 head = raw[:ia].rstrip()
