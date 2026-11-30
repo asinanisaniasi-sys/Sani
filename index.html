@@ -2966,7 +2966,7 @@ function unitFill(){
 function unitCalc(){
   const v = parseFloat($("unitIn").value);
   const from = $("unitFrom").value, to = $("unitTo").value;
-  if(!isFinite(v)){ $("unitOut").textContent = "—"; return; }
+  if(!isFinite(v) || !from || !to || !UNITS[unitKind][from] || !UNITS[unitKind][to]){ $("unitOut").textContent = "—"; return; }
   if(unitKind === "temp"){
     let c = from === "°C" ? v : from === "°F" ? (v - 32) * 5/9 : v - 273.15;
     const res = to === "°C" ? c : to === "°F" ? c * 9/5 + 32 : c + 273.15;
