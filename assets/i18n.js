@@ -190,7 +190,7 @@ syncHint:"চ্যাট + সেটিংস ডিভাইস বদলা�
     aiNoReply:"কোনো উত্তর আসেনি — আবার চেষ্টা করো।",
     aiAnswerStyle:"🎭 উত্তরের ধরন",
     aiTyping:"লিখছে…",
-                        /* --- AI chat pack --- */
+                                /* --- AI chat pack --- */
     aiNewChat:"নতুন চ্যাট",
     aiNewChatW:"নতুন",
     aiExport:"চ্যাট সেভ করো",
@@ -252,6 +252,8 @@ syncHint:"চ্যাট + সেটিংস ডিভাইস বদলা�
     aiToolCard:"রেডি টুল",
     aiListened:"শুনছি…",
     aiProxyVoice:"প্রক্সি দিয়ে ন্যাচারাল ভয়েস",
+    hsToolsN:"১০০+",
+    hsChipTools:"টুল এক জায়গায়",
         /* --- 100-tool pack --- */
     t100a:"শেষ",
     t100b:"কপি হয়েছে",
@@ -638,7 +640,7 @@ syncHint:"Chat + settings stay even when you switch devices (see server/README.m
     phEnglish:"Describe the video (English)... e.g. a dragon flying over mountains, cinematic",
     phPh234:"What kind of song? e.g. happy upbeat lofi for studying", phSharedPassword:"Shared password",
     phPh2345:"Ask me anything...", phKichuLekhoSection:"Type something... (section, theme, language)",
-                    /* --- AI chat pack (en) --- */
+                            /* --- AI chat pack (en) --- */
     aiNewChat:"New chat",
     aiNewChatW:"New",
     aiExport:"Export chat",
@@ -700,6 +702,8 @@ syncHint:"Chat + settings stay even when you switch devices (see server/README.m
     aiToolCard:"Ready tool",
     aiListened:"Listening…",
     aiProxyVoice:"Natural voice via proxy",
+    hsToolsN:"100+",
+    hsChipTools:"tools in one place",
         /* --- 100-tool pack (en) --- */
     t100a:"end",
     t100b:"copied",

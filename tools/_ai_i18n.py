@@ -19,7 +19,8 @@ BN = {
  "aiVoiceChatW":"ভয়েস","aiVoiceChatTitle":"হ্যান্ডস-ফ্রি ভয়েস চ্যাট","aiVoiceOn":"🎧 ভয়েস মোড — কথা বলো, আমি উত্তর দিয়ে আবার শুনবো","aiNoSpeech":"এই ব্রাউজারে ভয়েস নেই (Chrome try koro)","aiMicDenied":"🎙️ মাইক পারমিশন দাও",
  "aiSearchTitle":"চ্যাটে খুঁজো","aiSearchPh":"চ্যাটে খুঁজো…",
  "aiAskTool":"AI-কে জিজ্ঞেস করো","aiAskToolMsg":"{tool} টুলটা দিয়ে আমাকে বুঝিয়ে দাও{vals}",
- "aiToolCard":"রেডি টুল","aiListened":"শুনছি…","aiProxyVoice":"প্রক্সি দিয়ে ন্যাচারাল ভয়েস"
+ "aiToolCard":"রেডি টুল","aiListened":"শুনছি…","aiProxyVoice":"প্রক্সি দিয়ে ন্যাচারাল ভয়েস",
+ "hsToolsN":"১০০+","hsChipTools":"টুল এক জায়গায়"
 }
 EN = dict(zip(BN.keys(), [
  "New chat","New","Export chat","Save","⬇️ Chat saved as a .md file","chat","You",
@@ -35,7 +36,8 @@ EN = dict(zip(BN.keys(), [
  "Voice","Hands-free voice chat","🎧 Voice mode — talk, I'll answer and listen again","This browser has no speech input (try Chrome)","🎙️ Allow the microphone",
  "Search this chat","Search this chat…",
  "Ask AI","Explain the {tool} tool to me{vals}",
- "Ready tool","Listening…","Natural voice via proxy"]))
+ "Ready tool","Listening…","Natural voice via proxy",
+ "100+","tools in one place"]))
 P = "assets/i18n.js"
 TAGS = ("/* --- AI chat pack --- */", "/* --- AI chat pack (en) --- */")
 MARKERS = ("/* --- 100-tool pack --- */", "/* --- 100-tool pack (en) --- */")

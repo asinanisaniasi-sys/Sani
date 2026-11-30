@@ -49,6 +49,14 @@ Other ways: tap the bottom-right corner dot 3× or press `Ctrl+Shift+C`.
 
 Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / the corner dot ask for the PIN on any other device, and `#owner` in the URL no longer unlocks anything. The PIN is stored as a SHA-256 hash, only the hash saves with the page.
 
+## Design: Aurora Glass
+
+The site uses a single **Aurora Glass** design language — deep midnight navy, violet → magenta → cyan mesh glow,
+floating glass nav pill, a split hero with a tilted glass showcase card and four stat chips, neon-bordered cards,
+and one rounded AI-chat shell. Everything is CSS variables in `assets/site.css`, so a different look can be swapped
+by changing the `:root` tokens. Five alternative directions (editorial, Bengal heritage, bento, neo-brutalist)
+were rendered as previews in [`designs/`](designs/index.html).
+
 ## AI chat (Sani AI)
 
 Free key-less model by default (`text.pollinations.ai`, `openai-fast`), optional own Gemini key, optional shared key.

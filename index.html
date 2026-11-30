@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=a11">
 </head>
 <body>
 <a class="skip-link" href="#about" data-i18n="skipTo">মূল কনটেন্টে যান</a>
@@ -101,21 +101,36 @@
 
 <main>
   <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="avatar-wrap reveal visible">
-      <div class="avatar-ring"></div>
-      <div class="avatar" id="avatar">✨</div>
+  <section class="hero aurora-hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-left reveal visible">
+        <div class="hero-badge"><span class="dot"></span> <span data-i18n="heroBadge">কাজের জন্য উপলব্ধ</span></div>
+        <h1><span class="grad-text" id="heroName">Sani</span></h1>
+        <div class="typed-line"><span id="typedText"></span><span class="caret"></span></div>
+        <p class="hero-bio" id="heroBio"></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#projects"><span data-i18n="heroCta1">আমার কাজ দেখুন</span> →</a>
+          <a class="btn btn-ghost" href="#tools"><span data-i18n="navTools">টুলস</span> →</a>
+        </div>
+        <div class="hero-socials" id="heroSocials"></div>
+      </div>
+
+      <div class="hero-right reveal visible">
+        <div class="hero-showcase">
+          <div class="hs-glow"></div>
+          <div class="hs-portrait">
+            <div class="avatar-ring"></div>
+            <div class="avatar" id="avatar"><img src="assets/logo.png" alt="Sani" width="120" height="120"></div>
+          </div>
+          <div class="hs-chips">
+            <div class="hs-chip"><i class="hs-ic i-code">&lt;/&gt;</i><b id="hsStat1">0</b><small data-i18n="stat1">প্রজেক্ট সম্পন্ন</small></div>
+            <div class="hs-chip"><i class="hs-ic i-rocket">🚀</i><b id="hsStat2">0</b><small data-i18n="stat2">বছরের অভিজ্ঞতা</small></div>
+            <div class="hs-chip"><i class="hs-ic i-star">★</i><b id="hsStat4">0</b><small data-i18n="stat4">সাফল্যের হার</small></div>
+            <div class="hs-chip"><i class="hs-ic i-bolt">⚡</i><b data-i18n="hsToolsN">১০০+</b><small data-i18n="hsChipTools">টুল এক জায়গায়</small></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="hero-badge reveal visible"><span class="dot"></span> <span data-i18n="heroBadge">কাজের জন্য উপলব্ধ</span></div>
-    <h1 class="reveal visible"><span data-i18n="heroHi">হ্যালো, আমি</span> <span class="grad-text" id="heroName">Sani</span></h1>
-    <div class="typed-line"><span id="typedText"></span><span class="caret"></span></div>
-    <p class="hero-bio reveal visible" id="heroBio"></p>
-    <div class="hero-ctas reveal visible">
-      <a class="btn btn-primary" href="#projects"><span data-i18n="heroCta1">আমার কাজ দেখুন</span> →</a>
-      <a class="btn btn-ghost" href="#contact" data-i18n="heroCta2">যোগাযোগ করুন</a>
-      <a class="btn btn-ghost" id="resumeBtn" href="#" download data-i18n="heroCta3">📄 Resume</a>
-    </div>
-    <div class="hero-socials reveal visible" id="heroSocials"></div>
     <div class="scroll-hint"><div class="mouse"></div><span data-i18n="scroll">স্ক্রল</span></div>
   </section>
 
@@ -1232,7 +1247,17 @@ function renderIdentity(){
   $("footerName").textContent = name;
   $("plName").textContent = name;
   $("aiTitle").textContent = name + " AI";
-  $("avatar").textContent = state.avatarEmoji || (name.trim()[0] || "✨");
+  /* avatar supports: an image URL (photo), a single emoji, or the logo fallback */
+  const av = $("avatar"), avVal = String(state.avatarEmoji || "").trim();
+  if(av){
+    if(/\.(png|jpe?g|webp|gif|svg)(\?|$)|^data:image\//i.test(avVal)){
+      av.innerHTML = '<img src="' + esc(avVal) + '" alt="' + esc(name) + '">';
+    } else if(avVal){
+      av.textContent = avVal;
+    } else {
+      av.innerHTML = '<img src="assets/logo.png" alt="' + esc(name) + '">';
+    }
+  }
   const EN = (typeof lang === "function" && lang() === "en");
   $("heroBio").textContent = EN ? (state.bioEn || state.bio) : (state.bio || state.bioEn);
   $("aboutText").textContent = EN ? (state.aboutEn || state.about) : (state.about || state.aboutEn);
@@ -1292,6 +1317,9 @@ function renderStats(){
   $("statsRow").innerHTML = state.stats.map((s,i) => `
     <div class="stat"><div class="num grad-text"><span class="count" data-v="${esc(s.value)}">0</span></div><div class="lbl">${esc(t(statNames[i]) || s.label)}</div></div>`).join("");
   initCounters();
+  /* mirror the first two + success-rate stats into the hero showcase chips */
+  const hero = [["hsStat1",0],["hsStat2",1],["hsStat4",3]];
+  hero.forEach(([id,i]) => { const el = $(id); if(el && state.stats[i]) el.textContent = state.stats[i].value + (String(state.stats[i].value).includes("%") ? "" : "+"); });
 }
 /* ================= COMMAND PALETTE (#3) ================= */
 const PAL_ITEMS = () => {
