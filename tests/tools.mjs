@@ -38,6 +38,9 @@ check("password generated", $("pwOut").value.length === 16, $("pwOut").value);
 w.eval("openTool('qr')");
 check("QR tool pane active", $("tpQr").classList.contains("active"));
 check("QR painted to canvas", painted > 40, String(painted));
+/* units start clean before the selects are filled */
+w.eval('document.getElementById("unitFrom").innerHTML=""; document.getElementById("unitTo").innerHTML=""; unitCalc();');
+check("no NaN before the converter is initialised", $("unitOut").textContent === "—", $("unitOut").textContent);
 /* units + temp */
 w.eval("openTool('unit')");
 $("unitIn").value = "1"; $("unitFrom").value = "km"; $("unitTo").value = "mile"; w.eval("unitCalc()");
