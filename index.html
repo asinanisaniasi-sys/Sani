@@ -1318,8 +1318,12 @@ function renderStats(){
     <div class="stat"><div class="num grad-text"><span class="count" data-v="${esc(s.value)}">0</span></div><div class="lbl">${esc(t(statNames[i]) || s.label)}</div></div>`).join("");
   initCounters();
   /* mirror the first two + success-rate stats into the hero showcase chips */
-  const hero = [["hsStat1",0],["hsStat2",1],["hsStat4",3]];
-  hero.forEach(([id,i]) => { const el = $(id); if(el && state.stats[i]) el.textContent = state.stats[i].value + (String(state.stats[i].value).includes("%") ? "" : "+"); });
+  const hero = [["hsStat1",0,true],["hsStat2",1,true],["hsStat4",3,false]];
+  hero.forEach(([id,i,plus]) => {
+    const el = $(id); if(!el || !state.stats[i]) return;
+    const v = String(state.stats[i].value);
+    el.textContent = plus && !v.includes("%") ? v + "+" : v;
+  });
 }
 /* ================= COMMAND PALETTE (#3) ================= */
 const PAL_ITEMS = () => {
