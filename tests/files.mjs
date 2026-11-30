@@ -28,7 +28,8 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const refs = new Set([...html.matchAll(/(?:href|src)="((?!https?:|mailto:|#|\/\/)[^"]+)"/g)].map(m => m[1]));
 [...refs].forEach(r => {
   if (r.includes("${") || r.includes("'") || /^\$\d+$/.test(r)) return;   // template/regex captures inside JS
-  ok("ref resolves: " + r, fs.existsSync(path.join(root, r)));
+  const clean = r.replace(/[?#].*$/, "");   // ?v=a11 cache-busters are fine
+  ok("ref resolves: " + r, fs.existsSync(path.join(root, clean)));
 });
 
 /* no API key may ever ship in the html */
