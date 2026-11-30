@@ -1,5 +1,5 @@
 /* Sani portfolio — tiny offline cache so the site opens like an app. */
-const CACHE = "sani-v8";
+const CACHE = "sani-v9";
 const CORE = [
   "./",
   "./index.html",

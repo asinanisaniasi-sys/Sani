@@ -22,7 +22,7 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 | `rss.xml` + `tools/gen-rss.mjs` | Blog RSS feed, regenerated from the panel's JSON export |
 | `tools/og-image.mjs` | Rebuild the social share image with the current name/role |
 | `tools/check-domain.mjs` | Lists every URL to change after a custom domain |
-| `tests/` + `.github/workflows/ci.yml` | Syntax / structure / browser integration checks on every push |
+| `tests/` + `.github/workflows/ci.yml` | 8 suites: syntax, structure, integration, owner-mode, bilingual leaks, 100 tools, AI chat, QR |
 
 ## Features
 
@@ -48,6 +48,26 @@ A single-file, bilingual (বাংলা / English) creative-developer portfoli
 Other ways: tap the bottom-right corner dot 3× or press `Ctrl+Shift+C`.
 
 Set an **owner PIN** in the panel (🔒 Owner Mode). After that `@saniboss` / the corner dot ask for the PIN on any other device, and `#owner` in the URL no longer unlocks anything. The PIN is stored as a SHA-256 hash, only the hash saves with the page.
+
+## AI chat (Sani AI)
+
+Free key-less model by default (`text.pollinations.ai`, `openai-fast`), optional own Gemini key, optional shared key.
+Everything below runs in the browser — no server needed.
+
+| Feature | Where |
+|---|---|
+| 🎭 **Answer style** — স্বাভাবিক / 🎓 শিক্ষক / 🧒 একদম সহজ / 📝 পরীক্ষার উত্তর / 💻 কোড / ⚡ ছোট | toolbar chip or *Customize → AI → Answer style* (saved, also changes temperature + max tokens) |
+| 🔄 **Regenerate** any answer | the action row under every reply |
+| ⧉ **Copy** / 🔊 **Read aloud** per answer | same row |
+| ⏹ **Stop** a long streaming answer | toolbar (appears while thinking) |
+| 🆕 **New chat** / ⬇️ **Export chat (.md)** | toolbar |
+| ⤢ **Wide chat** | toolbar |
+| Markdown: tables, lists, quotes, headings, links and **code blocks with a copy button** | everywhere in answers |
+| Enter sends · Shift+Enter newline · the box grows with the text | input |
+| Error bubbles with a retry button, abortable fetches, prompt clamped on a line boundary | under the hood |
+
+The system prompt is tone-aware, knows the 100 tools, and is capped at 6 000 chars; chat history sent to the
+model is trimmed to the last 6 turns. Nothing is sent anywhere until you actually ask a question.
 
 ## Tools section
 
