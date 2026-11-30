@@ -3222,7 +3222,24 @@ function jsonRun(min){
 }
 /* ---------- Base64 (UTF-8 safe) ---------- */
 const b64enc = s => btoa(String.fromCharCode(...utf8Bytes(s)));
-const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+const b64dec = s => {
+  const bin = atob(s), bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i) & 255;
+  if(typeof TextDecoder === "undefined"){
+    /* tiny UTF-8 decoder fallback for very old browsers / test runners */
+    let out = "", i = 0;
+    while(i < bytes.length){
+      const b = bytes[i++];
+      if(b < 128) out += String.fromCharCode(b);
+      else if(b < 224) out += String.fromCharCode(((b & 31) << 6) | (bytes[i++] & 63));
+      else if(b < 240) out += String.fromCharCode(((b & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
+      else { const cp = ((b & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);
+        out += String.fromCodePoint(cp); }
+    }
+    return out;
+  }
+  return new TextDecoder().decode(bytes);
+};
 /* ---------- image compressor ---------- */
 let imgReady = null;
 function imgHandle(file){
