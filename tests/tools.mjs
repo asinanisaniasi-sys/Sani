@@ -23,7 +23,8 @@ await new Promise(r => setTimeout(r, 250));
 const $ = id => d.getElementById(id);
 /* hub */
 check("Tools hub section exists", !!$("tools"));
-check("17 tool cards rendered", d.querySelectorAll(".tool-card").length === 17, String(d.querySelectorAll(".tool-card").length));
+check("100 tool cards rendered", d.querySelectorAll(".tool-card").length === 100, String(d.querySelectorAll(".tool-card").length));
+check("hub shows the 100 tool counter", /১০০/.test($("toolCount").textContent), $("toolCount").textContent);
 check("header has the 🧰 tools icon", !!$("toolsBtn") && $("toolsBtn").textContent.includes("🧰"));
 $("toolSearch").value = "qr"; $("toolSearch").dispatchEvent(new w.Event("input"));
 check("search filters the grid", d.querySelectorAll(".tool-card").length === 1);
@@ -124,5 +125,71 @@ check("hub cards translated to English", $("toolGrid").textContent.includes("Uni
 w.eval('openTool("unit")'); d.querySelector('[data-kind="length"]').click();
 $("unitIn").value = "1"; $("unitFrom").value = "km"; $("unitTo").value = "mile"; w.eval("unitCalc()");
 check("English digits in units", /0\.621371/.test($("unitOut").textContent), $("unitOut").textContent);
+/* ---------- 100-tool engine ---------- */
+w.eval('setLang("bn")');
+const openCard = id => { d.querySelector(`.tool-card[data-tool="${id}"]`).click(); };
+/* every non-hand-written card renders a pane with real output */
+let bad = [], count = 0;
+const HAND = new Set(["pw","qr","unit","split","text","color","age","emi","gpa","image","json","base","pct","count","random","utm","bmi"]);
+for (const card of [...d.querySelectorAll(".tool-card")]) {
+  const id = card.dataset.tool;
+  if (HAND.has(id)) continue;
+  w.eval(`openTool("${id}")`);
+  const dyn = $("tmDynamic");
+  if (!dyn.innerHTML.trim() || !d.querySelectorAll(".tm-pane.active").length) { bad.push(id + ":empty"); count++; continue; }
+  if ($("tmText")) {
+    /* text tool: run every button on sample input, output must be non-empty */
+    $("tmText").value = "hello world\na,b\n1,2\n12,4\nA+ 4\nA 3";
+    /* encoders that have a decoder partner: feed the encoded text back in */
+    let roundTrip = id === "morse" || id === "binary";
+    for (const btn of [...dyn.querySelectorAll("[data-tx]")]) {
+      btn.click();
+      await new Promise(r => setTimeout(r, 20));
+      let out = $("tmResult").textContent.trim();
+      if (!out || out === "—" || /undefined|NaN/.test(out)) bad.push(id + ":" + btn.dataset.tx);
+      else if (roundTrip) { $("tmText").value = out; roundTrip = false; }
+    }
+  } else {
+    const outs = [...dyn.querySelectorAll("[data-out]")].map(o => o.textContent).join(" | ");
+    if (/NaN|undefined|Infinity/.test(outs) || outs.replace(/[—| ]/g, "") === "") bad.push(id + ":" + outs.slice(0, 30));
+  }
+  count++;
+}
+check("all 83 new tools render a result", count === 83 && bad.length === 0, bad.join(", "));
+/* maths checks */
+const outsOf = id => { w.eval(`openTool("${id}")`); return [...d.querySelectorAll("#tmDynamic [data-out]")].map(o => o.textContent); };
+check("zakat 2.5% of 500000 = 12500", /১২,৫০০/.test(outsOf("zakat")[0]), outsOf("zakat")[0]);
+check("GCF/LCM of 12 and 18 = 6 / 36", /৬/.test(outsOf("gcdlcm")[0]) && /৩৬/.test(outsOf("gcdlcm")[1]), outsOf("gcdlcm").join("/"));
+check("ratio 8:12 simplifies to 2:3", /২ : ৩/.test(outsOf("ratio")[0]), outsOf("ratio")[0]);
+check("2026 → MMXXVI", outsOf("roman")[0] === "MMXXVI", outsOf("roman")[0]);
+check("1 shotok = 435.6 sqft", /৪৩৫\.৬/.test(outsOf("land")[0]), outsOf("land")[0]);
+check("LEAP year 2024 is sticky", (() => { w.eval('openTool("leap")'); const i = d.querySelector('#tmDynamic [data-in]'); i.value = "2024"; i.dispatchEvent(new w.Event("input")); return /হ্যাঁ/.test(d.querySelector('#tmDynamic [data-out]').textContent); })());
+check("EMI-style home loan shows taka/month", /৳/.test(outsOf("loan2")[0]), outsOf("loan2")[0]);
+/* text tools */
+w.eval('openTool("md5")');
+$("tmText").value = "hello";
+d.querySelector('#tmDynamic [data-tx="md5"]').click();
+check("MD5 of hello = 5d41402abc4b2a76b9719d911017c592", $("tmResult").textContent === "5d41402abc4b2a76b9719d911017c592", $("tmResult").textContent);
+w.eval('openTool("morse")');
+$("tmText").value = "sos";
+d.querySelector('#tmDynamic [data-tx="morse"]').click();
+check("SOS in morse", $("tmResult").textContent === "... --- ...", $("tmResult").textContent);
+w.eval('openTool("csvjson")');
+$("tmText").value = "a,b\n1,2";
+d.querySelector('#tmDynamic [data-tx="csvjson"]').click();
+check("CSV → JSON", /"a": "1"/.test($("tmResult").textContent), $("tmResult").textContent);
+w.eval('openTool("textstats")');
+$("tmText").value = "one two three. four!";
+d.querySelector('#tmDynamic [data-tx="textstats"]').click();
+check("text stats counts 4 words", /৪ শব্দ/.test($("tmResult").textContent), $("tmResult").textContent);
+w.eval('openTool("emailcheck")');
+$("tmText").value = "sani@example.com";
+d.querySelector('#tmDynamic [data-tx="emailcheck"]').click();
+check("valid email accepted", /হ্যাঁ/.test($("tmResult").textContent), $("tmResult").textContent);
+/* English mode covers the new pane too */
+w.eval('setLang("en")');
+w.eval('openTool("zakat")');
+check("generic pane labels switch to English", /Assets|assets/.test($("tmDynamic").textContent), $("tmDynamic").textContent.slice(0, 80));
+w.eval('setLang("bn")');
 console.log(`\n${ok} ok, ${fail} failed`);
 process.exit(fail ? 1 : 0);
