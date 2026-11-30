@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import { JSDOM } from "jsdom";
+const html = fs.readFileSync("index.html","utf8");
+const inline = [...html.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim() && !/^\s*\{/.test(s));
+const dom = new JSDOM(html,{runScripts:"outside-only",url:"https://x.test/",pretendToBeVisual:true});
+const w=dom.window;
+Object.defineProperty(w,"crypto",{value:{subtle:{digest:async()=>new Uint8Array(32).buffer},getRandomValues:a=>a},configurable:true});
+w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
+w.fetch=async()=>{throw new Error("x")};
+w.HTMLCanvasElement.prototype.getContext=()=>null;
+w.eval(fs.readFileSync("assets/i18n.js","utf8"));
+w.eval(inline.join("\n"));
+w.eval('unitKind="temp"; unitFill();');
+const sel = w.document.getElementById("unitFrom");
+console.log("options:", [...sel.options].map(o=>JSON.stringify(o.value)).join(","));
+sel.value = "°C";
+console.log("selected:", JSON.stringify(sel.value), sel.selectedIndex);

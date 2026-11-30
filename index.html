@@ -84,12 +84,12 @@
       <a href="#projects" data-sec="projects" data-i18n="navProjects">প্রজেক্ট</a>
       <a href="#services" data-sec="services" data-i18n="navServices">সেবা</a>
       <a href="#funzone" data-sec="funzone" data-i18n="navFun">মজার জোন</a>
-      <a href="#tools" data-sec="tools" data-i18n="navTools">টুলস</a>
       <a href="#faq" data-sec="faq" data-i18n="navFaq">প্রশ্নোত্তর</a>
       <a href="#contact" data-sec="contact" data-i18n="navContact">যোগাযোগ</a>
     </div>
     <div class="nav-actions">
       <span id="clock">00:00:00</span>
+      <button class="nav-ic" id="toolsBtn" title="Tools" aria-label="Tools" data-i18n-title="toolsBtnTitle" data-i18n-aria="toolsBtnTitle">🧰</button>
       <button class="nav-ic" id="langBtn" title="বাংলা / English" aria-label="Language switch" data-i18n-aria="langTitle" data-i18n-title="langTitle">🌐</button>
       <button class="nav-ic" id="themeBtn" title="Dark/Light mode" aria-label="Theme toggle" data-i18n-aria="themeTitle" data-i18n-title="themeTitle">🌙</button>
       <button class="nav-ic" id="musicBtn" title="Music on/off" data-i18n-title="musicTitle" data-i18n-aria="musicTitle">🎵</button>
@@ -230,26 +230,32 @@
     </div>
   </section>
 
-  <!-- TOOLS -->
+  <!-- TOOLS HUB -->
   <section id="tools" class="hidden">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-tag" data-i18n="toolsTag">টুলস</span>
-        <h2><span data-i18n="toolsH1">ফ্রি</span> <span class="grad-text" data-i18n="toolsH2">টুলস</span></h2>
-        <p data-i18n="toolsSub">ব্রাউজারেই চলে — কোনো সাইন-আপ নেই, কোনো ডেটা কোথাও যায় না। 🧰</p>
+        <h2><span data-i18n="toolsH1">সব</span> <span class="grad-text" data-i18n="toolsH2">টুলস</span></h2>
+        <p data-i18n="toolsSub">সব টুল ব্রাউজারেই চলে — কোনো সাইন-আপ নেই, কোনো ডেটা কোথাও যায় না। 🧰</p>
       </div>
-      <div class="tool-tabs reveal" role="tablist">
-        <button class="tool-tab active" data-tool="pw" role="tab" data-i18n="toolPw">🔐 পাসওয়ার্ড</button>
-        <button class="tool-tab" data-tool="qr" role="tab" data-i18n="toolQr">📱 QR কোড</button>
-        <button class="tool-tab" data-tool="unit" role="tab" data-i18n="toolUnit">📏 একক রূপান্তর</button>
-        <button class="tool-tab" data-tool="split" role="tab" data-i18n="toolSplit">🧾 বিল ভাগ</button>
+      <div id="cdChip" class="cd-chip reveal" hidden></div>
+      <div class="hub-search reveal"><input type="search" id="toolSearch" data-i18n-ph="toolSearchPh" placeholder="টুল খুঁজুন… (যেমন: qr, বিল)"></div>
+      <div class="tool-grid" id="toolGrid"></div>
+      <p class="panel-note" style="text-align:center;margin-top:16px" data-i18n="toolMoreNote">নতুন টুল আসছে — তোমার পছন্দের টুলটার কথা বলো!</p>
+    </div>
+  </section>
+
+  <!-- TOOL MODAL -->
+  <div id="toolModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="tm-card">
+      <div class="tm-head">
+        <h3 id="tmTitle" data-i18n="toolWord">Tool</h3>
+        <button class="pm-close" id="tmClose" aria-label="Close" data-i18n-aria="closeTitle">✕</button>
       </div>
-      <div class="glass tool-box reveal">
+      <div class="tm-body">
         <!-- password -->
-        <div class="tool-pane active" id="tpPw">
-          <div class="row2">
-            <div class="p-field"><label data-i18n="pwLen">দৈর্ঘ্য</label><input type="range" id="pwLen" min="8" max="40" value="16" step="1"><span class="tool-out" id="pwLenOut">16</span></div>
-          </div>
+        <div class="tm-pane" id="tpPw">
+          <div class="p-field"><label data-i18n="pwLen">দৈর্ঘ্য</label><input type="range" id="pwLen" min="8" max="40" value="16"><span class="tool-out" id="pwLenOut">16</span></div>
           <div class="tool-toggles">
             <label><input type="checkbox" id="pwUpper" checked> A-Z</label>
             <label><input type="checkbox" id="pwLower" checked> a-z</label>
@@ -262,41 +268,156 @@
           <button class="mini-btn" id="pwNew" style="width:100%" data-i18n="pwNew">🎲 নতুন পাসওয়ার্ড</button>
         </div>
         <!-- qr -->
-        <div class="tool-pane" id="tpQr">
+        <div class="tm-pane" id="tpQr">
           <div class="p-field"><label data-i18n="qrLabel">লিংক বা লেখা</label><input type="text" id="qrIn" placeholder="https://asinanisaniasi-sys.github.io/Sani/"></div>
           <div class="qr-wrap"><canvas id="qrCanvas" width="240" height="240" aria-label="QR code"></canvas></div>
           <div class="row1"><button class="mini-btn" id="qrDl" data-i18n="qrDownload">⬇ PNG ডাউনলোড</button><button class="mini-btn" id="qrWa" data-i18n="qrSite">🔗 সাইটের QR</button></div>
         </div>
         <!-- unit -->
-        <div class="tool-pane" id="tpUnit">
-          <div class="unit-row">
-            <input type="number" id="unitIn" value="1" step="any" inputmode="decimal">
-            <select id="unitFrom"></select>
-            <span class="unit-arrow">→</span>
-            <select id="unitTo"></select>
-          </div>
+        <div class="tm-pane" id="tpUnit">
+          <div class="unit-row"><input type="number" id="unitIn" value="1" step="any" inputmode="decimal"><select id="unitFrom"></select><span class="unit-arrow">→</span><select id="unitTo"></select></div>
           <p class="unit-out" id="unitOut">—</p>
           <div class="unit-kinds">
             <button class="mini-btn on" data-kind="length" data-i18n="uLength">দৈর্ঘ্য</button>
             <button class="mini-btn" data-kind="weight" data-i18n="uWeight">ওজন</button>
             <button class="mini-btn" data-kind="data" data-i18n="uData">ডেটা</button>
+            <button class="mini-btn" data-kind="temp" data-i18n="uTemp">তাপমাত্রা</button>
           </div>
         </div>
         <!-- split -->
-        <div class="tool-pane" id="tpSplit">
+        <div class="tm-pane" id="tpSplit">
           <div class="row2">
-            <div class="p-field"><label data-i18n="spBill">বিল (৳)</label><input type="number" id="spBill" value="1200" inputmode="decimal" min="0"></div>
+            <div class="p-field"><label data-i18n="spBill">বিল (৳)</label><input type="number" id="spBill" value="1200" min="0" inputmode="decimal"></div>
             <div class="p-field"><label data-i18n="spPeople">কতজন</label><input type="number" id="spPeople" value="4" min="1" inputmode="numeric"></div>
           </div>
-          <div class="p-field"><label data-i18n="spTip">টিপ %</label><input type="range" id="spTip" min="0" max="30" value="0" step="1"><span class="tool-out" id="spTipOut">0%</span></div>
-          <div class="split-out">
-            <div><small data-i18n="spEach">প্রতিজনে</small><b id="spEach">—</b></div>
-            <div><small data-i18n="spTotal">মোট</small><b id="spTotal">—</b></div>
+          <div class="p-field"><label data-i18n="spTip">টিপ %</label><input type="range" id="spTip" min="0" max="30" value="0"><span class="tool-out" id="spTipOut">0%</span></div>
+          <div class="split-out"><div><small data-i18n="spEach">প্রতিজনে</small><b id="spEach">—</b></div><div><small data-i18n="spTotal">মোট</small><b id="spTotal">—</b></div></div>
+        </div>
+        <!-- text tools -->
+        <div class="tm-pane" id="tpText">
+          <textarea id="txIn" rows="5" data-i18n-ph="txPh" placeholder="এখানে লেখো…"></textarea>
+          <div class="tm-btns">
+            <button class="mini-btn" data-tx="upper" data-i18n="txUpper">ABC বড় হাত</button>
+            <button class="mini-btn" data-tx="lower" data-i18n="txLower">abc ছোট হাত</button>
+            <button class="mini-btn" data-tx="title" data-i18n="txTitle">Aa Title Case</button>
+            <button class="mini-btn" data-tx="trim" data-i18n="txTrim">✂️ বাড়তি স্পেস</button>
+            <button class="mini-btn" data-tx="dup" data-i18n="txDup">🧹 ডুপ্লিকেট লাইন</button>
+            <button class="mini-btn" data-tx="sort" data-i18n="txSort">🔤 লাইন সাজাও</button>
+            <button class="mini-btn" data-tx="word" data-i18n="txCount">🔢 শব্দ গণনা</button>
+            <button class="mini-btn" data-tx="copy" data-i18n="copy">কপি</button>
           </div>
+          <p class="panel-note" id="txStat"></p>
+        </div>
+        <!-- colour -->
+        <div class="tm-pane" id="tpColor">
+          <div class="tm-btns">
+            <div class="p-field" style="flex:1"><label data-i18n="colPick">রঙ বাছো</label><input type="color" id="colIn" value="#8b5cf6"></div>
+            <button class="mini-btn" id="colRandom" data-i18n="colRandom">🎲 র‍্যান্ডম</button>
+          </div>
+          <p class="unit-out" id="colHex">#8B5CF6</p>
+          <div class="shade-row" id="shadeRow"></div>
+          <p class="panel-note" data-i18n="colNote">যেকোনো শেডে চাপ দিলে HEX কপি হবে।</p>
+        </div>
+        <!-- age / date -->
+        <div class="tm-pane" id="tpAge">
+          <div class="p-field"><label data-i18n="ageDob">জন্ম তারিখ</label><input type="date" id="ageDob"></div>
+          <div class="split-out"><div><small data-i18n="ageYears">বয়স</small><b id="ageOut">—</b></div><div><small data-i18n="ageDays">মোট দিন</small><b id="ageDays">—</b></div></div>
+          <p class="panel-note" id="ageNext"></p>
+          <hr class="tm-hr">
+          <div class="p-field"><label data-i18n="dateDiff">দুই তারিখের পার্থক্য</label><input type="date" id="dateA"><input type="date" id="dateB"></div>
+          <p class="unit-out" id="dateDiffOut">—</p>
+        </div>
+        <!-- EMI -->
+        <div class="tm-pane" id="tpEmi">
+          <div class="p-field"><label data-i18n="emiAmt">ঋণের পরিমাণ (৳)</label><input type="number" id="emiAmt" value="100000" min="0"></div>
+          <div class="p-field"><label data-i18n="emiRate">বার্ষিক সুদ %</label><input type="number" id="emiRate" value="9" step="0.1" min="0"></div>
+          <div class="p-field"><label data-i18n="emiMonths">কত মাস</label><input type="number" id="emiMonths" value="24" min="1"></div>
+          <div class="split-out"><div><small data-i18n="emiMonthly">মাসিক কিস্তি</small><b id="emiOut">—</b></div><div><small data-i18n="emiTotal">মোট পরিশোধ</small><b id="emiTotalOut">—</b></div></div>
+          <p class="panel-note" id="emiInterest"></p>
+        </div>
+        <!-- GPA -->
+        <div class="tm-pane" id="tpGpa">
+          <div id="gpaRows"></div>
+          <div class="tm-btns">
+            <button class="mini-btn" id="gpaAdd" data-i18n="gpaAdd">+ বিষয় যোগ করো</button>
+            <button class="mini-btn" id="gpaCalc" data-i18n="calc">হিসাব করো</button>
+          </div>
+          <p class="unit-out" id="gpaOut">—</p>
+          <p class="panel-note" id="gpaNote"></p>
+        </div>
+        <!-- image compressor -->
+        <div class="tm-pane" id="tpImage">
+          <div class="p-field"><label data-i18n="imgPick">ছবি বাছো</label><input type="file" id="imgFile" accept="image/*"></div>
+          <div class="p-field"><label data-i18n="imgQuality">কোয়ালিটি</label><input type="range" id="imgQ" min="30" max="95" value="75"><span class="tool-out" id="imgQOut">75%</span></div>
+          <div class="tm-pane-img"><canvas id="imgCanvas"></canvas></div>
+          <p class="panel-note" id="imgStat"></p>
+          <button class="mini-btn" id="imgDl" style="width:100%" data-i18n="imgDownload">⬇ ছোট ছবি ডাউনলোড</button>
+        </div>
+        <!-- json -->
+        <div class="tm-pane" id="tpJson">
+          <textarea id="jsIn" rows="7" spellcheck="false" placeholder='{"hello":"world"}'></textarea>
+          <div class="tm-btns">
+            <button class="mini-btn" id="jsPretty" data-i18n="jsPretty">✨ ফরম্যাট</button>
+            <button class="mini-btn" id="jsMin" data-i18n="jsMin">🗜️ মিনিফাই</button>
+            <button class="mini-btn" id="jsCopy" data-i18n="copy">কপি</button>
+          </div>
+          <p class="panel-note" id="jsStat"></p>
+        </div>
+        <!-- base64 -->
+        <div class="tm-pane" id="tpBase">
+          <textarea id="bIn" rows="4" data-i18n-ph="bPh" placeholder="লেখা বা Base64…"></textarea>
+          <div class="tm-btns">
+            <button class="mini-btn" id="bEnc" data-i18n="bEnc">এনকোড</button>
+            <button class="mini-btn" id="bDec" data-i18n="bDec">ডিকোড</button>
+            <button class="mini-btn" id="bCopy" data-i18n="copy">কপি</button>
+          </div>
+          <textarea id="bOut" rows="4" readonly></textarea>
+        </div>
+        <!-- percentage -->
+        <div class="tm-pane" id="tpPct">
+          <div class="p-field"><label data-i18n="pctOf">কত %</label><input type="number" id="pA" value="20"><input type="number" id="pB" value="1500"></div>
+          <p class="unit-out" id="pctOut">—</p>
+          <div class="p-field"><label data-i18n="pctChange">পরিবর্তন</label><input type="number" id="pcA" value="100"><input type="number" id="pcB" value="125"></div>
+          <p class="unit-out" id="pcOut">—</p>
+        </div>
+        <!-- countdown -->
+        <div class="tm-pane" id="tpCount">
+          <div class="p-field"><label data-i18n="cdDate">কোন তারিখ</label><input type="date" id="cdDate"><input type="time" id="cdTime" value="00:00"></div>
+          <div class="split-out"><div><small data-i18n="cdLeft">বাকি আছে</small><b id="cdOut">—</b></div><div><small data-i18n="cdWeekday">বার</small><b id="cdDay">—</b></div></div>
+          <button class="mini-btn" id="cdSave" style="width:100%" data-i18n="cdSave">📌 সেভ করো (কাউন্টডাউন)</button>
+        </div>
+        <!-- random -->
+        <div class="tm-pane" id="tpRandom">
+          <div class="p-field"><label data-i18n="rndMin">সর্বনিম্ন</label><input type="number" id="rndMin" value="1"></div>
+          <div class="p-field"><label data-i18n="rndMax">সর্বোচ্চ</label><input type="number" id="rndMax" value="100"></div>
+          <button class="mini-btn" id="rndGo" style="width:100%" data-i18n="rndGo">🎲 সংখ্যা বাছো</button>
+          <p class="unit-out" id="rndOut">—</p>
+          <hr class="tm-hr">
+          <p class="panel-note" data-i18n="rndListNote">নিচে নাম/আইটেম দাও (প্রতি লাইনে একটা) — এলোমেলো করে একজনকে বাছবে:</p>
+          <textarea id="rndList" rows="4" placeholder="Karim&#10;Rahim&#10;Sadia"></textarea>
+          <button class="mini-btn" id="rndPick" style="width:100%" data-i18n="rndPick">🎯 একজনকে বাছো</button>
+          <p class="unit-out" id="rndPickOut">—</p>
+        </div>
+        <!-- UTM -->
+        <div class="tm-pane" id="tpUtm">
+          <div class="p-field"><label data-i18n="utmUrl">লিংক</label><input type="text" id="utmUrl" placeholder="https://example.com/page"></div>
+          <div class="p-field"><label data-i18n="utmSource">source</label><input type="text" id="utmSrc" placeholder="facebook"></div>
+          <div class="p-field"><label data-i18n="utmMedium">medium</label><input type="text" id="utmMed" placeholder="social"></div>
+          <div class="p-field"><label data-i18n="utmCampaign">campaign</label><input type="text" id="utmCamp" placeholder="launch"></div>
+          <p class="unit-out" id="utmOut" style="font-size:.95rem">—</p>
+          <button class="mini-btn" id="utmCopy" style="width:100%" data-i18n="copy">কপি</button>
+        </div>
+        <!-- bmi -->
+        <div class="tm-pane" id="tpBmi">
+          <div class="p-field"><label data-i18n="bmiH">উচ্চতা (cm)</label><input type="number" id="bmiH" value="170"></div>
+          <div class="p-field"><label data-i18n="bmiW">ওজন (kg)</label><input type="number" id="bmiW" value="65"></div>
+          <button class="mini-btn" id="bmiGo" style="width:100%" data-i18n="calc">হিসাব করো</button>
+          <p class="unit-out" id="bmiOut">—</p>
+          <p class="panel-note" id="bmiNote"></p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- FAQ -->
   <section id="faq">
@@ -777,6 +898,7 @@ const DEFAULT_STATE = {
   syncUrl: "",
   syncToken: "",
   liveVoice: false,
+  countdown: "",
   palette: true,
   chatMemory: true,
   streamReplies: true,
@@ -1029,6 +1151,7 @@ function applyLang(){
   if(typeof syncChipLang === "function") syncChipLang();
   if(typeof paintFun === "function") paintFun();
   if(typeof refreshTools === "function") refreshTools();
+  if(typeof renderCountdownBtn === "function") renderCountdownBtn();
   const so = $("syncOut"); if(so && !so.dataset.live) so.textContent = t("syncHint");
   if(typeof startTyping === "function") startTyping();
   document.title = (state.name || "Sani") + (L === "bn" ? " — পোর্টফোলিও" : " — Portfolio");
@@ -2828,6 +2951,7 @@ function drawQR(text){
 /* ---------- 3. unit converter ---------- */
 const UNITS = {
   length: { m:1, km:1000, cm:0.01, mm:0.001, mile:1609.344, ft:0.3048, in:0.0254, gaz:0.9144 },
+  temp:   { "°C":1, "°F":1, K:1 },
   weight: { kg:1, g:0.001, ton:1000, lb:0.45359237, oz:0.028349523, man:37.3242 },
   data:   { MB:1, KB:0.001, GB:1000, TB:1e6, Mbit:0.125 }
 };
@@ -2843,6 +2967,12 @@ function unitCalc(){
   const v = parseFloat($("unitIn").value);
   const from = $("unitFrom").value, to = $("unitTo").value;
   if(!isFinite(v)){ $("unitOut").textContent = "—"; return; }
+  if(unitKind === "temp"){
+    let c = from === "°C" ? v : from === "°F" ? (v - 32) * 5/9 : v - 273.15;
+    const res = to === "°C" ? c : to === "°F" ? c * 9/5 + 32 : c + 273.15;
+    $("unitOut").textContent = bnDigits(v) + " " + from + " = " + bnDigits((+res.toFixed(2)).toString()) + " " + to;
+    return;
+  }
   const base = v * UNITS[unitKind][from];
   const res = base / UNITS[unitKind][to];
   const pretty = Math.abs(res) >= 1e6 || (Math.abs(res) < 1e-4 && res !== 0)
@@ -2860,45 +2990,358 @@ function splitCalc(){
   $("spTotal").textContent = "৳" + bnDigits(total.toFixed(2));
   $("spEach").textContent = "৳" + bnDigits((total/people).toFixed(2));
 }
-function initTools(){
-  if(!$("tpPw")) return;
-  document.querySelectorAll(".tool-tab").forEach(b => b.onclick = () => {
-    document.querySelectorAll(".tool-tab").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    document.querySelectorAll(".tool-pane").forEach(p => p.classList.toggle("active", p.id === "tp" + b.dataset.tool[0].toUpperCase() + b.dataset.tool.slice(1)));
-    if(b.dataset.tool === "qr") drawQR($("qrIn").value.trim() || location.href);
-    if(b.dataset.tool === "unit") unitFill();
+/* saved countdown shows as a chip inside the Tools hub */
+function renderCountdownBtn(){
+  const chip = $("cdChip"); if(!chip) return;
+  if(!state.countdown){ chip.hidden = true; chip.innerHTML = ""; return; }
+  const t0 = new Date(state.countdown), diff = t0 - Date.now();
+  const abs = Math.abs(diff), d = Math.floor(abs/86400000), h = Math.floor(abs%86400000/3600000);
+  chip.hidden = false;
+  chip.innerHTML = `⏳ ${esc(t("cdSavedChip"))} <b>${bnDigits(d)}d ${bnDigits(h)}h</b> · ${t0.toLocaleDateString(lang()==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short"})}`;
+}
+setInterval(() => { if($("cdChip") && !$("cdChip").hidden) renderCountdownBtn(); }, 60000);
+/* ---------- tool registry (hub) ---------- */
+const TOOL_LIST = [
+  { id:"pw",     ic:"🔐", k1:"toolPw1",     k2:"toolPw2" },
+  { id:"qr",     ic:"📱", k1:"toolQr1",     k2:"toolQr2" },
+  { id:"unit",   ic:"📏", k1:"toolUnit1",   k2:"toolUnit2" },
+  { id:"split",  ic:"🧾", k1:"toolSplit1",  k2:"toolSplit2" },
+  { id:"text",   ic:"🔤", k1:"toolText1",   k2:"toolText2" },
+  { id:"color",  ic:"🎨", k1:"toolColor1",  k2:"toolColor2" },
+  { id:"age",    ic:"📅", k1:"toolAge1",    k2:"toolAge2" },
+  { id:"emi",    ic:"🏦", k1:"toolEmi1",    k2:"toolEmi2" },
+  { id:"gpa",    ic:"🎓", k1:"toolGpa1",    k2:"toolGpa2" },
+  { id:"image",  ic:"🖼️", k1:"toolImage1",  k2:"toolImage2" },
+  { id:"json",   ic:"📊", k1:"toolJson1",   k2:"toolJson2" },
+  { id:"base",   ic:"🔗", k1:"toolBase1",   k2:"toolBase2" },
+  { id:"pct",    ic:"💯", k1:"toolPct1",    k2:"toolPct2" },
+  { id:"count",  ic:"⏳", k1:"toolCount1",  k2:"toolCount2" },
+  { id:"random", ic:"🎲", k1:"toolRandom1", k2:"toolRandom2" },
+  { id:"utm",    ic:"📈", k1:"toolUtm1",    k2:"toolUtm2" },
+  { id:"bmi",    ic:"⚖️", k1:"toolBmi1",    k2:"toolBmi2" }
+];
+let curTool = "pw";
+function renderToolGrid(){
+  const grid = $("toolGrid"); if(!grid) return;
+  const q = ($("toolSearch") && $("toolSearch").value || "").trim().toLowerCase();
+  grid.innerHTML = TOOL_LIST.map(x => {
+    const n = t(x.k1), d = t(x.k2);
+    const hay = (n + " " + d + " " + x.id).toLowerCase();
+    if(q && hay.indexOf(q) < 0) return "";
+    return `<button class="tool-card" data-tool="${x.id}"><span class="tc-ic">${x.ic}</span><b>${esc(n)}</b><small>${esc(d)}</small></button>`;
+  }).join("") || `<p style="color:var(--muted);text-align:center;grid-column:1/-1">${esc(t("toolNoHit"))}</p>`;
+  grid.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => openTool(b.dataset.tool));
+}
+function openTool(id){
+  curTool = id;
+  const meta = TOOL_LIST.find(x => x.id === id) || TOOL_LIST[0];
+  $("tmTitle").textContent = meta.ic + " " + t(meta.k1);
+  document.querySelectorAll(".tm-pane").forEach(p => p.classList.toggle("active", p.id === "tp" + id[0].toUpperCase() + id.slice(1)));
+  $("toolModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if(id === "pw") pwMake();
+  if(id === "qr") drawQR(($("qrIn").value || "").trim() || location.href);
+  if(id === "unit") unitFill();
+  if(id === "split") splitCalc();
+  if(id === "color") colorRender();
+  if(id === "age") ageCalc();
+  if(id === "emi") emiCalc();
+  if(id === "gpa") gpaRender();
+  if(id === "pct") pctCalc();
+  if(id === "count") cdCalc();
+  if(id === "utm") utmCalc();
+  if(id === "bmi") bmiCalc();
+  if(id === "text") txStat();
+}
+function closeTool(){ $("toolModal").classList.remove("open"); document.body.style.overflow = ""; }
+/* ---------- text tools ---------- */
+function txStat(){
+  const v = $("txIn").value;
+  const words = v.trim() ? v.trim().split(/\s+/).length : 0;
+  $("txStat").textContent = `${bnDigits(v.length)} ${t("txChars")} · ${bnDigits(words)} ${t("txWords")}`;
+}
+function txRun(kind){
+  const el = $("txIn");
+  let v = el.value;
+  if(kind === "upper") v = v.toUpperCase();
+  else if(kind === "lower") v = v.toLowerCase();
+  else if(kind === "title") v = v.toLowerCase().replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase());
+  else if(kind === "trim") v = v.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").replace(/^ +| +$/gm, "").trim();
+  else if(kind === "dup") { const seen = new Set(); v = v.split("\n").filter(l => { const k = l.trim(); if(seen.has(k)) return false; seen.add(k); return true; }).join("\n"); }
+  else if(kind === "sort") v = v.split("\n").sort((a, b) => a.localeCompare(b, "bn")).join("\n");
+  else if(kind === "word") { txStat(); toast(t("txWords") + ": " + bnDigits(v.trim() ? v.trim().split(/\s+/).length : 0)); return; }
+  else if(kind === "copy") { copyText(v); return; }
+  el.value = v; txStat();
+}
+/* ---------- colour ---------- */
+function hexToHsl(hex){
+  let r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+  const max = Math.max(r,g,b), min = Math.min(r,g,b); let h = 0, s = 0; const l = (max+min)/2;
+  if(max !== min){ const d = max-min; s = l > .5 ? d/(2-max-min) : d/(max+min);
+    h = max === r ? ((g-b)/d + (g < b ? 6 : 0)) : max === g ? (b-r)/d + 2 : (r-g)/d + 4; h /= 6; }
+  return [h*360, s*100, l*100];
+}
+function hslToHex(h,s,l){
+  s/=100; l/=100;
+  const k = n => (n + h/30) % 12, a = s * Math.min(l, 1-l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n)-3, Math.min(9-k(n), 1)));
+  const to = x => Math.round(255*x).toString(16).padStart(2,"0");
+  return "#" + to(f(0)) + to(f(8)) + to(f(4));
+}
+function colorRender(){
+  const hex = ($("colIn").value || "#8b5cf6").toUpperCase();
+  $("colHex").textContent = hex;
+  const [h,s,l] = hexToHsl(hex);
+  const stops = [95,85,75,65,55,45,35,25,15];
+  $("shadeRow").innerHTML = stops.map(v => `<button class="shade" data-hex="${hslToHex(h,s,v)}" style="background:${hslToHex(h,s,v)}" title="HEX"><span>${v}</span></button>`).join("")
+    + `<button class="shade" data-hex="${hslToHex((h+180)%360,s,l)}" style="background:${hslToHex((h+180)%360,s,l)}" title="Complement"><span>±180</span></button>`;
+  $("shadeRow").querySelectorAll("[data-hex]").forEach(b => b.onclick = () => copyText(b.dataset.hex));
+}
+/* ---------- age / date ---------- */
+function ageCalc(){
+  const dob = $("ageDob").value;
+  if(!dob){ $("ageOut").textContent = "—"; $("ageDays").textContent = "—"; $("ageNext").textContent = ""; }
+  else {
+    const d = new Date(dob + "T00:00:00"), now = new Date();
+    if(d > now){ $("ageOut").textContent = "—"; $("ageDays").textContent = "—"; $("ageNext").textContent = t("ageFuture"); }
+    else {
+      let y = now.getFullYear() - d.getFullYear();
+      let m = now.getMonth() - d.getMonth();
+      let dd = now.getDate() - d.getDate();
+      if(dd < 0){ m--; dd += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+      if(m < 0){ y--; m += 12; }
+      $("ageOut").textContent = `${bnDigits(y)} ${t("ageY")} ${bnDigits(m)} ${t("ageM")}`;
+      $("ageDays").textContent = bnDigits(Math.floor((now - d) / 86400000));
+      const next = new Date(now.getFullYear(), d.getMonth(), d.getDate());
+      if(next < new Date(now.getFullYear(), now.getMonth(), now.getDate())) next.setFullYear(now.getFullYear() + 1);
+      const days = Math.ceil((next - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      $("ageNext").textContent = t("ageNextBirthday") + " " + bnDigits(days) + " " + t("ageDaysWord");
+    }
+  }
+  const A = $("dateA").value, B = $("dateB").value;
+  if(A && B){
+    const diff = Math.round((new Date(B) - new Date(A)) / 86400000);
+    $("dateDiffOut").textContent = bnDigits(Math.abs(diff)) + " " + t("ageDaysWord") + (diff < 0 ? " (" + t("datePast") + ")" : "");
+  } else $("dateDiffOut").textContent = "—";
+}
+/* ---------- EMI ---------- */
+function emiCalc(){
+  const P = Math.max(0, parseFloat($("emiAmt").value) || 0);
+  const r = Math.max(0, parseFloat($("emiRate").value) || 0) / 1200;
+  const n = Math.max(1, parseInt($("emiMonths").value, 10) || 1);
+  const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  $("emiOut").textContent = "৳" + bnDigits(emi.toFixed(2));
+  $("emiTotalOut").textContent = "৳" + bnDigits((emi * n).toFixed(2));
+  $("emiInterest").textContent = t("emiInterestWord") + ": ৳" + bnDigits((emi * n - P).toFixed(2));
+}
+/* ---------- GPA ---------- */
+const GPA_GRADE = { "A+":5, "A":4, "A-":3.5, "B":3, "C":2, "D":1, "F":0 };
+function gpaRender(){
+  const wrap = $("gpaRows");
+  const rows = wrap.querySelectorAll(".gpa-row").length || 3;
+  wrap.innerHTML = Array.from({length: rows}, (_, i) => {
+    const prev = wrap.querySelector(`.gpa-row[data-i="${i}"]`);
+    return `<div class="gpa-row" data-i="${i}">
+      <span>${bnDigits(i + 1)}</span>
+      <select class="gpa-grade">${Object.keys(GPA_GRADE).map(g => `<option value="${g}">${g}</option>`).join("")}</select>
+      <input type="number" class="gpa-credit" value="1" min="0" step="0.5" aria-label="credit">
+    </div>`;
+  }).join("");
+}
+function gpaAdd(){ $("gpaRows").insertAdjacentHTML("beforeend", `<div class="gpa-row" data-i="0"><span>${bnDigits($("gpaRows").querySelectorAll(".gpa-row").length + 1)}</span><select class="gpa-grade">${Object.keys(GPA_GRADE).map(g => `<option value="${g}">${g}</option>`).join("")}</select><input type="number" class="gpa-credit" value="1" min="0" step="0.5" aria-label="credit"></div>`); }
+function gpaCalc(){
+  let pts = 0, cr = 0, fail = false;
+  $("gpaRows").querySelectorAll(".gpa-row").forEach(r => {
+    const g = r.querySelector(".gpa-grade").value, c = parseFloat(r.querySelector(".gpa-credit").value) || 0;
+    pts += GPA_GRADE[g] * c; cr += c;
+    if(GPA_GRADE[g] === 0) fail = true;
   });
+  if(!cr){ $("gpaOut").textContent = "—"; $("gpaNote").textContent = t("gpaNoCredit"); return; }
+  const gpa = pts / cr;
+  $("gpaOut").textContent = "GPA " + bnDigits(gpa.toFixed(2)) + " / 5.00";
+  const lettermap = [[4.75,"A+"],[4.25,"A"],[3.75,"A-"],[3,"B"],[2,"C"],[1,"D"],[0,"F"]];
+  const lg = fail ? "F" : (lettermap.find(([min]) => gpa >= min) || [0,"F"])[1];
+  $("gpaNote").textContent = t("gpaGrade") + ": " + lg + " · " + bnDigits(cr) + " " + t("gpaCredits");
+}
+/* ---------- percentage ---------- */
+function pctCalc(){
+  const a = parseFloat($("pA").value) || 0, b = parseFloat($("pB").value) || 0;
+  $("pctOut").textContent = bnDigits(a) + "% " + t("pctOfWord") + " " + bnDigits(b) + " = " + bnDigits((a * b / 100).toFixed(2));
+  const c = parseFloat($("pcA").value) || 0, d = parseFloat($("pcB").value) || 0;
+  if(!c){ $("pcOut").textContent = "—"; return; }
+  const ch = ((d - c) / c) * 100;
+  $("pcOut").textContent = (ch >= 0 ? "+" : "") + bnDigits(ch.toFixed(2)) + "% " + t(ch >= 0 ? "pctUp" : "pctDown");
+}
+/* ---------- countdown ---------- */
+function cdCalc(){
+  if(!$("cdDate").value){ $("cdOut").textContent = "—"; $("cdDay").textContent = "—"; return; }
+  const t0 = new Date($("cdDate").value + "T" + ($("cdTime").value || "00:00"));
+  const diff = t0 - Date.now();
+  const abs = Math.abs(diff);
+  const d = Math.floor(abs / 86400000), h = Math.floor(abs % 86400000 / 3600000), mi = Math.floor(abs % 3600000 / 60000);
+  $("cdOut").textContent = (diff < 0 ? t("cdAgo") + " " : "") + bnDigits(d) + "d " + bnDigits(h) + "h " + bnDigits(mi) + "m";
+  $("cdDay").textContent = t0.toLocaleDateString(lang() === "bn" ? "bn-BD" : "en-GB", { weekday:"long", day:"numeric", month:"short" });
+}
+/* ---------- random ---------- */
+function rndInt(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function rndGo(){
+  const a = Math.ceil(parseFloat($("rndMin").value) || 0), b = Math.floor(parseFloat($("rndMax").value) || 100);
+  $("rndOut").textContent = bnDigits(b < a ? a : rndInt(a, b));
+}
+function rndPick(){
+  const items = $("rndList").value.split("\n").map(x => x.trim()).filter(Boolean);
+  $("rndPickOut").textContent = items.length ? "👉 " + items[rndInt(0, items.length - 1)] : "—";
+}
+/* ---------- UTM ---------- */
+function utmCalc(){
+  const url = $("utmUrl").value.trim();
+  if(!url){ $("utmOut").textContent = "—"; return; }
+  let u;
+  try{ u = new URL(/^https?:\/\//i.test(url) ? url : "https://" + url); }catch(e){ $("utmOut").textContent = t("utmBad"); return; }
+  if($("utmSrc").value.trim()) u.searchParams.set("utm_source", $("utmSrc").value.trim());
+  if($("utmMed").value.trim()) u.searchParams.set("utm_medium", $("utmMed").value.trim());
+  if($("utmCamp").value.trim()) u.searchParams.set("utm_campaign", $("utmCamp").value.trim());
+  $("utmOut").textContent = u.toString();
+}
+/* ---------- BMI ---------- */
+function bmiCalc(){
+  const h = parseFloat($("bmiH").value) || 0, w = parseFloat($("bmiW").value) || 0;
+  if(h <= 0 || w <= 0){ $("bmiOut").textContent = "—"; $("bmiNote").textContent = ""; return; }
+  const bmi = w / Math.pow(h / 100, 2);
+  $("bmiOut").textContent = "BMI " + bnDigits(bmi.toFixed(1));
+  $("bmiNote").textContent = bmi < 18.5 ? t("bmiLow") : bmi < 25 ? t("bmiNormal") : bmi < 30 ? t("bmiHigh") : t("bmiVeryHigh");
+}
+/* ---------- JSON ---------- */
+function jsonRun(min){
+  const out = $("jsIn");
+  try{
+    const v = JSON.parse(out.value);
+    out.value = min ? JSON.stringify(v) : JSON.stringify(v, null, 2);
+    $("jsStat").textContent = t("jsOk");
+  }catch(e){ $("jsStat").textContent = "❌ " + e.message; }
+}
+/* ---------- Base64 (UTF-8 safe) ---------- */
+const b64enc = s => btoa(String.fromCharCode(...utf8Bytes(s)));
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+/* ---------- image compressor ---------- */
+let imgReady = null;
+function imgHandle(file){
+  if(!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const cv2 = $("imgCanvas");
+    cv2.width = Math.round(img.width * scale);
+    cv2.height = Math.round(img.height * scale);
+    cv2.getContext("2d").drawImage(img, 0, 0, cv2.width, cv2.height);
+    imgReady = { name: file.name.replace(/\.[^.]+$/, ""), orig: file.size, scale };
+    imgDraw();
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => toast(t("qrFail"));
+  img.src = url;
+}
+function imgDraw(){
+  const cv2 = $("imgCanvas");
+  if(!cv2 || !imgReady) return;
+  const q = (+$("imgQ").value) / 100;
+  $("imgQOut").textContent = bnDigits($("imgQ").value) + "%";
+  cv2.toBlob(blob => {
+    if(!blob) return;
+    imgReady.blob = blob;
+    $("imgStat").textContent = `${bnDigits((imgReady.orig/1024).toFixed(0))} KB → ${bnDigits((blob.size/1024).toFixed(0))} KB · ${bnDigits(cv2.width)}×${bnDigits(cv2.height)}`;
+  }, "image/jpeg", q);
+}
+/* ---------- wiring ---------- */
+function initTools(){
+  if(!$("toolGrid")) return;
+  if($("toolsBtn")) $("toolsBtn").onclick = () => { location.hash = "#tools"; };
+  if($("toolSearch")) $("toolSearch").oninput = renderToolGrid;
+  if($("tmClose")) $("tmClose").onclick = closeTool;
+  if($("toolModal")) $("toolModal").addEventListener("click", e => { if(e.target.id === "toolModal") closeTool(); });
+  addEventListener("keydown", e => { if(e.key === "Escape" && $("toolModal") && $("toolModal").classList.contains("open")) closeTool(); });
+  /* password */
   ["pwLen","pwUpper","pwLower","pwNum","pwSym"].forEach(id => { const el = $(id); if(el) el.oninput = el.onchange = pwMake; });
-  $("pwNew").onclick = pwMake;
-  $("pwCopy").onclick = () => copyText($("pwOut").value);
-  $("qrIn").oninput = () => drawQR($("qrIn").value.trim() || location.href);
-  $("qrDl").onclick = () => {
-    const cv = $("qrCanvas");
+  if($("pwNew")) $("pwNew").onclick = pwMake;
+  if($("pwCopy")) $("pwCopy").onclick = () => copyText($("pwOut").value);
+  /* qr */
+  if($("qrIn")) $("qrIn").oninput = () => drawQR($("qrIn").value.trim() || location.href);
+  if($("qrDl")) $("qrDl").onclick = () => {
     try{
-      const a = document.createElement("a");
-      a.href = cv.toDataURL("image/png"); a.download = "sani-qr.png"; a.click();
+      const a2 = document.createElement("a");
+      a2.href = $("qrCanvas").toDataURL("image/png"); a2.download = "sani-qr.png"; a2.click();
       toast(t("qrSaved"));
     }catch(e){ toast(t("qrFail")); }
   };
-  $("qrWa").onclick = () => { $("qrIn").value = location.origin + location.pathname; drawQR($("qrIn").value); };
-  ["unitIn","unitFrom","unitTo"].forEach(id => $(id).addEventListener("input", unitCalc));
-  $("unitFrom").addEventListener("change", unitCalc); $("unitTo").addEventListener("change", unitCalc);
+  if($("qrWa")) $("qrWa").onclick = () => { $("qrIn").value = location.origin + location.pathname; drawQR($("qrIn").value); };
+  /* units */
+  ["unitIn","unitFrom","unitTo"].forEach(id => { const el = $(id); if(el){ el.addEventListener("input", unitCalc); el.addEventListener("change", unitCalc); } });
   document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => {
     document.querySelectorAll("[data-kind]").forEach(x => x.classList.remove("on"));
     b.classList.add("on"); unitKind = b.dataset.kind; unitFill();
   });
-  ["spBill","spPeople","spTip"].forEach(id => {
-    const el = $(id); if(!el) return;
-    el.addEventListener("input", splitCalc); el.addEventListener("change", splitCalc);
-  });
-  pwMake(); drawQR(location.origin + location.pathname); unitFill(); splitCalc();
+  /* split */
+  ["spBill","spPeople","spTip"].forEach(id => { const el = $(id); if(el){ el.addEventListener("input", splitCalc); el.addEventListener("change", splitCalc); } });
+  /* text */
+  if($("txIn")) $("txIn").addEventListener("input", txStat);
+  document.querySelectorAll("[data-tx]").forEach(b => b.onclick = () => txRun(b.dataset.tx));
+  /* colour */
+  if($("colIn")) $("colIn").addEventListener("input", colorRender);
+  if($("colRandom")) $("colRandom").onclick = () => { $("colIn").value = hslToHex(Math.random()*360, 70, 55); colorRender(); };
+  /* age */
+  ["ageDob","dateA","dateB"].forEach(id => { const el = $(id); if(el) el.addEventListener("input", ageCalc); el && el.addEventListener("change", ageCalc); });
+  /* emi */
+  ["emiAmt","emiRate","emiMonths"].forEach(id => { const el = $(id); if(el){ el.addEventListener("input", emiCalc); el.addEventListener("change", emiCalc); } });
+  /* gpa */
+  if($("gpaAdd")) $("gpaAdd").onclick = gpaAdd;
+  if($("gpaCalc")) $("gpaCalc").onclick = gpaCalc;
+  /* pct */
+  ["pA","pB","pcA","pcB"].forEach(id => { const el = $(id); if(el) el.addEventListener("input", pctCalc); });
+  /* countdown */
+  ["cdDate","cdTime"].forEach(id => { const el = $(id); if(el) el.addEventListener("input", cdCalc); });
+  if($("cdSave")) $("cdSave").onclick = () => {
+    if(!$("cdDate").value) return toast(t("cdNeedDate"));
+    state.countdown = $("cdDate").value + "T" + ($("cdTime").value || "00:00");
+    saveState(); renderCountdownBtn(); toast(t("cdSaved"));
+  };
+  /* random */
+  if($("rndGo")) $("rndGo").onclick = rndGo;
+  if($("rndPick")) $("rndPick").onclick = rndPick;
+  ["rndMin","rndMax"].forEach(id => { const el = $(id); if(el) el.addEventListener("input", rndGo); });
+  /* utm */
+  ["utmUrl","utmSrc","utmMed","utmCamp"].forEach(id => { const el = $(id); if(el) el.addEventListener("input", utmCalc); el && el.addEventListener("change", utmCalc); });
+  if($("utmCopy")) $("utmCopy").onclick = () => copyText($("utmOut").textContent);
+  /* bmi */
+  if($("bmiGo")) $("bmiGo").onclick = bmiCalc;
+  ["bmiH","bmiW"].forEach(id => { const el = $(id); if(el) el.addEventListener("input", bmiCalc); });
+  /* json */
+  if($("jsPretty")) $("jsPretty").onclick = () => jsonRun(false);
+  if($("jsMin")) $("jsMin").onclick = () => jsonRun(true);
+  if($("jsCopy")) $("jsCopy").onclick = () => copyText($("jsIn").value);
+  /* base64 */
+  if($("bEnc")) $("bEnc").onclick = () => { try{ $("bOut").value = b64enc($("bIn").value); }catch(e){ $("bOut").value = "❌ " + e.message; } };
+  if($("bDec")) $("bDec").onclick = () => { try{ $("bOut").value = b64dec($("bIn").value.trim()); }catch(e){ $("bOut").value = "❌ " + e.message; } };
+  if($("bCopy")) $("bCopy").onclick = () => copyText($("bOut").value);
+  /* image */
+  if($("imgFile")) $("imgFile").addEventListener("change", e => imgHandle(e.target.files[0]));
+  if($("imgQ")) { $("imgQ").addEventListener("input", imgDraw); $("imgQ").addEventListener("change", imgDraw); }
+  if($("imgDl")) $("imgDl").onclick = () => {
+    if(!imgReady || !imgReady.blob) return toast(t("imgPickFirst"));
+    const a3 = document.createElement("a");
+    a3.href = URL.createObjectURL(imgReady.blob);
+    a3.download = (imgReady.name || "image") + "-sani.jpg"; a3.click();
+    toast(t("imgSaved"));
+  };
+  renderToolGrid();
+  renderCountdownBtn();
 }
 /* keep numbers/digits in sync when the language flips */
 function refreshTools(){
-  if(!$("tpPw")) return;
-  pwMake(); unitCalc(); splitCalc();
-  if($("unitOut")) unitCalc();
+  if(!$("toolGrid")) return;
+  renderToolGrid();
+  if($("toolModal") && $("toolModal").classList.contains("open")) openTool(curTool);
+  pwMake(); unitCalc(); splitCalc(); txStat();
 }
 initTools();
 
