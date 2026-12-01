@@ -2,3 +2,5 @@ node_modules/
 package-lock.json
 .cache/
 *.log
+# huge originals stay out of git; optimized web copies live in assets/
+designs/src/*-original.*
