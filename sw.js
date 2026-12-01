@@ -1,11 +1,13 @@
 /* Sani portfolio — tiny offline cache so the site opens like an app. */
-const CACHE = "sani-v11";
+const CACHE = "sani-v12";
 const CORE = [
   "./",
   "./index.html",
   "./404.html",
   "./manifest.webmanifest",
   "./assets/site.css",
+  "./assets/site-bento.css",
+  "./assets/me.jpg",
   "./assets/i18n.js",
   "./rss.xml",
   "./assets/logo.png",

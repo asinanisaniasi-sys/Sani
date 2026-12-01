@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sani — Portfolio</title>
 <meta name="description" content="সানি — ক্রিয়েটিভ ডেভেলপার ও UI/UX ডিজাইনার। দ্রুত, সুন্দর আর ইন্টারঅ্যাক্টিভ ওয়েবসাইট, পোর্টফোলিও ও অ্যাপ্লিকেশন। | Sani — creative developer and UI/UX designer building fast, beautiful web experiences.">
-<meta name="theme-color" content="#06060b">
+<meta name="theme-color" content="#f2f8f0">
 <meta name="author" content="Sani">
 <!-- Cloudflare Web Analytics — set the token in Customize → Analytics (no cookies, no personal data) -->
 <script>window.__CF_BEACON__ = null;</script>
@@ -47,7 +47,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=a11">
+<link rel="stylesheet" href="assets/site.css?v=b12">
+<link rel="stylesheet" href="assets/site-bento.css?v=b12">
 </head>
 <body>
 <a class="skip-link" href="#about" data-i18n="skipTo">মূল কনটেন্টে যান</a>
@@ -120,17 +121,17 @@
           <div class="hs-glow"></div>
           <div class="hs-portrait">
             <div class="avatar-ring"></div>
-            <div class="avatar" id="avatar"><img src="assets/logo.png" alt="Sani" width="120" height="120"></div>
+            <div class="avatar" id="avatar"><img src="assets/me.jpg" alt="Sani" width="600" height="878" fetchpriority="high" decoding="async"></div>
           </div>
+        </div>
+      </div>
+    </div>
           <div class="hs-chips">
             <div class="hs-chip"><i class="hs-ic i-code">&lt;/&gt;</i><b id="hsStat1">0</b><small data-i18n="stat1">প্রজেক্ট সম্পন্ন</small></div>
             <div class="hs-chip"><i class="hs-ic i-rocket">🚀</i><b id="hsStat2">0</b><small data-i18n="stat2">বছরের অভিজ্ঞতা</small></div>
             <div class="hs-chip"><i class="hs-ic i-star">★</i><b id="hsStat4">0</b><small data-i18n="stat4">সাফল্যের হার</small></div>
             <div class="hs-chip"><i class="hs-ic i-bolt">⚡</i><b data-i18n="hsToolsN">১০০+</b><small data-i18n="hsChipTools">টুল এক জায়গায়</small></div>
           </div>
-        </div>
-      </div>
-    </div>
     <div class="scroll-hint"><div class="mouse"></div><span data-i18n="scroll">স্ক্রল</span></div>
   </section>
 
@@ -946,7 +947,7 @@ const DEFAULT_STATE = {
   bioEn: "I craft beautiful, fast and interactive digital experiences. Passionate about clean code, stunning design and turning ideas into reality.",
   about: "আমি সানি — ওয়েবের জন্য জিনিস বানাতে ভালোবাসি এমন একজন ডেভেলপার। ছিমছাম পোর্টফোলিও থেকে শুরু করে পুরো অ্যাপ্লিকেশন — শুধু কাজ করে এমন নয়, সুন্দর আর মনে রাখার মতো অভিজ্ঞতা বানাতেই আমার আগ্রহ। কোড না লেখার সময় নতুন প্রযুক্তি ঘেঁটে বেড়াই আর নিজের ক্রিয়েটিভিটিকে আরও এগিয়ে নিই।",
   aboutEn: "I'm Sani — a passionate developer who loves building things for the web. From sleek portfolios to full-blown applications, I focus on creating experiences that are not only functional but also beautiful and memorable. When I'm not coding, I'm exploring new technologies and pushing my creativity further.",
-  avatarEmoji: "✨",
+  avatarEmoji: "assets/me.jpg",   /* the owner's photo, used by the hero blob */
   formKey: "",
   resume: "",
   analytics: "",
@@ -1249,7 +1250,7 @@ function renderIdentity(){
   $("aiTitle").textContent = name + " AI";
   /* avatar supports: an image URL (photo), a single emoji, or the logo fallback */
   const av = $("avatar"), avVal = String(state.avatarEmoji || "").trim();
-  if(av){
+  if(av && av.dataset.done !== avVal){   /* repaint only when the avatar value changed */
     if(/\.(png|jpe?g|webp|gif|svg)(\?|$)|^data:image\//i.test(avVal)){
       av.innerHTML = '<img src="' + esc(avVal) + '" alt="' + esc(name) + '">';
     } else if(avVal){
@@ -1257,6 +1258,7 @@ function renderIdentity(){
     } else {
       av.innerHTML = '<img src="assets/logo.png" alt="' + esc(name) + '">';
     }
+    av.dataset.done = avVal;
   }
   const EN = (typeof lang === "function" && lang() === "en");
   $("heroBio").textContent = EN ? (state.bioEn || state.bio) : (state.bio || state.bioEn);
@@ -1666,9 +1668,16 @@ function renderSections(){
     document.querySelector(`.nav-links a[data-sec="${k}"]`)?.classList.toggle("hidden", !on);
   });
 }
+/* the Bento design owns the palette; a custom accent would break the pastel look,
+   so accents from the panel are applied as a soft tint only (see --bento-tint) */
+const BENTO_LOCKED = true;
 function applyTheme(){
-  document.documentElement.style.setProperty("--accent", state.accent);
-  document.documentElement.style.setProperty("--accent2", state.accent2);
+  if(!BENTO_LOCKED){
+    document.documentElement.style.setProperty("--accent", state.accent);
+    document.documentElement.style.setProperty("--accent2", state.accent2);
+  } else {
+    document.documentElement.style.setProperty("--bento-tint", state.accent);
+  }
   const mode = state.bgMode;
   $("aurora").style.display = mode === "aurora" ? "block" : "none";
   $("gridOverlay").style.display = mode === "grid" ? "block" : "none";
