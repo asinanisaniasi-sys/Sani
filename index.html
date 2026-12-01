@@ -121,7 +121,7 @@
           <div class="hs-glow"></div>
           <div class="hs-portrait">
             <div class="avatar-ring"></div>
-            <div class="avatar" id="avatar"><img src="assets/me.jpg" alt="Sani" width="600" height="878" fetchpriority="high" decoding="async"></div>
+            <div class="avatar" id="avatar"><img src="assets/me.jpg" srcset="assets/me-small.jpg 340w, assets/me.jpg 644w" sizes="(max-width:640px) 240px, 280px" alt="Sani" width="644" height="1120" fetchpriority="high" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -1252,7 +1252,8 @@ function renderIdentity(){
   const av = $("avatar"), avVal = String(state.avatarEmoji || "").trim();
   if(av && av.dataset.done !== avVal){   /* repaint only when the avatar value changed */
     if(/\.(png|jpe?g|webp|gif|svg)(\?|$)|^data:image\//i.test(avVal)){
-      av.innerHTML = '<img src="' + esc(avVal) + '" alt="' + esc(name) + '">';
+      const extra = avVal === "assets/me.jpg" ? ' srcset="assets/me-small.jpg 340w, assets/me.jpg 644w" sizes="(max-width:640px) 240px, 280px"' : "";
+      av.innerHTML = '<img src="' + esc(avVal) + '" alt="' + esc(name) + '" width="644" height="1120" decoding="async"' + extra + '>';
     } else if(avVal){
       av.textContent = avVal;
     } else {
